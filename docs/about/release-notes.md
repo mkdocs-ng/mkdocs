@@ -46,7 +46,9 @@ without checking every plugin first:
 Who maintains MkDocs NG and what happens if they step away is described in
 [Governance](governance.md).
 
-## Version 1.11.4 (unreleased)
+## Version 1.11.4 (2026-11-29)
+
+A compatibility fix: a site written for Material for MkDocs keeps building when it switches to another theme without Material installed.
 
 ### Fixed
 
