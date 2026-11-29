@@ -50,8 +50,8 @@ Who maintains MkDocs NG and what happens if they step away is described in
 
 ### Fixed
 
-* A site written for Material for MkDocs no longer stops at its `mkdocs.yml` when it moves to another theme and Material isn't installed: `!!python/name:material.extensions.emoji.*` is read as `pymdownx.emoji`, `material.extensions.*` Markdown extensions are skipped, and `material/search` is the built-in search. Each logs one INFO line.
-* A theme can stand in for Material's plugins by registering `<theme>/<plugin>`: with that theme, `material/<plugin>` loads it, as `<plugin>` already did. Write `/material/<plugin>` for Material's own.
+* A site written for Material for MkDocs no longer stops at its `mkdocs.yml` when it moves to another theme and Material isn't installed: `!!python/name:material.extensions.emoji.*` is read as `pymdownx.emoji`, `material.extensions.*` Markdown extensions are skipped, and `material/search` is the built-in search. Each logs one INFO line. #196
+* A theme can stand in for Material's plugins by registering `<theme>/<plugin>`: with that theme, `material/<plugin>` loads it, as `<plugin>` already did. Write `/material/<plugin>` for Material's own. #196
 
 ## Version 1.11.3 (2026-11-26)
 
