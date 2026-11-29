@@ -12,6 +12,7 @@ import yaml.constructor
 import yaml_env_tag  # type: ignore
 
 from mkdocs import exceptions
+from mkdocs.utils import material
 
 if TYPE_CHECKING:
     from mkdocs.config.defaults import MkDocsConfig
@@ -140,7 +141,17 @@ def get_yaml_loader(loader=yaml.Loader, config: MkDocsConfig | None = None):
             "!relative", functools.partial(_construct_dir_placeholder, config)
         )
 
+    if hasattr(Loader, "construct_python_name"):
+        # A site leaving Material keeps `!!python/name:material.extensions.emoji.*`.
+        Loader.add_multi_constructor(
+            "tag:yaml.org,2002:python/name:", _construct_python_name
+        )
+
     return Loader
+
+
+def _construct_python_name(loader, suffix: str, node: yaml.Node) -> Any:
+    return loader.construct_python_name(material.emoji_function(suffix), node)
 
 
 def yaml_load(
