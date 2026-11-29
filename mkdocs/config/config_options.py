@@ -38,6 +38,7 @@ from mkdocs.config.base import (
     prefix_warning,
 )
 from mkdocs.exceptions import ConfigurationError
+from mkdocs.utils import material
 
 if TYPE_CHECKING:
     from collections.abc import Callable, Collection, Iterator, Mapping, MutableMapping
@@ -1073,6 +1074,9 @@ class MarkdownExtensions(OptionallyRequired[list[str]]):
                     raise ValidationError("Invalid Markdown Extensions configuration")
 
         extensions = utils.reduce_list(self.builtins + extensions)
+        for ext in [ext for ext in extensions if material.skip_extension(ext)]:
+            extensions.remove(ext)
+            self.configdata.pop(ext, None)
 
         # Confirm that Markdown considers extensions to be valid
         md = markdown.Markdown()
@@ -1149,6 +1153,13 @@ class Plugins(OptionallyRequired[plugins.PluginCollection]):
                     raise ValidationError(f"'{name}' is not a valid plugin name.")
                 yield name, cfg
 
+    def _theme_name(self) -> str | None:
+        assert self._config is not None and self.theme_key is not None
+        current_theme = self._config[self.theme_key]
+        if not isinstance(current_theme, str):
+            current_theme = current_theme["name"]
+        return current_theme
+
     def load_plugin_with_namespace(
         self, name: str, config
     ) -> tuple[str, plugins.BasePlugin]:
@@ -1156,12 +1167,15 @@ class Plugins(OptionallyRequired[plugins.PluginCollection]):
             # Special case: allow to explicitly skip namespaced loading:
             if name.startswith("/"):
                 name = name[1:]
+            elif self.theme_key and self._config:
+                # A `material/<plugin>` written for Material, now on another theme.
+                name = material.plugin_name(
+                    name, self._theme_name(), self.installed_plugins
+                )
         else:
             # Attempt to load with prepended namespace for the current theme.
             if self.theme_key and self._config:
-                current_theme = self._config[self.theme_key]
-                if not isinstance(current_theme, str):
-                    current_theme = current_theme["name"]
+                current_theme = self._theme_name()
                 if current_theme:
                     expanded_name = f"{current_theme}/{name}"
                     if expanded_name in self.installed_plugins:
