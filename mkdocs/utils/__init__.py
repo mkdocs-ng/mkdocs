@@ -236,7 +236,13 @@ def _get_norm_url(path: str) -> tuple[str, int]:
         )
         path = path.replace("\\", "/")
     # Allow links to be fully qualified URLs
-    parsed = urlsplit(path)
+    try:
+        parsed = urlsplit(path)
+    except ValueError as e:
+        # A malformed URL such as `//[x` (unclosed IPv6 host): leave it as is
+        # instead of crashing the build.
+        log.warning(f"Invalid URL '{path}': {e}. It is being left unchanged.")
+        return path, -1
     if parsed.scheme or parsed.netloc or path.startswith(("/", "#")):
         return path, -1
 

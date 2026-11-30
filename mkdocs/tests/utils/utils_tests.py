@@ -197,6 +197,22 @@ class UtilsTests(unittest.TestCase):
         test(path, "foo/bar.html", "../style.css?v=20180308c")
         test(path, "foo/bar/", "../../style.css?v=20180308c")
 
+    def test_normalize_url_malformed(self):
+        # A malformed URL, such as `extra_css: ["//[x"]`, is left as is
+        # with a warning instead of crashing the build.
+        for path in ("//[malformed-host", "http://[::1"):
+            with self.subTest(path=path):
+                with self.assertLogs("mkdocs", level="WARNING") as cm:
+                    self.assertEqual(utils.normalize_url(path, _Page("foo/bar/")), path)
+                self.assertEqual(
+                    cm.output,
+                    [
+                        f"WARNING:mkdocs.utils:Invalid URL '{path}': Invalid IPv6 URL. "
+                        "It is being left unchanged."
+                    ],
+                )
+                self.assertEqual(utils.normalize_url(path, base="assets"), path)
+
     # TODO: This shouldn't pass on Linux
     # @unittest.skipUnless(sys.platform.startswith("win"), "requires Windows")
     def test_normalize_url_windows(self):

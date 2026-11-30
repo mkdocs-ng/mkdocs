@@ -159,6 +159,24 @@ class SiteNavigationTests(unittest.TestCase):
         self.assertEqual(len(site_navigation.items), 3)
         self.assertEqual(len(site_navigation.pages), 1)
 
+    def test_nav_malformed_link(self):
+        nav_cfg = [
+            {"Home": "index.md"},
+            {"Broken": "http://[x"},
+        ]
+        cfg = load_config(nav=nav_cfg, site_url="http://example.com/")
+        fs = [File("index.md", cfg.docs_dir, cfg.site_dir, cfg.use_directory_urls)]
+        with self.assertLogs("mkdocs", level="WARNING") as cm:
+            site_navigation = get_navigation(Files(fs), cfg)
+        self.assertEqual(
+            cm.output,
+            [
+                "WARNING:mkdocs.structure.nav:An invalid URL 'http://[x' is included "
+                "in the 'nav' configuration: Invalid IPv6 URL."
+            ],
+        )
+        self.assertEqual(len(site_navigation.items), 2)
+
     def test_nav_absolute_links_with_validation(self):
         nav_cfg = [
             {"Home": "index.md"},

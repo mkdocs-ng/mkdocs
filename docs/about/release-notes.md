@@ -46,6 +46,12 @@ without checking every plugin first:
 Who maintains MkDocs NG and what happens if they step away is described in
 [Governance](governance.md).
 
+## Version 1.11.5 (unreleased)
+
+### Fixed
+
+* A malformed URL such as `//[x` (a bracket left open) no longer crashes the build with a `ValueError` traceback. In `site_url`, `repo_url`, `edit_uri` and `edit_uri_template` it is a configuration error; in `extra_css`, `extra_javascript` and `nav` it logs a warning and is left unchanged, as links in Markdown already were.
+
 ## Version 1.11.4 (2026-11-29)
 
 A compatibility fix: a site written for Material for MkDocs keeps building when it switches to another theme without Material installed.
