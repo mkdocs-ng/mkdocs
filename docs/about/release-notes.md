@@ -50,7 +50,7 @@ Who maintains MkDocs NG and what happens if they step away is described in
 
 ### Fixed
 
-* A malformed URL such as `//[x` (a bracket left open) no longer crashes the build with a `ValueError` traceback. In `site_url`, `repo_url`, `edit_uri` and `edit_uri_template` it is a configuration error; in `extra_css`, `extra_javascript` and `nav` it logs a warning and is left unchanged, as links in Markdown already were.
+* A malformed URL such as `//[x` (a bracket left open) no longer crashes the build with a `ValueError` traceback. In `site_url`, `repo_url`, `edit_uri` and `edit_uri_template` it is a configuration error; in `extra_css`, `extra_javascript` and `nav` it logs a warning and is left unchanged, as links in Markdown already were. #203
 
 ## Version 1.11.4 (2026-11-29)
 
