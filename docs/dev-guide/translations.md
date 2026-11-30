@@ -39,10 +39,11 @@ See the [Contributing Guide] for direction on how to [Install for Development]
 and [Submit a Pull Request]. The instructions in this document assume that you
 are working from a properly configured development environment.
 
-Make sure translation requirements are installed in your environment:
+From the root of your MkDocs NG checkout, install the project with its
+translation dependencies:
 
 ```bash
-pip install 'mkdocs[i18n]'
+python -m pip install -e '.[i18n]'
 ```
 
 [babel]: https://babel.pocoo.org/en/latest/cmdline.html
