@@ -1,8 +1,11 @@
 name: PR Auto-labeler
 
 on:
-  # pull_request event is required for auto-labeler
-  pull_request:
+  # pull_request_target gives a write token on PRs from forks too, so external
+  # PRs get labeled instead of failing with "Resource not accessible by
+  # integration". This is safe here because the job never checks out or runs
+  # PR code: it only reads PR metadata and the org release-drafter config.
+  pull_request_target:  # zizmor: ignore[dangerous-triggers]
     types: [opened, reopened, synchronize]
 
 permissions: {}
