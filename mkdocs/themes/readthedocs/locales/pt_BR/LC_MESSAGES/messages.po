@@ -100,7 +100,6 @@ msgid "No results found"
 msgstr "Não foram encontrados resultados"
 
 #: mkdocs/themes/readthedocs/search.html:13
-#, fuzzy
 msgid "Searching..."
 msgstr "Buscando..."
 
