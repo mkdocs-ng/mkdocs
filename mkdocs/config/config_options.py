@@ -529,6 +529,8 @@ class URL(OptionallyRequired[str]):
             parsed_url = urlsplit(value)
         except (AttributeError, TypeError):
             raise ValidationError("Unable to parse the URL.")
+        except ValueError as e:
+            raise ValidationError(f"Unable to parse the URL: {e}.")
 
         if parsed_url.scheme and parsed_url.netloc:
             if self.is_dir and not parsed_url.path.endswith("/"):
@@ -624,6 +626,14 @@ class EditURI(Type[str]):
         super().__init__(str)
         self.repo_url_key = repo_url_key
 
+    def run_validation(self, value: object) -> str:
+        value = super().run_validation(value)
+        try:
+            urlsplit(value)
+        except ValueError as e:
+            raise ValidationError(f"Unable to parse the URL: {e}.")
+        return value
+
     def post_validation(self, config: Config, key_name: str):
         edit_uri = config.get(key_name)
         repo_url = config.get(self.repo_url_key)
@@ -654,9 +664,13 @@ class EditURITemplate(BaseConfigOption[str]):
             super().__init__(data)
             self.formatter = formatter
             try:
-                self.format("", "")
+                url = self.format("", "")
             except KeyError as e:
                 raise ValueError(f"Unknown template substitute: {e}")
+            try:
+                urlsplit(url)
+            except ValueError as e:
+                raise ValueError(f"Unable to parse the URL: {e}.")
 
         def format(self, path, path_noext):
             return self.formatter.format(self.data, path=path, path_noext=path_noext)

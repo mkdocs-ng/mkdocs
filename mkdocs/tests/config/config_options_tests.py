@@ -484,6 +484,17 @@ class URLTest(TestCase):
                 ):
                     self.get_config(Schema, {"option": url})
 
+    def test_malformed_url(self) -> None:
+        class Schema(Config):
+            option = c.URL()
+
+        for url in ("http://[x", "https://[::1/docs/", "http://x]/"):
+            with self.subTest(url=url):
+                with self.expect_error(
+                    option=re.compile(r"Unable to parse the URL: .*IPv6.*\.")
+                ):
+                    self.get_config(Schema, {"option": url})
+
     def test_invalid_type(self) -> None:
         class Schema(Config):
             option = c.URL()
@@ -498,6 +509,30 @@ class EditURITest(TestCase):
         repo_name = c.Optional(c.RepoName("repo_url"))
         edit_uri_template = c.Optional(c.EditURITemplate("edit_uri"))
         edit_uri = c.Optional(c.EditURI("repo_url"))
+
+    def test_edit_uri_malformed(self) -> None:
+        with self.expect_error(
+            edit_uri=re.compile(r"Unable to parse the URL: .*IPv6.*\.")
+        ):
+            self.get_config(
+                self.Schema,
+                {
+                    "repo_url": "https://github.com/mkdocs-ng/mkdocs",
+                    "edit_uri": "//[x/",
+                },
+            )
+
+    def test_edit_uri_template_malformed(self) -> None:
+        with self.expect_error(
+            edit_uri_template=re.compile(r"Unable to parse the URL: .*IPv6.*\.")
+        ):
+            self.get_config(
+                self.Schema,
+                {
+                    "repo_url": "https://github.com/mkdocs-ng/mkdocs",
+                    "edit_uri_template": "http://[x/{path}",
+                },
+            )
 
     def test_repo_name_github(self) -> None:
         conf = self.get_config(

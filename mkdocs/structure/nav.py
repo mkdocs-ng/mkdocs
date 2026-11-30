@@ -212,7 +212,13 @@ def get_navigation(files: Files, config: MkDocsConfig) -> Navigation:
 
     links = _get_by_type(items, Link)
     for link in links:
-        scheme, netloc, path, query, fragment = urlsplit(link.url)
+        try:
+            scheme, netloc, path, query, fragment = urlsplit(link.url)
+        except ValueError as e:
+            log.warning(
+                f"An invalid URL '{link.url}' is included in the 'nav' configuration: {e}."
+            )
+            continue
         if scheme or netloc:
             log.debug(
                 f"An external link to '{link.url}' is included in the 'nav' configuration."
