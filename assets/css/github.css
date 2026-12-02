@@ -1,0 +1,82 @@
+/*! Sumi style preset: github. Loaded only on pages with `style: github`. */
+/* GitHub: the README look, in the system's own fonts. */
+[data-style="github"] {
+  --sumi-font: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, "PingFang SC", "Hiragino Sans GB",
+    "Microsoft YaHei", "Noto Sans CJK SC", sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+  --sumi-font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  --sumi-accent: #0969da;
+  --sumi-bg: #ffffff;
+  --sumi-bg-elev: #ffffff;
+  --sumi-bg-soft: #f6f8fa;
+  --sumi-bg-sunken: #eff2f5;
+  --sumi-fg: #1f2328;
+  --sumi-fg-2: #3d444d;
+  --sumi-fg-3: #59636e;
+  --sumi-line: #d1d9e0b3;
+  --sumi-line-2: #d1d9e0;
+  --sumi-link: #0969da;
+  --sumi-link-hover: #0969da;
+  --sumi-header-bg: rgba(255, 255, 255, 0.88);
+  --sumi-code-bg: #f6f8fa;
+  --sumi-code-head: #eff2f5;
+  --sumi-code-inline: rgba(129, 139, 152, 0.12);
+  --sumi-radius: 6px;
+  --sumi-radius-sm: 6px;
+  --c-note: #0969da; --c-tip: #1a7f37; --c-important: #8250df; --c-warning: #9a6700; --c-caution: #d1242f; --c-quote: #59636e;
+  --hl-kw: #cf222e; --hl-str: #0a3069; --hl-com: #59636e; --hl-fn: #6639ba; --hl-num: #0550ae;
+  --hl-type: #953800; --hl-bi: #0550ae; --hl-op: #1f2328; --hl-attr: #0550ae; --hl-var: #953800;
+}
+[data-style="github"][data-theme="dark"] {
+  --sumi-accent: #4493f8;
+  --sumi-bg: #0d1117;
+  --sumi-bg-elev: #0d1117;
+  --sumi-bg-soft: #151b23;
+  --sumi-bg-sunken: #010409;
+  --sumi-fg: #f0f6fc;
+  --sumi-fg-2: #d1d7e0;
+  --sumi-fg-3: #9198a1;
+  --sumi-line: #3d444db3;
+  --sumi-line-2: #3d444d;
+  --sumi-link: #4493f8;
+  --sumi-link-hover: #4493f8;
+  --sumi-header-bg: rgba(13, 17, 23, 0.88);
+  --sumi-code-bg: #151b23;
+  --sumi-code-head: #1b222c;
+  --sumi-code-inline: rgba(101, 108, 118, 0.2);
+  --c-note: #4493f8; --c-tip: #3fb950; --c-important: #ab7df8; --c-warning: #d29922; --c-caution: #f85149; --c-quote: #9198a1;
+  --hl-kw: #ff7b72; --hl-str: #a5d6ff; --hl-com: #9198a1; --hl-fn: #d2a8ff; --hl-num: #79c0ff;
+  --hl-type: #ffa657; --hl-bi: #79c0ff; --hl-op: #f0f6fc; --hl-attr: #79c0ff; --hl-var: #ffa657;
+}
+[data-style="github"] body { font-feature-settings: normal; }
+[data-style="github"] .sumi-prose { font-size: 16px; line-height: 1.5; }
+[data-style="github"] .sumi-prose :is(h1, h2, h3, h4, h5, h6) { margin: 24px 0 16px; font-weight: 600; letter-spacing: 0; line-height: 1.25; }
+[data-style="github"] .sumi-prose h1 { margin-top: 0; padding-bottom: .3em; font-size: 2em; border-bottom: 1px solid var(--sumi-line); }
+[data-style="github"] .sumi-prose h2 { padding-bottom: .3em; font-size: 1.5em; border-bottom: 1px solid var(--sumi-line); }
+[data-style="github"] .sumi-prose h3 { font-size: 1.25em; }
+[data-style="github"] .sumi-prose h4 { font-size: 1em; }
+[data-style="github"] .sumi-prose h1 + p { font-size: 1em; color: var(--sumi-fg); line-height: 1.5; }
+[data-style="github"] .sumi-prose > :is(p, ul, ol, dl, blockquote, figure, details, .sumi-table, .highlight, .codehilite, .sumi-code) { margin: 0 0 16px; }
+[data-style="github"] .sumi-prose > :is(ul, ol) li { margin: .25em 0; }
+[data-style="github"] .sumi-prose li::marker { color: inherit; }
+[data-style="github"] .sumi-prose em { font-family: inherit; }
+[data-style="github"] .sumi-prose a { text-decoration: none; }
+[data-style="github"] .sumi-prose a:hover { text-decoration: underline; text-underline-offset: .2rem; }
+[data-style="github"] .sumi-prose :not(pre) > code { padding: .2em .4em; border-radius: 6px; font-size: 85%; font-weight: 400; color: inherit; }
+[data-style="github"] .sumi-prose pre { padding: 16px; border: 0; border-radius: 6px; font-size: 85%; line-height: 1.45; }
+[data-style="github"] .sumi-code { border: 0; }
+[data-style="github"] .sumi-prose blockquote:not(.sumi-callout) { padding: 0 1em; border-inline-start: .25em solid var(--sumi-line-2); color: var(--sumi-fg-3); }
+[data-style="github"] .sumi-prose hr { height: .25em; margin: 24px 0; border: 0; background: var(--sumi-line); }
+[data-style="github"] .sumi-table { border: 0; border-radius: 0; background: none; }
+[data-style="github"] .sumi-prose table { font-size: 1em; line-height: 1.5; }
+[data-style="github"] .sumi-prose :is(th, td) { padding: 6px 13px; border: 1px solid var(--sumi-line-2); }
+[data-style="github"] .sumi-prose th { background: none; font-weight: 600; }
+[data-style="github"] .sumi-prose tbody tr:nth-child(2n) td { background: var(--sumi-bg-soft); }
+[data-style="github"] .sumi-prose tbody tr:hover td { background: inherit; }
+[data-style="github"] .sumi-prose tbody tr:nth-child(2n):hover td { background: var(--sumi-bg-soft); }
+/* Callouts as GitHub alerts: a coloured rule and title, no box. */
+[data-style="github"] :is(.sumi-callout, .sumi-prose .admonition, .sumi-prose details:where(:not(.sumi-filetree *, .sumi-faq *, .sumi-toc-inline))) {
+  padding: 8px 16px; border: 0; border-inline-start: .25em solid var(--c); border-radius: 0; background: none; font-size: 1em; line-height: 1.5;
+}
+[data-style="github"] :is(details.sumi-callout, .sumi-prose details:where(:not(.sumi-filetree *, .sumi-faq *, .sumi-toc-inline))) > summary { margin: -8px -16px; padding: 8px 16px; }
+[data-style="github"] :is(.sumi-callout, .sumi-prose .admonition) :is(.sumi-callout-title, .admonition-title) { font-size: 1em; font-weight: 500; }
+[data-style="github"] .sumi-callout pre, [data-style="github"] .sumi-prose .admonition pre { background: var(--sumi-code-bg); }

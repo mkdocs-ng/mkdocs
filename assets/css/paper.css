@@ -1,0 +1,65 @@
+/*!
+ * Sumi style preset: paper. Loaded only on pages with `style: paper`.
+ *
+ * Chosen by the author in mkdocs.yml, never toggled by readers. A preset
+ * only retunes tokens and prose; layout, components and scripts are the
+ * same, and an `accent` set in mkdocs.yml still wins. No font is
+ * downloaded: each preset uses fonts the reader's system already has.
+ */
+
+/* Paper: a serif page for blogs, essays and books. */
+[data-style="paper"] {
+  --sumi-font-serif: "Iowan Old Style", "Charter", "Bitstream Charter", "Sitka Text", Cambria, "Source Serif 4", "Source Serif Pro",
+    "Noto Serif", Georgia, "Songti SC", "STSong", "Noto Serif CJK SC", "Source Han Serif SC", "SimSun", serif;
+  --sumi-content-w: 42rem;
+  --sumi-bg: #f9f6ef;
+  --sumi-bg-elev: #fffdf8;
+  --sumi-bg-soft: #f2eee4;
+  --sumi-bg-sunken: #e9e4d8;
+  --sumi-fg: #23201b;
+  --sumi-fg-2: #4b463d;
+  --sumi-fg-3: #6e675b;
+  --sumi-line: rgba(58, 46, 28, 0.11);
+  --sumi-line-2: rgba(58, 46, 28, 0.19);
+  --sumi-header-bg: rgba(249, 246, 239, 0.86);
+  --sumi-code-bg: #fffdf8;
+  --sumi-code-head: #f4f0e6;
+  --sumi-code-inline: rgba(58, 46, 28, 0.07);
+}
+[data-style="paper"][data-theme="dark"] {
+  --sumi-bg: #1a1814;
+  --sumi-bg-elev: #211e19;
+  --sumi-bg-soft: #26221c;
+  --sumi-bg-sunken: #131210;
+  --sumi-fg: #ebe5d8;
+  --sumi-fg-2: #c0b8a7;
+  --sumi-fg-3: #918977;
+  --sumi-line: rgba(235, 229, 216, 0.1);
+  --sumi-line-2: rgba(235, 229, 216, 0.18);
+  --sumi-header-bg: rgba(26, 24, 20, 0.86);
+  --sumi-code-bg: #15130f;
+  --sumi-code-head: #1e1b16;
+  --sumi-code-inline: rgba(235, 229, 216, 0.09);
+}
+[data-style="paper"] .sumi-prose { font-family: var(--sumi-font-serif); font-size: 18px; line-height: 1.72; font-feature-settings: "kern", "onum", "pnum"; }
+[data-style="paper"] .sumi-prose :is(h1, h2, h3, h4, h5, h6) { font-family: var(--sumi-font-serif); font-weight: 600; letter-spacing: -0.006em; }
+[data-style="paper"] .sumi-prose h1 { font-size: 2.5rem; font-weight: 600; letter-spacing: -0.014em; line-height: 1.16; }
+[data-style="paper"] .sumi-prose h2 { margin-top: 2.2em; font-size: 1.6rem; }
+[data-style="paper"] .sumi-prose h3 { font-size: 1.28rem; }
+[data-style="paper"] .sumi-prose h1 + p { font-size: 1.16em; font-style: normal; }
+[data-style="paper"] .sumi-prose em { font-family: "Sumi Kai", var(--sumi-font-serif); }
+[data-style="paper"] .sumi-prose a:not(:is(.headerlink, .sumi-field-link, .sumi-card a, .md-button)) { color: var(--sumi-fg); text-decoration-color: color-mix(in srgb, var(--sumi-accent) 60%, transparent); }
+[data-style="paper"] .sumi-prose a:not(:is(.headerlink, .sumi-field-link)):hover { color: var(--sumi-accent-ink); text-decoration-color: currentColor; }
+[data-style="paper"] .sumi-prose blockquote:not(.sumi-callout) { padding-inline-start: 1.3em; border-inline-start-width: 2px; color: var(--sumi-fg-2); font-size: 1.04em; }
+[data-style="paper"] .sumi-prose hr { width: 6rem; margin-inline: auto; }
+[data-style="paper"] .sumi-prose li::marker { font-variant-numeric: lining-nums; }
+/* Interface-like parts keep the sans: tables, references, labels and captions. */
+[data-style="paper"] .sumi-prose :is(table, .sumi-fields, .sumi-cards, .sumi-tablist, .sumi-filetree,
+  .sumi-callout-title, .admonition-title, summary, figcaption, .sumi-update-meta, .sumi-timeline dt, .badge, .sumi-chip) { font-family: var(--sumi-font); }
+[data-style="paper"] .sumi-prose :is(.sumi-callout, .admonition, details) { font-size: 16px; }
+:is(:lang(zh), :lang(ja), :lang(ko))[data-style="paper"] .sumi-prose { font-size: 17px; line-height: 1.9; font-feature-settings: normal; }
+:is(:lang(zh), :lang(ja), :lang(ko))[data-style="paper"] .sumi-prose :is(h1, h2, h3, h4) { font-weight: 700; }
+@media (max-width: 720px) {
+  [data-style="paper"] .sumi-prose { font-size: 17px; }
+  [data-style="paper"] .sumi-prose h1 { font-size: 2.05rem; }
+}
