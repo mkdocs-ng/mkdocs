@@ -123,6 +123,33 @@ To pin a version, pin `mkdocs-ng`, for example `mkdocs-ng>=1.11,<2`.
 In a uv project you can keep upstream MkDocs from being installed at all. See
 [Keeping upstream MkDocs out](installation.md#keeping-upstream-mkdocs-out).
 
+## Switching in one pull request
+
+To make the switch as one reviewed change, for example in a pull request
+prepared by you or by a coding agent, go through these steps:
+
+1.  **Find every place `mkdocs` is installed.** Look in `requirements*.txt`,
+    `pyproject.toml` (dependencies, optional dependencies and dependency
+    groups), CI workflows, `Dockerfile`s, `tox.ini` or `noxfile.py`, and
+    `additional_dependencies` in `.pre-commit-config.yaml`.
+2.  **Replace `mkdocs` with `mkdocs-ng` there.** Leave plugins and themes as
+    they are; for Material for MkDocs, see [below](#material-for-mkdocs).
+3.  **Regenerate lock files** with the tool that made them, such as
+    `uv lock`, `poetry lock` or `pip-compile`. The lock still lists upstream
+    `mkdocs` when a plugin or theme depends on it. That's expected, and the
+    `mkdocs` command runs MkDocs NG anyway.
+4.  **Check the result.** In a fresh environment, `mkdocs --version` shows a
+    path ending in `mkdocs_ng/mkdocs`, and `mkdocs build --strict` passes as
+    it did before the switch. [What changes](#what-changes) lists the few
+    differences in behavior you might see.
+5.  **Keep it updated.** Dependabot and Renovate update `mkdocs-ng` like any
+    other package once it is listed, but they can't make the switch
+    themselves. If they don't watch your docs requirements yet, add them.
+6.  **Say how to go back.** In the pull request, mention that
+    [switching back](#switching-back) is the same one-line change, and that
+    MkDocs NG 1.x gets fixes until at least 2028-12-31 (see
+    [Versioning and support]).
+
 ## What changes
 
 Nothing in your configuration needs to change. A few fixes since upstream
@@ -212,6 +239,7 @@ plugin or a list of files in [`INHERIT`](configuration.md#configuration-inherita
 
 [upstream]: https://github.com/mkdocs/mkdocs
 [release notes]: ../about/release-notes.md
+[Versioning and support]: ../about/release-notes.md#versioning-and-support
 [Fixed Upstream Issues]: ../about/fixed-upstream-issues.md
 [open an issue]: https://github.com/mkdocs-ng/mkdocs/issues
 [ProperDocs]: https://properdocs.org/

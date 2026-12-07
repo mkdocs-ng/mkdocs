@@ -68,6 +68,27 @@ class DocsHooksTests(unittest.TestCase):
         )
         self.assertEqual(self.hooks._insert_compat_cases("no marker"), "no marker")
 
+    def test_release_facts_come_from_the_release_notes(self):
+        releases = self.hooks._released_versions()
+        self.assertTrue(all(not v.is_prerelease for v, _ in releases))
+        self.assertTrue(all(v >= self.hooks.RELEASE_NOTES_CUTOFF for v, _ in releases))
+        version, date = releases[0]
+        markdown = (
+            "Latest: <!-- latest-release -->. "
+            "<!-- release-count --> releases, the latest on <!-- latest-release-date -->."
+        )
+        self.assertEqual(
+            self.hooks._insert_release_facts(markdown),
+            f"Latest: {version} ({date}). "
+            f"{len(releases)} releases, the latest on {date}.",
+        )
+
+    def test_release_facts_pages_have_no_hard_coded_ng_version(self):
+        docs = Path(__file__).resolve().parents[2] / "docs"
+        for src_uri in self.hooks.RELEASE_FACTS_PAGES:
+            text = (docs / src_uri).read_text(encoding="utf-8")
+            self.assertIn(self.hooks.LATEST_RELEASE_MARKER, text, src_uri)
+
     def test_release_notes_links_switch_repo_after_fork(self):
         markdown = dedent(
             """
