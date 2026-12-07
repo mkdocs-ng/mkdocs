@@ -14,9 +14,10 @@ can't build existing sites. Your site keeps building on 1.6.1 for now, and
 [MkDocs NG](#what-is-mkdocs-ng) continues 1.x with the same `mkdocs` command,
 `mkdocs.yml`, plugins and themes.
 
-Facts on this page were checked on 2026-11-14 against the PyPI release history
-and documentation of each project; see [Sources](#sources). If something here
-is wrong or out of date, please [open an issue].
+Facts on this page were checked on 2026-11-14, and release versions on
+2026-12-07, against the PyPI release history and documentation of each
+project; see [Sources](#sources). If something here is wrong or out of date,
+please [open an issue].
 
 ## What is the state of MkDocs 1.x?
 
@@ -61,9 +62,9 @@ For an existing MkDocs site, these are the ways forward:
 
 Project | What it is | Runs MkDocs plugins | Latest release
 --- | --- | --- | ---
-[MkDocs NG](#what-is-mkdocs-ng) | Maintained fork of MkDocs 1.x, same `mkdocs` command | Yes | 1.11.2 (2026-11-11)
+[MkDocs NG](#what-is-mkdocs-ng) | Maintained fork of MkDocs 1.x, same `mkdocs` command | Yes | <!-- latest-release -->
 [ProperDocs] | Fork of MkDocs 1.6, with its own `properdocs` command | Yes | 1.6.7 (2026-03-20)
-[Zensical] | New generator from the team behind Material for MkDocs | No; reimplements about 30 popular plugins | 0.1.1 (2026-11-10)
+[Zensical] | New generator from the team behind Material for MkDocs | No; reimplements about 30 popular plugins | 0.1.5 (2026-12-02)
 MkDocs 1.6.1 | The last upstream 1.x release | Yes | 1.6.1 (2024-08-30)
 
 [MkDocs Alternatives Compared](../about/comparison.md) compares them in detail,
@@ -81,8 +82,9 @@ pip install mkdocs-ng
 
 *   **Your plugins keep working.** Every change is tested by building sites
     with around 30 popular plugins, themes and Markdown extensions.
-*   **Regular releases.** Nine releases since April 2026, the latest on
-    2026-11-11; see the [release notes](../about/release-notes.md).
+*   **Regular releases.** <!-- release-count --> releases since April 2026,
+    the latest on <!-- latest-release-date -->; see the
+    [release notes](../about/release-notes.md).
 *   **A dated support promise.** MkDocs NG 1.x gets bug, security and
     compatibility fixes until at least 2028-12-31; see
     [Versioning and support](../about/release-notes.md#versioning-and-support).

@@ -28,6 +28,17 @@ FENCED_CODE_BLOCK_RE = re.compile(r"(^```.*?^```[ \t]*$)", re.MULTILINE | re.DOT
 ISSUE_REF_RE = re.compile(r"(?<![\w/`\[])#(?P<number>\d+)\b")
 VERSION_EXAMPLE_RE = re.compile(r"mkdocs, version \S+ from")
 COMPAT_CASES_MARKER = "<!-- compat-cases -->"
+LATEST_RELEASE_MARKER = "<!-- latest-release -->"
+LATEST_RELEASE_DATE_MARKER = "<!-- latest-release-date -->"
+RELEASE_COUNT_MARKER = "<!-- release-count -->"
+RELEASED_VERSION_RE = re.compile(
+    r"^## Version (?P<version>\S+) \((?P<date>\d{4}-\d{2}-\d{2})\)\s*$", re.MULTILINE
+)
+RELEASE_NOTES_PATH = Path(__file__).resolve().parent / "about" / "release-notes.md"
+RELEASE_FACTS_PAGES = {
+    "user-guide/is-mkdocs-still-maintained.md",
+    "about/comparison.md",
+}
 MARKDOWN_SNIPPET_RE = re.compile(r'^--8<-- "([^"]+\.md)"[ \t]*$', re.MULTILINE)
 COMPAT_CASES_PATH = Path(__file__).resolve().parents[1] / "compat" / "cases.yaml"
 
@@ -113,6 +124,28 @@ def _insert_compat_cases(markdown: str) -> str:
     return markdown.replace(COMPAT_CASES_MARKER, _compat_cases_list(cases))
 
 
+def _released_versions() -> list[tuple[Version, str]]:
+    """MkDocs NG's final releases and their dates, newest first, from the release notes."""
+    text = RELEASE_NOTES_PATH.read_text(encoding="utf-8")
+    releases = []
+    for m in RELEASED_VERSION_RE.finditer(text):
+        version = Version(m["version"])
+        if version >= RELEASE_NOTES_CUTOFF and not version.is_prerelease:
+            releases.append((version, m["date"]))
+    return sorted(releases, reverse=True)
+
+
+def _insert_release_facts(markdown: str) -> str:
+    """Fill in the latest release and the release count, so they never go stale."""
+    releases = _released_versions()
+    version, date = releases[0]
+    return (
+        markdown.replace(LATEST_RELEASE_MARKER, f"{version} ({date})")
+        .replace(LATEST_RELEASE_DATE_MARKER, date)
+        .replace(RELEASE_COUNT_MARKER, str(len(releases)))
+    )
+
+
 def _documented_default(option: click.Option) -> object:
     """
     The default to show for a CLI option, as click before 8.3 reported it.
@@ -166,6 +199,9 @@ def on_page_markdown(
 
     if page.file.src_uri == "about/release-notes.md":
         return _rewrite_release_notes_links(_update_version_example(markdown))
+
+    if page.file.src_uri in RELEASE_FACTS_PAGES:
+        markdown = _insert_release_facts(markdown)
 
     if page.file.src_uri == "user-guide/migrating.md":
         return _insert_compat_cases(markdown)
