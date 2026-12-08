@@ -84,7 +84,8 @@ hooks:
 plugins:
   - search
   - sumi
-  - llms_txt
+  - llms_txt:
+      full_output: true
   - redirects:
       redirect_maps:
         user-guide/plugins.md: dev-guide/plugins.md

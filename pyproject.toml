@@ -20,6 +20,9 @@ authors = [
     {name = "Tom Christie", email = "tom@tomchristie.com"},
     {name = "Xianpeng Shen", email = "xianpeng.shen@gmail.com"},
 ]
+maintainers = [
+    {name = "Xianpeng Shen", email = "xianpeng.shen@gmail.com"},
+]
 classifiers = [
     "Development Status :: 5 - Production/Stable",
     "Environment :: Console",
