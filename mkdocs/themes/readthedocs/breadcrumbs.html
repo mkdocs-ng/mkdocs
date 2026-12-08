@@ -12,6 +12,11 @@
       <li class="breadcrumb-item active">{{ page.title }}</li>
     {%- endif %}
     <li class="wy-breadcrumbs-aside">
+      {%- block copy_markdown %}
+      {%- if config.theme.copy_markdown and markdown_url %}
+        <a href="{{ markdown_url|url }}" class="copy-markdown" data-copy-markdown data-copied="{% trans %}Copied{% endtrans %}"><span class="fa fa-clipboard" aria-hidden="true"></span> <span data-copy-markdown-label>{% trans %}Copy as Markdown{% endtrans %}</span></a>
+      {%- endif %}
+      {%- endblock %}
       {%- block repo %}
       {%- if page and page.edit_url %}
         {%- if config.repo_name|lower == 'github' %}

@@ -55,8 +55,8 @@ def testing_server(root, builder=lambda: None, mount_path="/"):
     thread.join()
 
 
-def do_request(server, content):
-    request = FakeRequest(content + " HTTP/1.1")
+def do_request(server, content, headers=""):
+    request = FakeRequest(content + " HTTP/1.1" + headers)
     server.RequestHandlerClass(request, ("127.0.0.1", 0), server)
     response = request.out_file.getvalue()
 
@@ -363,6 +363,56 @@ class BuildTests(unittest.TestCase):
             with self.assertLogs("mkdocs.livereload"):
                 headers, _ = do_request(server, "GET /foo/index.html/")
             self.assertEqual(headers["_status"], "404 Not Found")
+
+    @tempdir(
+        {
+            "index.html": '<head><link rel="alternate" type="text/markdown" href="index.md"></head>',
+            "index.md": "# Home\n",
+            "foo/index.html": (
+                '<head><link href="../foo.md" type="text/markdown" rel="alternate"></head><body>x</body>'
+            ),
+            "foo.md": "# Foo\n",
+            "bar/index.html": "<head></head><body>bar</body>",
+            "out/index.html": '<head><link rel="alternate" type="text/markdown" href="../../x.md"></head>',
+        }
+    )
+    def test_serves_markdown_on_request(self, site_dir):
+        with testing_server(site_dir, mount_path="/sub/") as server:
+            for path, expected in ("/sub/", "# Home\n"), ("/sub/foo/", "# Foo\n"):
+                headers, output = do_request(
+                    server,
+                    f"GET {path}",
+                    "\r\nAccept: text/markdown, text/html;q=0.9\r\n",
+                )
+                self.assertEqual(output, expected)
+                self.assertEqual(headers["_status"], "200 OK")
+                self.assertEqual(
+                    headers.get("content-type"), "text/markdown; charset=utf-8"
+                )
+                self.assertEqual(headers.get("vary"), "Accept")
+
+            # Browsers get HTML.
+            browser = "\r\nAccept: text/html,application/xhtml+xml,*/*;q=0.8\r\n"
+            headers, output = do_request(server, "GET /sub/foo/", browser)
+            self.assertRegex(output, r"<body>x")
+            self.assertEqual(headers.get("content-type"), "text/html")
+            # A page without a Markdown version, or with one outside the site, stays HTML.
+            for path in "/sub/bar/", "/sub/out/":
+                headers, _ = do_request(
+                    server, f"GET {path}", "\r\nAccept: text/markdown\r\n"
+                )
+                self.assertEqual(headers.get("content-type"), "text/html")
+
+    def test_wants_markdown(self):
+        from mkdocs.livereload import _wants_markdown
+
+        self.assertTrue(_wants_markdown("text/markdown"))
+        self.assertTrue(_wants_markdown("text/markdown, */*"))
+        self.assertTrue(_wants_markdown("text/html;q=0.5, text/markdown"))
+        self.assertFalse(_wants_markdown(""))
+        self.assertFalse(_wants_markdown("text/html,*/*;q=0.8"))
+        self.assertFalse(_wants_markdown("text/markdown;q=0.5, text/html"))
+        self.assertFalse(_wants_markdown("text/markdown;q=0"))
 
     @tempdir(
         {

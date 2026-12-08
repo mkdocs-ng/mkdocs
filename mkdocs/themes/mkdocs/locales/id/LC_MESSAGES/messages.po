@@ -101,3 +101,10 @@ msgstr "Tidak ada hasil yang ditemukan"
 msgid "Table of Contents"
 msgstr "Daftar Isi"
 
+#: mkdocs/themes/mkdocs/base.html:134
+msgid "Copy as Markdown"
+msgstr "Salin sebagai Markdown"
+
+#: mkdocs/themes/mkdocs/base.html:134
+msgid "Copied"
+msgstr "Disalin"

@@ -22,6 +22,7 @@ import urllib.parse
 import webbrowser
 import wsgiref.simple_server
 import wsgiref.util
+from html import unescape as html_unescape
 from typing import TYPE_CHECKING, Any, BinaryIO
 
 import watchdog.events
@@ -396,6 +397,27 @@ class LiveReloadServer(socketserver.ThreadingMixIn, wsgiref.simple_server.WSGISe
                 return []
             return None  # Not found
 
+        if file_path.endswith(".html") and _wants_markdown(
+            environ.get("HTTP_ACCEPT", "")
+        ):
+            # Content negotiation: an agent that asks for Markdown gets the
+            # Markdown version that the page names in its <head>, if any.
+            with file:
+                content = file.read()
+            file = io.BytesIO(content)
+            if markdown_path := self._markdown_alternate(content, rel_file_path):
+                with open(markdown_path, "rb") as f:
+                    markdown = f.read()
+                start_response(
+                    "200 OK",
+                    [
+                        ("Content-Type", "text/markdown; charset=utf-8"),
+                        ("Content-Length", str(len(markdown))),
+                        ("Vary", "Accept"),
+                    ],
+                )
+                return [markdown]
+
         if self._watched_paths and file_path.endswith(".html"):
             with file:
                 content = file.read()
@@ -411,6 +433,30 @@ class LiveReloadServer(socketserver.ThreadingMixIn, wsgiref.simple_server.WSGISe
             [("Content-Type", content_type), ("Content-Length", str(content_length))],
         )
         return wsgiref.util.FileWrapper(file)
+
+    def _markdown_alternate(self, html: bytes, rel_file_path: str) -> str | None:
+        """The file of the Markdown version that the page links to, if any."""
+        head = html[: html.find(b"</head>")].decode("utf-8", "ignore")
+        for tag in re.findall(r"<link\b[^>]*>", head, flags=re.IGNORECASE):
+            if "alternate" not in tag or "text/markdown" not in tag:
+                continue
+            if not (m := re.search(r"""href=["']([^"']+)["']""", tag)):
+                continue
+            url = urllib.parse.urlsplit(html_unescape(m[1]))
+            path = urllib.parse.unquote(url.path)
+            if url.scheme or url.netloc or path.startswith("/"):
+                # An absolute link: only one inside the served site counts.
+                if not (path + "/").startswith(self.mount_path):
+                    return None
+                path = path[len(self.mount_path) :]
+            else:
+                path = posixpath.join(posixpath.dirname(rel_file_path), path)
+            path = posixpath.normpath("/" + path).lstrip("/")
+            file_path = _file_in_root(self.root, path)
+            if file_path and os.path.isfile(file_path):
+                return file_path
+            return None
+        return None
 
     def _inject_js_into_html(self, content, epoch):
         try:
@@ -453,6 +499,25 @@ class _Handler(wsgiref.simple_server.WSGIRequestHandler):
 
     def log_message(self, format, *args):
         log.debug(format, *args)
+
+
+def _wants_markdown(accept: str) -> bool:
+    """Whether an Accept header prefers `text/markdown` to HTML."""
+    quality: dict[str, float] = {}
+    for item in accept.split(","):
+        media_type, *params = (part.strip() for part in item.split(";"))
+        q = 1.0
+        for param in params:
+            name, _, value = param.partition("=")
+            if name.strip().lower() == "q":
+                try:
+                    q = float(value)
+                except ValueError:
+                    q = 0.0
+        quality[media_type.lower()] = q
+    markdown = quality.get("text/markdown", 0.0)
+    html = max(quality.get(t, 0.0) for t in ("text/html", "text/*", "*/*"))
+    return markdown > 0 and markdown >= html
 
 
 def _file_in_root(root: str, rel_path: str, path_module: Any = os.path) -> str | None:

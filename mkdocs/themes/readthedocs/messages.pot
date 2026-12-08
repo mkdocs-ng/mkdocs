@@ -107,3 +107,10 @@ msgstr ""
 msgid "Versions"
 msgstr ""
 
+#: mkdocs/themes/readthedocs/breadcrumbs.html:17
+msgid "Copy as Markdown"
+msgstr ""
+
+#: mkdocs/themes/readthedocs/breadcrumbs.html:17
+msgid "Copied"
+msgstr ""

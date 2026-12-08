@@ -99,3 +99,10 @@ msgstr "沒有找到結果"
 msgid "Table of Contents"
 msgstr "目錄"
 
+#: mkdocs/themes/mkdocs/base.html:134
+msgid "Copy as Markdown"
+msgstr "複製為 Markdown"
+
+#: mkdocs/themes/mkdocs/base.html:134
+msgid "Copied"
+msgstr "已複製"

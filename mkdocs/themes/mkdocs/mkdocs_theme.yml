@@ -8,6 +8,9 @@ locale: en
 include_search_page: false
 search_index_only: false
 
+# With the `llms_txt` plugin, show a link that copies the page as Markdown.
+copy_markdown: false
+
 highlightjs: true
 hljs_languages: []
 hljs_style: github

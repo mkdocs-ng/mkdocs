@@ -99,3 +99,10 @@ msgstr "Não foram encontrados resultados"
 msgid "Table of Contents"
 msgstr "Tabela de Conteúdos"
 
+#: mkdocs/themes/mkdocs/base.html:134
+msgid "Copy as Markdown"
+msgstr "Copiar como Markdown"
+
+#: mkdocs/themes/mkdocs/base.html:134
+msgid "Copied"
+msgstr "Copiado"

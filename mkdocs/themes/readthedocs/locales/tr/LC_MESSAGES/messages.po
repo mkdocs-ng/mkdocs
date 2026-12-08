@@ -111,3 +111,10 @@ msgstr "Belgelerde ara"
 msgid "Versions"
 msgstr "Sürümler"
 
+#: mkdocs/themes/readthedocs/breadcrumbs.html:17
+msgid "Copy as Markdown"
+msgstr "Markdown olarak kopyala"
+
+#: mkdocs/themes/readthedocs/breadcrumbs.html:17
+msgid "Copied"
+msgstr "Kopyalandı"

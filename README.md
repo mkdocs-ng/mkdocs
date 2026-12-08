@@ -32,6 +32,10 @@ documentation site you can host anywhere. Pick a built-in theme,
 themes, plugins and Markdown extensions in the
 [catalog](https://catalog.mkdocs-ng.org/).
 
+Coding agents and LLMs get every page as clean Markdown, an `llms.txt` index
+and, for Python projects, the API reference that mkdocstrings generates, all
+from the built-in `llms_txt` plugin. See [Docs for AI Agents][ai-agents].
+
 <p align="center">
   <a href="https://mkdocs-ng.org/about/comparison/#build-speed">
     <picture>
@@ -71,6 +75,7 @@ Please see the [Documentation][mkdocs] for an introductory tutorial and a full u
 - Use Plugins and Markdown Extensions to enhance MkDocs.
 - Use the built-in themes, third-party themes, or create your own.
 - Publish your documentation anywhere that static files can be served.
+- Give coding agents and LLMs every page as Markdown, with `llms.txt`.
 - Much more!
 
 ## Installation
@@ -149,6 +154,7 @@ discussion forums are expected to follow the [PyPA Code of Conduct].
 [migrating]: https://mkdocs-ng.org/user-guide/migrating/
 [comparison]: https://mkdocs-ng.org/about/comparison/
 [is-maintained]: https://mkdocs-ng.org/user-guide/is-mkdocs-still-maintained/
+[ai-agents]: https://mkdocs-ng.org/user-guide/docs-for-ai-agents/
 [governance]: https://mkdocs-ng.org/about/governance/
 [Contributing Guide]: https://mkdocs-ng.org/about/contributing/
 [PyPA Code of Conduct]: https://www.pypa.io/en/latest/code-of-conduct/

@@ -99,3 +99,10 @@ msgstr "結果がありません"
 msgid "Table of Contents"
 msgstr "目次"
 
+#: mkdocs/themes/mkdocs/base.html:134
+msgid "Copy as Markdown"
+msgstr "Markdown としてコピー"
+
+#: mkdocs/themes/mkdocs/base.html:134
+msgid "Copied"
+msgstr "コピーしました"

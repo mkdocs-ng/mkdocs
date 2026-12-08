@@ -27,5 +27,6 @@ bar at the top of the page to move through the documentation in order.
 - [Python API](python-api.md)
 - [Deploying Your Docs](deploying-your-docs.md)
 - [Versioned Docs](versioned-docs.md)
+- [Docs for AI Agents](docs-for-ai-agents.md)
 
 [Getting Started]: ../getting-started.md
