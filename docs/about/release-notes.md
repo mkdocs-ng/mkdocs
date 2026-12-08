@@ -50,10 +50,10 @@ Who maintains MkDocs NG and what happens if they step away is described in
 
 ### Added
 
-* The `llms_txt` plugin puts the Python API reference into each page's Markdown version: every `mkdocstrings` `::: identifier` block becomes the Markdown of what it generated, with signatures, parameters and docstrings, so `llms-full.txt` holds the whole manual. The rest of the page keeps its own Markdown. #PR
-* With `llms_txt`, every page links to its Markdown version and to `llms.txt` from its `<head>`, in any theme, and `mkdocs serve` answers `Accept: text/markdown` with the page's Markdown version. #PR
-* The `mkdocs` and `readthedocs` themes have a `copy_markdown` option that shows a **Copy as Markdown** link. #PR
-* New guide: [Docs for AI Agents](../user-guide/docs-for-ai-agents.md), including content negotiation on Cloudflare. #PR
+* The `llms_txt` plugin puts the Python API reference into each page's Markdown version: every `mkdocstrings` `::: identifier` block becomes the Markdown of what it generated, with signatures, parameters and docstrings, so `llms-full.txt` holds the whole manual. The rest of the page keeps its own Markdown. #207
+* With `llms_txt`, every page links to its Markdown version and to `llms.txt` from its `<head>`, in any theme, and `mkdocs serve` answers `Accept: text/markdown` with the page's Markdown version. #207
+* The `mkdocs` and `readthedocs` themes have a `copy_markdown` option that shows a **Copy as Markdown** link. #207
+* New guide: [Docs for AI Agents](../user-guide/docs-for-ai-agents.md), including content negotiation on Cloudflare. #207
 
 ### Fixed
 
