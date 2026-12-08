@@ -1265,11 +1265,18 @@ plugins:
 
 Draft pages are left out, and so are [links](#nav) that are not pages.
 
-NOTE:
 The Markdown versions are made from the pages' Markdown, not from the
-generated HTML. Content that Markdown extensions generate while rendering the
-page, such as API documentation from `mkdocstrings` (`::: identifier`
-blocks), appears in its source form.
+generated HTML, so they keep what you wrote. The exception is API
+documentation that `mkdocstrings` generates from `::: identifier` blocks:
+each block is replaced by the Markdown of what it rendered, with its
+signatures, parameters and docstrings. (Before MkDocs NG 1.12, the blocks
+appeared in their source form.)
+
+Every HTML page also links to its Markdown version and to `llms.txt` from its
+`<head>`, with `<link rel="alternate">`, unless the theme already does. And
+`mkdocs serve` answers a request that prefers `Accept: text/markdown` with the
+page's Markdown version. See [Docs for AI Agents](docs-for-ai-agents.md) for
+how agents use these, and for content negotiation on a static host.
 
 NOTE:
 Add `search` to `plugins` as well if you want to keep the search feature:

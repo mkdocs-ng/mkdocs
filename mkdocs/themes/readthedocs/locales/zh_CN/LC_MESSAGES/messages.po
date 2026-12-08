@@ -111,3 +111,11 @@ msgstr "搜索文档"
 #: mkdocs/themes/readthedocs/versions.html:1
 msgid "Versions"
 msgstr "版本"
+
+#: mkdocs/themes/readthedocs/breadcrumbs.html:17
+msgid "Copy as Markdown"
+msgstr "复制为 Markdown"
+
+#: mkdocs/themes/readthedocs/breadcrumbs.html:17
+msgid "Copied"
+msgstr "已复制"

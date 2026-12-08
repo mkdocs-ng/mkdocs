@@ -8,12 +8,15 @@ from __future__ import annotations
 
 import os
 import posixpath
+import re
+from html import escape
 from typing import TYPE_CHECKING
 from urllib.parse import quote, urljoin
 
 from mkdocs import utils
 from mkdocs.config import base
 from mkdocs.config import config_options as c
+from mkdocs.contrib.llms_txt import html_to_markdown
 from mkdocs.plugins import BasePlugin
 from mkdocs.structure.files import File
 from mkdocs.structure.nav import Section
@@ -26,6 +29,7 @@ if TYPE_CHECKING:
     from mkdocs.structure import StructureItem
     from mkdocs.structure.files import Files
     from mkdocs.structure.nav import Navigation
+    from mkdocs.utils.templates import TemplateContext
 
 
 class _PluginConfig(base.Config):
@@ -62,9 +66,42 @@ class LlmsTxtPlugin(BasePlugin[_PluginConfig]):
     ) -> None:
         if not page.file.inclusion.is_excluded():
             utils.write_file(
-                page_markdown(page).encode("utf-8"),
+                page_markdown(page, html).encode("utf-8"),
                 os.path.join(config.site_dir, markdown_path(page)),
             )
+
+    def on_page_context(
+        self,
+        context: TemplateContext,
+        *,
+        page: Page,
+        config: MkDocsConfig,
+        nav: Navigation,
+    ) -> TemplateContext:
+        # Themes link to the Markdown version with `{{ markdown_url | url }}`.
+        if not page.file.inclusion.is_excluded():
+            context["markdown_url"] = markdown_path(page)  # type: ignore[typeddict-unknown-key]
+        return context
+
+    def on_post_page(self, output: str, *, page: Page, config: MkDocsConfig) -> str:
+        """Point readers and agents to the Markdown version and to llms.txt."""
+        if page.file.inclusion.is_excluded():
+            return output
+        links = []
+        if not _has_alternate(output, "text/markdown"):
+            href = utils.get_relative_url(markdown_path(page), page.url)
+            links.append(
+                f'<link rel="alternate" type="text/markdown" href="{escape(href)}">'
+            )
+        if not _has_alternate(output, "text/plain"):
+            href = utils.get_relative_url("llms.txt", page.url)
+            links.append(
+                f'<link rel="alternate" type="text/plain" href="{escape(href)}" title="llms.txt">'
+            )
+        head_end = output.find("</head>")
+        if not links or head_end == -1:
+            return output
+        return output[:head_end] + "".join(links) + output[head_end:]
 
     def on_post_build(self, *, config: MkDocsConfig) -> None:
         pages = [p for p in self._nav.pages if not p.file.inclusion.is_excluded()]
@@ -90,19 +127,128 @@ class LlmsTxtPlugin(BasePlugin[_PluginConfig]):
             )
 
 
+def _has_alternate(html: str, media_type: str) -> bool:
+    head = html[: html.find("</head>")]
+    return any(
+        "alternate" in tag and media_type in tag
+        for tag in re.findall(r"<link\b[^>]*>", head, flags=re.IGNORECASE)
+    )
+
+
 def markdown_path(page: Page) -> str:
     """The path of a page's Markdown version, relative to the site root."""
     return posixpath.splitext(page.file.src_uri)[0] + ".md"
 
 
-def page_markdown(page: Page) -> str:
-    """The page's Markdown as processed by plugins, starting with its title."""
+def page_markdown(page: Page, html: str | None = None) -> str:
+    """
+    The page's Markdown as processed by plugins, starting with its title.
+
+    Blocks that Markdown extensions turn into generated content, such as
+    `mkdocstrings`' `::: identifier`, are replaced by that content in Markdown
+    once the page is rendered: `html`, or else the page's `content`.
+    """
     markdown = page.markdown or ""
+    if html is None:
+        html = page.content
+    if html is not None:
+        markdown = expand_generated(markdown, html)
     if page.content_title is None and page.title:
         # The page has no top-level heading of its own: its title comes from
         # the nav, its metadata or its file name.
         markdown = f"# {page.title}\n\n{markdown}"
     return markdown.strip() + "\n"
+
+
+# An autodoc block: `::: identifier`, optionally after a heading marker, and
+# the indented YAML options that follow it. It may sit in a block quote or be
+# indented, e.g. in a list or an admonition: `prefix` is what precedes it.
+_AUTODOC = re.compile(r"^(?P<prefix>(?:[ \t]*>)*[ \t]*)(?:#{1,6} *)?::: ?\S.*$")
+_FENCE = re.compile(r"^(?:[ \t]*>)*[ \t]*(`{3,}|~{3,})(.*)$")
+
+
+def _autodoc_blocks(markdown: str) -> list[tuple[int, int, str]]:
+    """The spans and prefixes of `::: identifier` blocks, outside fenced code."""
+    lines = markdown.splitlines(keepends=True)
+    starts = [0]
+    for line in lines:
+        starts.append(starts[-1] + len(line))
+    blocks = []
+    fence = None
+    i = 0
+    while i < len(lines):
+        line = lines[i].rstrip("\r\n")
+        if match := _FENCE.match(line):
+            marker, rest = match.groups()
+            if fence is None:
+                fence = marker
+            elif (
+                marker[0] == fence[0] and len(marker) >= len(fence) and not rest.strip()
+            ):
+                fence = None
+            i += 1
+            continue
+        if fence is None and (match := _AUTODOC.match(line)):
+            prefix = match["prefix"]
+            end = i + 1
+            # Options: the following lines, indented further under the same prefix.
+            while end < len(lines):
+                following = lines[end].rstrip("\r\n")
+                if not following.startswith(prefix) or not re.match(
+                    r"[ \t]+\S", following[len(prefix) :]
+                ):
+                    break
+                end += 1
+            blocks.append((starts[i], starts[end], prefix))
+            i = end
+            continue
+        i += 1
+    return blocks
+
+
+def _generated_objects(html: str) -> list[html_to_markdown.Element]:
+    """The outermost objects that `mkdocstrings` rendered, in page order."""
+    found = []
+
+    def walk(element: html_to_markdown.Element) -> None:
+        for child in element.children:
+            if isinstance(child, html_to_markdown.Element):
+                if child.tag == "div" and {"doc", "doc-object"} <= set(child.classes):
+                    found.append(child)
+                else:
+                    walk(child)
+
+    walk(html_to_markdown.parse(html))
+    return found
+
+
+def expand_generated(markdown: str, html: str) -> str:
+    """
+    Replace `::: identifier` blocks with the Markdown of what they rendered.
+
+    The source is kept as it is when the blocks and the rendered objects don't
+    match one to one, e.g. if a block was not rendered.
+    """
+    if ":::" not in markdown:
+        return markdown
+    spans = _autodoc_blocks(markdown)
+    if not spans:
+        return markdown
+    objects = _generated_objects(html)
+    if len(objects) != len(spans):
+        return markdown
+    for (start, end, prefix), element in reversed(
+        list(zip(spans, objects, strict=True))
+    ):
+        lines = html_to_markdown.convert(element).splitlines()
+        text = "".join(
+            f"{prefix}{line}".rstrip() + "\n" if line else prefix.rstrip() + "\n"
+            for line in lines
+        )
+        if not markdown[start:end].endswith("\n"):
+            text = text.rstrip("\n")
+        markdown = markdown[:start] + text + markdown[end:]
+    return markdown
 
 
 def llms_txt(

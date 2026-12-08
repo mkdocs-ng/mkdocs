@@ -112,3 +112,10 @@ msgstr "Пошук у документації"
 msgid "Versions"
 msgstr "Версії"
 
+#: mkdocs/themes/readthedocs/breadcrumbs.html:17
+msgid "Copy as Markdown"
+msgstr "Копіювати як Markdown"
+
+#: mkdocs/themes/readthedocs/breadcrumbs.html:17
+msgid "Copied"
+msgstr "Скопійовано"

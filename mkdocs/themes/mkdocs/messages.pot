@@ -99,3 +99,10 @@ msgstr ""
 msgid "Table of Contents"
 msgstr ""
 
+#: mkdocs/themes/mkdocs/base.html:134
+msgid "Copy as Markdown"
+msgstr ""
+
+#: mkdocs/themes/mkdocs/base.html:134
+msgid "Copied"
+msgstr ""

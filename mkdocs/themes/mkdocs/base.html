@@ -127,6 +127,16 @@
                         {%- endif %}
                       {%- endblock %}
 
+                      {%- block copy_markdown %}
+                        {%- if config.theme.copy_markdown and markdown_url %}
+                            <li class="nav-item">
+                                <a href="{{ markdown_url|url }}" class="nav-link" data-copy-markdown data-copied="{% trans %}Copied{% endtrans %}">
+                                    <i class="fa-brands fa-markdown"></i> <span data-copy-markdown-label>{% trans %}Copy as Markdown{% endtrans %}</span>
+                                </a>
+                            </li>
+                        {%- endif %}
+                      {%- endblock %}
+
                       {%- block repo %}
                         {%- if page and page.edit_url %}
                             <li class="nav-item">

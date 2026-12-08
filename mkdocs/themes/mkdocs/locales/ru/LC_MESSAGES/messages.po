@@ -102,3 +102,10 @@ msgstr "Ничего не найдено"
 msgid "Table of Contents"
 msgstr "Содержание"
 
+#: mkdocs/themes/mkdocs/base.html:134
+msgid "Copy as Markdown"
+msgstr "Копировать как Markdown"
+
+#: mkdocs/themes/mkdocs/base.html:134
+msgid "Copied"
+msgstr "Скопировано"

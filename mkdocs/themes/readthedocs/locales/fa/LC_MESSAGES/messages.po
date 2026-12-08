@@ -111,3 +111,10 @@ msgstr "جستجوی مستندات"
 msgid "Versions"
 msgstr "نسخه‌ها"
 
+#: mkdocs/themes/readthedocs/breadcrumbs.html:17
+msgid "Copy as Markdown"
+msgstr "کپی به‌صورت Markdown"
+
+#: mkdocs/themes/readthedocs/breadcrumbs.html:17
+msgid "Copied"
+msgstr "کپی شد"

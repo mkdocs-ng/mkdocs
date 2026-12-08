@@ -101,8 +101,8 @@ sections:
         link: dev-guide/plugins/
       - icon: sparkles
         title: Written for agents too
-        text: "Every page can have a Markdown copy and the site an `llms.txt`, so coding agents read your docs as easily as people do."
-        link: user-guide/configuration/#llmstxt
+        text: "Every page has a Markdown copy, your Python API reference included, and the site an `llms.txt`, so coding agents read your docs as easily as people do."
+        link: user-guide/docs-for-ai-agents/
   - type: split
     eyebrow: Sumi theme
     title: Good-looking docs out of the box.

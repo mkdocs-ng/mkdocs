@@ -100,3 +100,10 @@ msgstr "Geen resultaten gevonden"
 msgid "Table of Contents"
 msgstr "Inhoudsopgave"
 
+#: mkdocs/themes/mkdocs/base.html:134
+msgid "Copy as Markdown"
+msgstr "Kopiëren als Markdown"
+
+#: mkdocs/themes/mkdocs/base.html:134
+msgid "Copied"
+msgstr "Gekopieerd"

@@ -195,3 +195,8 @@ td, th {
     flex: 1;
     text-align: center;
 }
+
+/* "Copy as Markdown" sits before the edit link. */
+.wy-breadcrumbs-aside .copy-markdown {
+    margin-right: 1em;
+}

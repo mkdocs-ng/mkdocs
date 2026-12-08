@@ -99,3 +99,10 @@ msgstr "Fant ingen resultater"
 msgid "Table of Contents"
 msgstr "Innholdsfortegnelse"
 
+#: mkdocs/themes/mkdocs/base.html:134
+msgid "Copy as Markdown"
+msgstr "Kopier som Markdown"
+
+#: mkdocs/themes/mkdocs/base.html:134
+msgid "Copied"
+msgstr "Kopiert"

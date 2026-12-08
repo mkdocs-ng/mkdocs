@@ -109,3 +109,10 @@ msgstr "ドキュメントを検索"
 msgid "Versions"
 msgstr "バージョン"
 
+#: mkdocs/themes/readthedocs/breadcrumbs.html:17
+msgid "Copy as Markdown"
+msgstr "Markdown としてコピー"
+
+#: mkdocs/themes/readthedocs/breadcrumbs.html:17
+msgid "Copied"
+msgstr "コピーしました"

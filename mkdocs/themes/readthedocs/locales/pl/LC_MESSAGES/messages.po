@@ -112,3 +112,10 @@ msgstr "Przeszukaj dokumentację"
 msgid "Versions"
 msgstr "Wersje"
 
+#: mkdocs/themes/readthedocs/breadcrumbs.html:17
+msgid "Copy as Markdown"
+msgstr "Kopiuj jako Markdown"
+
+#: mkdocs/themes/readthedocs/breadcrumbs.html:17
+msgid "Copied"
+msgstr "Skopiowano"

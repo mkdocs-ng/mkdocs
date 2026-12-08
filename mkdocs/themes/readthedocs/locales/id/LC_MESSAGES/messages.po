@@ -112,3 +112,10 @@ msgstr "Telusuri dokumen"
 msgid "Versions"
 msgstr "Versi"
 
+#: mkdocs/themes/readthedocs/breadcrumbs.html:17
+msgid "Copy as Markdown"
+msgstr "Salin sebagai Markdown"
+
+#: mkdocs/themes/readthedocs/breadcrumbs.html:17
+msgid "Copied"
+msgstr "Disalin"

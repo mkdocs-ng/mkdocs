@@ -44,6 +44,11 @@ supports the following options:
 
     ![color mode toggle menu](../img/color_mode_toggle_menu.png){ width="315" }
 
+*   **`copy_markdown`**: With the [`llms_txt`](configuration.md#llmstxt) plugin,
+    show a **Copy as Markdown** link in the navigation bar that copies the page's Markdown
+    version, for pasting into a chat with an AI assistant. See
+    [Docs for AI Agents](docs-for-ai-agents.md). Default: `false`.
+
 *   **`nav_style`**: Adjust the visual style of the top navigation bar. Set to
     one of `primary`, `dark` or `light`. Default: `primary`. This option is
     independent of the `color_mode` option and must be defined separately.
@@ -180,6 +185,11 @@ theme supports the following options:
 
     *   **`anonymize_ip`**: To enable anonymous IP address for Google Analytics,
         set this to `True`. Default: `False`.
+
+*   **`copy_markdown`**: With the [`llms_txt`](configuration.md#llmstxt) plugin,
+    show a **Copy as Markdown** link next to the edit link that copies the page's Markdown
+    version, for pasting into a chat with an AI assistant. See
+    [Docs for AI Agents](docs-for-ai-agents.md). Default: `false`.
 
 *   **`include_homepage_in_sidebar`**: Lists the homepage in the sidebar menu. As
     MkDocs requires that the homepage be listed in the `nav` configuration
