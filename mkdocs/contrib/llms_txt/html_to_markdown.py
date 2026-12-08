@@ -14,7 +14,20 @@ import re
 from html.parser import HTMLParser
 
 _VOID = frozenset(
-    {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "wbr"}
+    {
+        "area",
+        "base",
+        "br",
+        "col",
+        "embed",
+        "hr",
+        "img",
+        "input",
+        "link",
+        "meta",
+        "source",
+        "wbr",
+    }
 )
 _BLOCK = frozenset(
     {
@@ -131,7 +144,11 @@ def _block(element: Element) -> list[str]:
         return [table] if table else []
     if tag == "blockquote":
         inner = "\n\n".join(_blocks(element))
-        return ["\n".join(f"> {line}".rstrip() for line in inner.splitlines())] if inner else []
+        return (
+            ["\n".join(f"> {line}".rstrip() for line in inner.splitlines())]
+            if inner
+            else []
+        )
     if tag == "hr":
         return ["---"]
     if tag in {"summary", "dt"}:
@@ -203,7 +220,11 @@ def _cell(cell: Element) -> str:
 
 def _table(element: Element) -> str:
     rows = [
-        [_cell(c) for c in row.children if isinstance(c, Element) and c.tag in {"th", "td"}]
+        [
+            _cell(c)
+            for c in row.children
+            if isinstance(c, Element) and c.tag in {"th", "td"}
+        ]
         for row in _rows(element)
     ]
     rows = [row for row in rows if row]

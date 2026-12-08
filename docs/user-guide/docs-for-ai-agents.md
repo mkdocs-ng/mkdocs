@@ -34,12 +34,12 @@ plugin comes with MkDocs NG, and it works with every theme.
 
 ## What you get
 
-| Output | Address | What it holds |
-| --- | --- | --- |
-| A Markdown version of each page | The page's source path, e.g. `user-guide/install.md` | The page's own Markdown, with macros and snippets expanded and relative links still working. |
-| `llms.txt` | Site root | The site name and description, then a link to every page's Markdown, grouped by navigation section, each with the page's `description`. |
-| `llms-full.txt` | Site root (with `full_output`) | Every page in navigation order, in one file. |
-| A Markdown link in every page's `<head>` | `<link rel="alternate" type="text/markdown">` | Tells agents, crawlers and browser tools where the Markdown version is, and where `llms.txt` is. |
+Output | Address | What it holds
+--- | --- | ---
+A Markdown version of each page | The page's source path, e.g. `user-guide/install.md` | The page's own Markdown, with macros and snippets expanded and relative links still working.
+`llms.txt` | Site root | The site name and description, then a link to every page's Markdown, grouped by navigation section, each with the page's `description`.
+`llms-full.txt` | Site root (with `full_output`) | Every page in navigation order, in one file.
+A Markdown link in every page's `<head>` | `<link rel="alternate" type="text/markdown">` | Tells agents, crawlers and browser tools where the Markdown version is, and where `llms.txt` is.
 
 Each language of a [multi-language site](multi-language-sites.md) gets its
 own `llms.txt` and Markdown pages under its directory.
@@ -67,10 +67,10 @@ An HTTP client for the service.
 
 **Parameters:**
 
-| Name | Type | Description | Default |
-| --- | --- | --- | --- |
-| `base_url` | `str` | Where the service runs. | *required* |
-| `timeout` | `float` | Seconds before a request fails. | `10.0` |
+Name | Type | Description | Default
+--- | --- | --- | ---
+`base_url` | `str` | Where the service runs. | *required*
+`timeout` | `float` | Seconds before a request fails. | `10.0`
 ````
 
 So an agent reading `llms-full.txt` gets the whole manual: your guides as
@@ -90,8 +90,8 @@ code listings (`show_source`) are left out.
 `mkdocs serve` does content negotiation out of the box, so you can try it
 locally:
 
-```console
-$ curl -H "Accept: text/markdown" http://127.0.0.1:8000/user-guide/
+```bash
+curl -H "Accept: text/markdown" http://127.0.0.1:8000/user-guide/
 ```
 
 On a static host, content negotiation needs a small function on the server.
