@@ -67,10 +67,10 @@ An HTTP client for the service.
 
 **Parameters:**
 
-Name | Type | Description | Default
---- | --- | --- | ---
-`base_url` | `str` | Where the service runs. | *required*
-`timeout` | `float` | Seconds before a request fails. | `10.0`
+| Name | Type | Description | Default |
+| --- | --- | --- | --- |
+| `base_url` | `str` | Where the service runs. | *required* |
+| `timeout` | `float` | Seconds before a request fails. | `10.0` |
 ````
 
 So an agent reading `llms-full.txt` gets the whole manual: your guides as
