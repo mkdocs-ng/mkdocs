@@ -18,6 +18,18 @@ configuration stay the same:
 pip install -U mkdocs-ng
 ```
 
+## Error messages
+
+If MkDocs 1.6.1 shows one of these, MkDocs NG fixes it. The tables below have
+the details.
+
+What you see with MkDocs 1.6.1 | Cause | Fixed in
+------------------------------ | ----- | --------
+`ValueError: Invalid IPv6 URL`, and the build stops | A malformed link such as `http://[::1` in a page | 1.7.2
+`FileNotFoundError: [Errno 2] No such file or directory` for a file in `docs_dir`, and the build stops | A broken (dangling) symlink in `docs_dir` | 1.7.2
+`mkdocs build --quiet --strict` passes in CI although the site has warnings | `--quiet` stopped warnings from being counted | 1.9.0
+`mkdocs serve` doesn't rebuild when files change | `click` 8.2 or later changed how the `serve` options are read | 1.7.3
+
 ## Configuration
 
 Upstream issue | Symptom | Fixed in

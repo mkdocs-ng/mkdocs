@@ -50,6 +50,9 @@ themes, plugins and Markdown extensions in the
 > [!NOTE]
 > **MkDocs NG** is published on PyPI as `mkdocs-ng` while keeping the `mkdocs`
 > command, imports and configuration unchanged — a drop-in replacement.
+> It replaces `mkdocs==1.6.1` directly: MkDocs NG 1.7 and later continue the
+> 1.6.1 line, and the built-in `mkdocs` and `readthedocs` themes are included,
+> with no extra theme package to install.
 >
 > Highlights beyond the last upstream release: Python 3.10–3.15 support,
 > built-in `llms.txt` and per-page Markdown output for LLMs and coding agents,
@@ -91,6 +94,13 @@ always takes precedence, so leave the upstream package installed. See
 [Plugins, themes and the `mkdocs` package][plugins-install] for details, and
 [Switching to MkDocs NG][migrating] for what behaves differently from upstream
 MkDocs.
+
+Sites built with MkDocs NG include the docs of
+[cstk](https://jotjunior.github.io/cstk/),
+[Convolver](https://jrp2014.github.io/convolver/),
+[SlopeCraft](https://slopecraft.rtfd.io/) and the
+[circleci-tools](https://github.com/circleci-tools/CircleCI) Kotlin client for
+the CircleCI API.
 
 ## Support
 

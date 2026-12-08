@@ -80,6 +80,9 @@ the plugin and theme APIs, so switching is a package change:
 pip install mkdocs-ng
 ```
 
+*   **A direct replacement for 1.6.1.** MkDocs NG 1.7 and later continue the
+    1.6.1 line, and the built-in `mkdocs` and `readthedocs` themes are
+    included, with no extra theme package to install.
 *   **Your plugins keep working.** Every change is tested by building sites
     with around 30 popular plugins, themes and Markdown extensions.
 *   **Regular releases.** <!-- release-count --> releases since April 2026,
@@ -92,6 +95,12 @@ pip install mkdocs-ng
 *   **Open governance.** Who maintains it, how decisions are made and what
     happens if a maintainer steps away is written down in
     [Governance](../about/governance.md).
+*   **In use outside the project.** Sites built with it include the docs of
+    [cstk](https://jotjunior.github.io/cstk/),
+    [Convolver](https://jrp2014.github.io/convolver/),
+    [SlopeCraft](https://slopecraft.rtfd.io/) and the
+    [circleci-tools](https://github.com/circleci-tools/CircleCI) Kotlin client
+    for the CircleCI API.
 
 To try it on your site before you change anything, see
 [Switching to MkDocs NG](migrating.md#try-it-first). Switching back is the

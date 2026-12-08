@@ -14,6 +14,11 @@ so switching is a package change, not a migration of your site. Your Markdown,
 configuration, plugins and themes stay as they are, and
 [switching back](#switching-back) is the same one-line change.
 
+MkDocs NG replaces `mkdocs==1.6.1`, the last upstream 1.x release, directly:
+its 1.7 and later releases continue the 1.6.1 line. The built-in `mkdocs` and
+`readthedocs` themes are included, so a site that uses one of them needs no
+extra theme package.
+
 ## Try it first
 
 To see whether your site builds with MkDocs NG before you change anything, run
