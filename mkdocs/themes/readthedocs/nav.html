@@ -8,9 +8,11 @@
     <ul{% if nav_item.active %} class="current"{% endif %}>
         {%- if nav_item.is_section %}
             {%- for nav_item in nav_item.children %}
+                {%- call nav_fragment(nav_item, navlevel) %}
                 <li class="toctree-l{{ navlevel }}{% if nav_item.active%} current{%endif%}">
                     {%- include 'nav.html' %}
                 </li>
+                {%- endcall %}
             {%- endfor %}
         {%- elif nav_item.is_page %}
             {#- Skip first level of toc which is page title. #}

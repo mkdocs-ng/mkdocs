@@ -122,6 +122,11 @@ strict_help = (
 theme_help = "The theme to use when building your documentation."
 theme_choices = sorted(utils.get_theme_names())
 site_dir_help = "The directory to output the result of the documentation build."
+jobs_help = (
+    "How many processes convert the Markdown pages: 0 for one per CPU, up to 8 "
+    "(the default), 1 for this process only. Only used when every Markdown "
+    "extension is known to be safe for it; the built site is the same either way."
+)
 language_help = (
     "Build only this language of a multi-language site (the code from 'languages'). "
     "Can be given more than once."
@@ -324,12 +329,20 @@ def serve_command(**kwargs):
 )
 @common_config_options
 @click.option("-d", "--site-dir", type=click.Path(), help=site_dir_help)
+@click.option(
+    "-j",
+    "--jobs",
+    type=click.IntRange(min=0),
+    default=0,
+    show_default=True,
+    help=jobs_help,
+)
 @common_options
-def build_command(clean, **kwargs):
+def build_command(clean, jobs, **kwargs):
     """Build the MkDocs documentation."""
     _enable_warnings()
     unset_default_source_values(kwargs, "strict", "use_directory_urls")
-    mkdocs.build(**kwargs, dirty=not clean)
+    mkdocs.build(**kwargs, dirty=not clean, jobs=jobs)
 
 
 @cli.command(name="gh-deploy")

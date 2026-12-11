@@ -24,6 +24,11 @@ print(f"Built site to {config.site_dir}")
 The loaded configuration is returned, so you can inspect or reuse it (for
 example `config.site_dir` or `config.site_url`).
 
+Unlike `mkdocs build`, `mkdocs.build()` converts every page in the calling
+process, unless you pass `jobs=0` (one process per CPU, up to 8) or a number of
+processes. Starting a process may import your script again, so a script that
+passes `jobs` must keep its code under `if __name__ == "__main__":`.
+
 ### Overriding configuration in code
 
 Any configuration option can be overridden directly from Python, without

@@ -113,9 +113,11 @@
               {%- endif %}
               <ul{% if nav_item.active %} class="current"{% endif %}>
                 {%- for nav_item in nav_item.children %}
+                  {%- call nav_fragment(nav_item, navlevel) %}
                   <li class="toctree-l{{ navlevel }}{% if nav_item.active %} current{% endif %}">
                     {%- include 'nav.html' %}
                   </li>
+                  {%- endcall %}
                 {%- endfor %}
               </ul>
               {%- endcall %}

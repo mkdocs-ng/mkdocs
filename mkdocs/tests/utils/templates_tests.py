@@ -245,14 +245,19 @@ class NavFragmentCacheBuildTests(unittest.TestCase):
 
         @tempdir(files=self.DOCS)
         def run(self, docs_dir):
-            for theme in ("mkdocs", "readthedocs"):
+            for theme in (
+                {"name": "mkdocs"},
+                {"name": "readthedocs"},
+                {"name": "readthedocs", "collapse_navigation": False},
+                {"name": "readthedocs", "navigation_depth": 2},
+            ):
                 for use_directory_urls in (True, False):
                     for nav in (self.NAV, None):
                         with self.subTest(
                             theme=theme, urls=use_directory_urls, nav=bool(nav)
                         ):
                             cfg = dict(
-                                theme={"name": theme},
+                                theme=theme,
                                 use_directory_urls=use_directory_urls,
                                 nav=nav,
                                 site_url="https://example.com/docs/",
