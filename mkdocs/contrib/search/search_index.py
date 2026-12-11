@@ -9,7 +9,7 @@ import subprocess
 from html.parser import HTMLParser
 from typing import TYPE_CHECKING
 
-from mkdocs.structure import render_cache
+from mkdocs.structure import prerender, render_cache
 from mkdocs.utils.rendering import _strip_tags
 
 if TYPE_CHECKING:
@@ -49,10 +49,12 @@ class SearchIndex:
                 return toc_item_r
         return None
 
-    def _add_entry(self, title: str | None, text: str, loc: str) -> None:
+    def _add_entry(
+        self, title: str | None, text: str, loc: str, *, normalized: bool = False
+    ) -> None:
         """A simple wrapper to add an entry, dropping bad characters."""
-        text = text.replace("\u00a0", " ")
-        text = re.sub(r"[ \t\n\r\f\v]+", " ", text.strip())
+        if not normalized:
+            text = _normalize_text(text)
 
         # Strip HTML tags from the title to prevent raw HTML from appearing
         # in search results (which could also be an XSS vector).
@@ -101,6 +103,11 @@ class SearchIndex:
     def _add_entries_for_page(self, page: Page) -> None:
         # Parse the HTML of the page into the text of each section.
         assert page.content is not None
+        # `mkdocs build` may have parsed it in another process already.
+        texts: _PageTexts | None = prerender.search_texts.pop(page.content, None)
+        if texts is not None and type(self) is SearchIndex:
+            self._add_page_texts(page, texts)
+            return
         parser = _parse_content(page.content)
 
         # Get the absolute URL for the page, this is then
@@ -118,6 +125,24 @@ class SearchIndex:
         if self.config["indexing"] in ["full", "sections"]:
             for section in parser.data:
                 self.create_entry_for_section(section, page.toc, url)
+
+    def _add_page_texts(self, page: Page, texts: _PageTexts) -> None:
+        # The same entries as above, from texts that are already normalized.
+        url = page.url
+        full = self.config["indexing"] == "full"
+        self._add_entry(
+            title=page.title, text=texts.text if full else "", loc=url, normalized=True
+        )
+        if self.config["indexing"] in ["full", "sections"]:
+            for id_, text in texts.sections:
+                toc_item = self._find_toc_by_id(page.toc, id_)
+                if toc_item is not None:
+                    self._add_entry(
+                        title=toc_item.title,
+                        text=text if full else "",
+                        loc=url + toc_item.url,
+                        normalized=True,
+                    )
 
     def create_entry_for_section(
         self, section: ContentSection, toc: TableOfContents, abs_url: str
@@ -380,6 +405,31 @@ def _fast_parse(content: str) -> _ParsedContent | None:
                 # A self-closing heading, `<h2/>`, ends right away.
                 in_header = not m.group(0).endswith("/>")
         pos = m.end()
+
+
+_SPACES_RE = re.compile(r"[ \t\n\r\f\v]+")
+
+
+def _normalize_text(text: str) -> str:
+    text = text.replace("\u00a0", " ")
+    return _SPACES_RE.sub(" ", text.strip())
+
+
+class _PageTexts:
+    """The normalized text of a page and of each of its sections, by heading ID."""
+
+    def __init__(self, text: str, sections: list[tuple[str | None, str]]) -> None:
+        self.text = text
+        self.sections = sections
+
+
+def _page_texts(content: str) -> _PageTexts:
+    """What the search index takes from the HTML of a page, in any `indexing` mode."""
+    parsed = _parse_content(content)
+    return _PageTexts(
+        _normalize_text(parsed.stripped_html.rstrip("\n")),
+        [(s.id, _normalize_text(" ".join(s.text))) for s in parsed.data],
+    )
 
 
 def _parse_content(content: str) -> _ParsedContent | ContentParser:

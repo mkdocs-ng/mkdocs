@@ -23,6 +23,7 @@ def build(
     theme: str | None = None,
     use_directory_urls: bool | None = None,
     language: str | Sequence[str] | None = None,
+    jobs: int | None = None,
     **kwargs: Any,
 ) -> MkDocsConfig:
     """
@@ -49,6 +50,11 @@ def build(
             Overrides the `use_directory_urls` value from the config file.
         language: For a multi-language site, build only this language (a code
             from `languages`), or only these languages. All by default.
+        jobs: How many processes may convert the Markdown pages: `0` for one
+            per CPU (up to 8), like `mkdocs build`. By default, and with `1`,
+            this process converts them all. Starting a process may import the
+            `__main__` module again, so a script that passes `jobs` must guard
+            its code with `if __name__ == "__main__":`.
         **kwargs: Any other configuration option to override the values from
             the config file, for example `site_name`, `nav` or `plugins`.
 
@@ -83,11 +89,15 @@ def build(
         use_directory_urls=use_directory_urls,
         **kwargs,
     )
+    from mkdocs.structure import prerender
+
     _select_languages(config, language)
     config.plugins.on_startup(command="build", dirty=dirty)
+    previous_jobs, prerender.jobs = prerender.jobs, jobs
     try:
         _build(config, dirty=dirty)
     finally:
+        prerender.jobs = previous_jobs
         config.plugins.on_shutdown()
     return config
 

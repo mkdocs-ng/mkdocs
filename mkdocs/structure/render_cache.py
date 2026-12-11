@@ -423,6 +423,85 @@ class _Entry:
         )
 
 
+def conversion_context(config: MkDocsConfig) -> str | None:
+    """
+    What the conversion of every page depends on, besides its Markdown, its URL
+    and the files its links point to; or None if an extension may depend on more.
+    """
+    if not all(_is_cacheable(ext) for ext in config.markdown_extensions):
+        return None
+    names = [_describe_extension(ext) for ext in config.markdown_extensions]
+    parts = [
+        mkdocs.__version__,
+        repr(names),
+        repr(_describe(config.mdx_configs or {})),
+        repr(config.use_directory_urls),
+        repr(_describe(dict(config.validation))),
+    ]
+    return hashlib.sha256("\0".join(parts).encode()).hexdigest()
+
+
+def conversion_key(context: str, file: File, markdown: str) -> str:
+    """What the conversion of a page depends on, besides the files its links point to."""
+    return hashlib.sha256(
+        f"{context}\0{file.src_uri}\0{file.url}\0{file.inclusion.name}\0"
+        f"{markdown}".encode()
+    ).hexdigest()
+
+
+def record_conversion(
+    page: Page, files: Files, convert: Callable[[Files], None]
+) -> _Entry:
+    """Convert `page` with `convert(files)`, and keep the results and the log messages."""
+    handler = _CapturedLogs()
+    recording = _RecordingFiles(files)
+    loggers = [logging.getLogger(), logging.getLogger("mkdocs")]
+    for logger in loggers:
+        logger.addHandler(handler)
+    try:
+        convert(recording)  # type: ignore[arg-type]
+    finally:
+        for logger in loggers:
+            logger.removeHandler(handler)
+    links = page.links_to_anchors
+    assert page.content is not None
+    return _Entry(
+        content=page.content,
+        toc_tokens=copy.deepcopy(page._toc_tokens),
+        title=page._title_from_render,
+        present_anchor_ids=set(page.present_anchor_ids or ()),
+        links_to_anchors=(
+            None
+            if links is None
+            else {f.src_uri: dict(anchors) for f, anchors in links.items()}
+        ),
+        logs=handler.records,
+        lookups=recording.lookups,
+    )
+
+
+def apply_entry(page: Page, entry: _Entry, files: Files) -> None:
+    """Log the messages of a recorded conversion, and give `page` its results."""
+    from mkdocs.structure.toc import get_toc
+
+    for record in entry.logs:
+        logger = logging.getLogger(record.name)
+        if logger.isEnabledFor(record.levelno):
+            logger.handle(record)
+    page.content = entry.content
+    page._toc_tokens = copy.deepcopy(entry.toc_tokens)
+    page.toc = get_toc(page._toc_tokens)
+    page._title_from_render = entry.title
+    page.present_anchor_ids = set(entry.present_anchor_ids)
+    if entry.links_to_anchors is not None:
+        links = {}
+        for src_uri, anchors in entry.links_to_anchors.items():
+            target = files.get_file_from_path(src_uri)
+            if target is not None:
+                links[target] = dict(anchors)
+        page.links_to_anchors = links
+
+
 class RenderCache:
     def __init__(self) -> None:
         self._entries: dict[str, _Entry] = {}
@@ -460,17 +539,7 @@ class RenderCache:
         """What every page's conversion depends on in this build, or None if unsafe."""
         if self._build_key is not None and self._build_key[0] == id(config):
             return self._build_key[1]
-        result: str | None = None
-        if all(_is_cacheable(ext) for ext in config.markdown_extensions):
-            names = [_describe_extension(ext) for ext in config.markdown_extensions]
-            parts = [
-                mkdocs.__version__,
-                repr(names),
-                repr(_describe(config.mdx_configs or {})),
-                repr(config.use_directory_urls),
-                repr(_describe(dict(config.validation))),
-            ]
-            result = hashlib.sha256("\0".join(parts).encode()).hexdigest()
+        result = conversion_context(config)
         self._build_key = (id(config), result)
         return result
 
@@ -600,62 +669,15 @@ class RenderCache:
         if context is None or page.markdown is None:
             convert(files)
             return
-        file = page.file
-        key = hashlib.sha256(
-            f"{context}\0{file.src_uri}\0{file.url}\0{file.inclusion.name}\0"
-            f"{page.markdown}".encode()
-        ).hexdigest()
+        key = conversion_key(context, page.file, page.markdown)
         self._used.add(key)
 
         entry = self._entries.get(key)
         if entry is None or not entry.still_valid(files):
-            entry = self._entries[key] = self._record(page, files, convert)
-        else:
-            for record in entry.logs:
-                logging.getLogger(record.name).handle(record)
-
-        page.content = entry.content
-        from mkdocs.structure.toc import get_toc
-
-        page.toc = get_toc(copy.deepcopy(entry.toc_tokens))
-        page._title_from_render = entry.title
-        page.present_anchor_ids = set(entry.present_anchor_ids)
-        if entry.links_to_anchors is not None:
-            links = {}
-            for src_uri, anchors in entry.links_to_anchors.items():
-                target = files.get_file_from_path(src_uri)
-                if target is not None:
-                    links[target] = dict(anchors)
-            page.links_to_anchors = links
-
-    def _record(
-        self, page: Page, files: Files, convert: Callable[[Files], None]
-    ) -> _Entry:
-        handler = _CapturedLogs()
-        recording = _RecordingFiles(files)
-        loggers = [logging.getLogger(), logging.getLogger("mkdocs")]
-        for logger in loggers:
-            logger.addHandler(handler)
-        try:
-            convert(recording)  # type: ignore[arg-type]
-        finally:
-            for logger in loggers:
-                logger.removeHandler(handler)
-        links = page.links_to_anchors
-        assert page.content is not None
-        return _Entry(
-            content=page.content,
-            toc_tokens=copy.deepcopy(page._toc_tokens),
-            title=page._title_from_render,
-            present_anchor_ids=set(page.present_anchor_ids or ()),
-            links_to_anchors=(
-                None
-                if links is None
-                else {f.src_uri: dict(anchors) for f, anchors in links.items()}
-            ),
-            logs=handler.records,
-            lookups=recording.lookups,
-        )
+            entry = self._entries[key] = record_conversion(page, files, convert)
+            # Already logged and set by the conversion itself.
+            return
+        apply_entry(page, entry, files)
 
 
 # Set by `mkdocs serve` for the duration of the server.

@@ -301,12 +301,14 @@ class Page(StructureItem):
         if self.markdown is None:
             raise RuntimeError("`markdown` field hasn't been set (via `read_source`)")
 
-        from mkdocs.structure import render_cache
+        from mkdocs.structure import prerender, render_cache
 
         cache = render_cache.active
         if cache is not None:
             cache.render(self, config, files, lambda f: self._convert(config, f))
-        else:
+        elif prerender.active is None or not prerender.active.render(
+            self, config, files
+        ):
             self._convert(config, files)
 
     def _convert(self, config: MkDocsConfig, files: Files) -> None:

@@ -13,7 +13,7 @@ from jinja2.exceptions import TemplateNotFound
 import mkdocs
 from mkdocs import languages, utils
 from mkdocs.exceptions import Abort, BuildError
-from mkdocs.structure import render_cache
+from mkdocs.structure import prerender, render_cache
 from mkdocs.structure.files import (
     File,
     Files,
@@ -463,14 +463,27 @@ def _build(
 
         log.debug("Reading markdown pages.")
         excluded = []
-        for file in files.documentation_pages(inclusion=inclusion):
-            log.debug(f"Reading: {file.src_uri}")
-            if file.page is None and file.inclusion.is_not_in_nav():
-                if serve_url and file.inclusion.is_excluded():
-                    excluded.append(urljoin(serve_url, file.url))
-                Page(None, file, config)
-            assert file.page is not None
-            _populate_page(file.page, config, files, dirty)
+        doc_pages = files.documentation_pages(inclusion=inclusion)
+        # Convert the pages' Markdown in other processes ahead of the build, when
+        # the result is sure to be the same.
+        workers = 0
+        if not dirty and render_cache.active is None and prerender.active is None:
+            workers = prerender.worker_count(len(doc_pages))
+        if workers:
+            prerender.active = prerender.Prerender(config, files, doc_pages, workers)
+        try:
+            for file in doc_pages:
+                log.debug(f"Reading: {file.src_uri}")
+                if file.page is None and file.inclusion.is_not_in_nav():
+                    if serve_url and file.inclusion.is_excluded():
+                        excluded.append(urljoin(serve_url, file.url))
+                    Page(None, file, config)
+                assert file.page is not None
+                _populate_page(file.page, config, files, dirty)
+        finally:
+            if workers and prerender.active is not None:
+                prerender.active.close()
+                prerender.active = None
         if excluded:
             log.info(
                 "The following pages are being built only for the preview "
@@ -537,6 +550,7 @@ def _build(
 
     finally:
         logger.removeHandler(warning_counter)
+        prerender.search_texts.clear()
         if site_output is not None:
             site_output.end_build(success=success)
 

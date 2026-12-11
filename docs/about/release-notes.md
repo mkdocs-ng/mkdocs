@@ -63,6 +63,7 @@ Who maintains MkDocs NG and what happens if they step away is described in
 
 * Sites with many headings or `mkdocstrings` API pages build up to 20% faster again: since 1.11.2, every heading made MkDocs look at all the raw HTML of the page again. The `vacanza/holidays` docs build in 16.1 s instead of 20.6 s. #209
 * The `readthedocs` theme renders the navigation entries of the current section once per build, not once per page. #209
+* `mkdocs build` converts Markdown in several processes, one per CPU up to 8, when every Markdown extension is known to be safe for it (as for the `mkdocs serve` cache). The built site and the warnings are the same; plugin events still run in order. A 1,000-page site builds in 3.6 s instead of 8.4 s on 4 cores. `-j 1` turns it off.
 
 ## Version 1.11.4 (2026-11-29)
 

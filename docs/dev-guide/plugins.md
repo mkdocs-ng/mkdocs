@@ -405,6 +405,15 @@ class MyExtension(markdown.Extension):
     mkdocs_cacheable = True
 ```
 
+NOTE: **New in version 1.12:** under the same condition, `mkdocs build` on the
+command line converts the pages in other processes, ahead of the build. Every
+page event still runs in the build's process, in the same order, and a page only
+takes the result when its Markdown after `on_page_markdown` is the one that was
+converted. So an extension that says it is safe to reuse must also give the same
+HTML in another process, and its config must survive `pickle`; when it doesn't,
+the pages are converted in the build's process. `mkdocs build -j 1` converts
+them all there.
+
 NOTE: **New in version 1.11:** during `mkdocs serve`, a rebuild may also reuse
 the theme's HTML of a page whose template context didn't change, instead of
 rendering the template again (see

@@ -362,6 +362,26 @@ class CLITests(unittest.TestCase):
 
     @mock.patch("mkdocs.config.load_config", autospec=True)
     @mock.patch("mkdocs.commands.build.build", autospec=True)
+    def test_build_jobs(self, mock_build, mock_load_config):
+        from mkdocs.structure import prerender
+
+        seen = []
+        mock_build.side_effect = lambda *a, **k: seen.append(prerender.jobs)
+        for args, expected in [([], 0), (["-j", "1"], 1), (["--jobs", "3"], 3)]:
+            result = self.runner.invoke(
+                cli.cli, ["build", *args], catch_exceptions=False
+            )
+            self.assertEqual(result.exit_code, 0)
+            self.assertEqual(seen[-1], expected)
+            self.assertIsNone(prerender.jobs)
+        result = self.runner.invoke(cli.cli, ["build", "-j", "-1"])
+        self.assertEqual(result.exit_code, 2)
+        # Not from the config: `jobs` isn't a config option.
+        for call in mock_load_config.call_args_list:
+            self.assertNotIn("jobs", call.kwargs)
+
+    @mock.patch("mkdocs.config.load_config", autospec=True)
+    @mock.patch("mkdocs.commands.build.build", autospec=True)
     def test_build_config_file(self, mock_build, mock_load_config):
         result = self.runner.invoke(
             cli.cli, ["build", "--config-file", "mkdocs.yml"], catch_exceptions=False
