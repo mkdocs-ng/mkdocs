@@ -36,7 +36,7 @@
 
 ## About
 
-- [Release Notes](https://mkdocs-ng.org/about/release-notes.md): Release notes for every MkDocs NG version, and the versioning and support rules: MkDocs NG 1.x gets fixes until at least 2028-12-31.
+- [Release Notes](https://mkdocs-ng.org/about/release-notes.md): Release notes for every MkDocs NG version, and the versioning and support rules: MkDocs NG 1.x is maintained for the long term.
 - [Fixed Upstream Issues](https://mkdocs-ng.org/about/fixed-upstream-issues.md): Long-standing upstream MkDocs bugs that are fixed in MkDocs NG, with the release that fixed each one. Upgrading is a one-line change.
 - [MkDocs Alternatives](https://mkdocs-ng.org/about/comparison.md): MkDocs NG, ProperDocs, Zensical, MkDocs 1.6 and MkDocs 2.0 compared: which ones run your plugins and themes, how fast they build, and which one to use.
 - [Contributing](https://mkdocs-ng.org/about/contributing.md): How to report bugs, propose changes and send pull requests to MkDocs NG, the maintained fork of MkDocs 1.x.

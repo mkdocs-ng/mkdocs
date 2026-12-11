@@ -692,8 +692,8 @@ pip install mkdocs-ng
 *   **Regular releases.** 12 releases since April 2026,
     the latest on 2026-12-11; see the
     [release notes](../about/release-notes.md).
-*   **A dated support promise.** MkDocs NG 1.x gets bug, security and
-    compatibility fixes until at least 2028-12-31; see
+*   **Long-term maintenance.** MkDocs NG 1.x keeps getting bug, security
+    and compatibility fixes, with no end date planned; see
     [Versioning and support](../about/release-notes.md#versioning-and-support).
 *   **Current Python.** It supports Python 3.10 to 3.15.
 *   **Open governance.** Who maintains it, how decisions are made and what
@@ -878,7 +878,7 @@ prepared by you or by a coding agent, go through these steps:
     themselves. If they don't watch your docs requirements yet, add them.
 6.  **Say how to go back.** In the pull request, mention that
     [switching back](#switching-back) is the same one-line change, and that
-    MkDocs NG 1.x gets fixes until at least 2028-12-31 (see
+    MkDocs NG 1.x is maintained for the long term (see
     [Versioning and support]).
 
 ## What changes
@@ -7616,10 +7616,11 @@ without checking every plugin first:
     end of life, and the release notes of the release before announce it.
 *   **Security fixes** go into the latest release. See the
     [security policy](https://github.com/mkdocs-ng/mkdocs/security/policy).
-*   **How long**: MkDocs NG 1.x gets bug, security and compatibility fixes
-    until at least **2028-12-31**. If a new major version comes out, 1.x keeps
-    getting security fixes for at least 12 months after it, and never stops
-    before that date.
+*   **How long**: MkDocs NG 1.x is maintained for the long term, with no end
+    date planned. It keeps getting bug, security and compatibility fixes, so
+    that your sites keep building as Python, Markdown and plugins move on.
+    Feature ideas are welcome in the
+    [issue tracker](https://github.com/mkdocs-ng/mkdocs/issues).
 
 Who maintains MkDocs NG and what happens if they step away is described in
 [Governance](governance.md).
@@ -7669,7 +7670,7 @@ A bug-fix release: links in raw HTML, Chinese and Japanese search, mike when Pro
 ### Added
 
 * A guide to [publishing several versions of your docs](../user-guide/versioned-docs.md) with mike. [#173](https://github.com/mkdocs-ng/mkdocs/issues/173)
-* A [Governance](governance.md) page says who maintains MkDocs NG, how decisions are made and what happens if the maintainers step away. The [versioning rules](#versioning-and-support) now say that 1.x is supported until at least 2028-12-31.
+* A [Governance](governance.md) page says who maintains MkDocs NG, how decisions are made and what happens if the maintainers step away. The [versioning rules](#versioning-and-support) now say how long 1.x is supported.
 
 ### Changed
 

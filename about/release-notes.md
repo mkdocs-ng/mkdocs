@@ -34,10 +34,11 @@ without checking every plugin first:
     end of life, and the release notes of the release before announce it.
 *   **Security fixes** go into the latest release. See the
     [security policy](https://github.com/mkdocs-ng/mkdocs/security/policy).
-*   **How long**: MkDocs NG 1.x gets bug, security and compatibility fixes
-    until at least **2028-12-31**. If a new major version comes out, 1.x keeps
-    getting security fixes for at least 12 months after it, and never stops
-    before that date.
+*   **How long**: MkDocs NG 1.x is maintained for the long term, with no end
+    date planned. It keeps getting bug, security and compatibility fixes, so
+    that your sites keep building as Python, Markdown and plugins move on.
+    Feature ideas are welcome in the
+    [issue tracker](https://github.com/mkdocs-ng/mkdocs/issues).
 
 Who maintains MkDocs NG and what happens if they step away is described in
 [Governance](governance.md).
@@ -87,7 +88,7 @@ A bug-fix release: links in raw HTML, Chinese and Japanese search, mike when Pro
 ### Added
 
 * A guide to [publishing several versions of your docs](../user-guide/versioned-docs.md) with mike. [#173](https://github.com/mkdocs-ng/mkdocs/issues/173)
-* A [Governance](governance.md) page says who maintains MkDocs NG, how decisions are made and what happens if the maintainers step away. The [versioning rules](#versioning-and-support) now say that 1.x is supported until at least 2028-12-31.
+* A [Governance](governance.md) page says who maintains MkDocs NG, how decisions are made and what happens if the maintainers step away. The [versioning rules](#versioning-and-support) now say how long 1.x is supported.
 
 ### Changed
 
