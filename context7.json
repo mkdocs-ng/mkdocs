@@ -11,6 +11,6 @@
     "Check a site with `mkdocs build --strict`, which turns warnings into errors.",
     "Don't install MkDocs 2.0 pre-releases (`pip install --pre`, `uv --prerelease allow`): they can't build sites that use `mkdocs.yml`.",
     "For docs that AI agents read, enable the built-in `llms_txt` plugin: it writes `llms.txt` and a Markdown version of every page.",
-    "MkDocs NG 1.x gets bug, security and compatibility fixes until at least 2028-12-31."
+    "MkDocs NG 1.x is maintained for the long term with bug, security and compatibility fixes; no end date is planned."
   ]
 }
