@@ -1141,6 +1141,63 @@ class RelativePathExtensionTests(unittest.TestCase):
             '<img src="img/a.png">',
         )
 
+    def test_raw_html_links_fixed_once_per_block(self):
+        # The `toc` extension runs every postprocessor once per heading: each raw
+        # HTML block must still be looked at only once (#209).
+        content = "\n\n".join(
+            f'## Part {i} <span>x</span>\n\n<p><img src="image.png"></p>'
+            for i in range(30)
+        )
+        from mkdocs.structure import pages
+
+        with mock.patch.object(
+            pages._RawHTMLLinksPostprocessor,
+            "_fix_tag",
+            autospec=True,
+            side_effect=pages._RawHTMLLinksPostprocessor._fix_tag,
+        ) as fix_tag:
+            result = self.get_rendered_result(
+                content=content, files=["non-index.md", "image.png"]
+            )
+        self.assertEqual(result.count('<img src="../image.png">'), 30)
+        self.assertNotIn('"image.png"', result)
+        self.assertEqual(fix_tag.call_count, 60)  # One `<p>` and one `<img>` each.
+
+    def test_raw_html_links_postprocessor_new_blocks_only(self):
+        import markdown
+
+        from mkdocs.structure import pages
+
+        cfg = load_config(docs_dir=DOCS_DIR)
+        fs = [
+            File(f, cfg.docs_dir, cfg.site_dir, cfg.use_directory_urls)
+            for f in ("non-index.md", "image.png")
+        ]
+        md = markdown.Markdown()
+        pp = pages._RawHTMLLinksPostprocessor(fs[0], Files(fs))
+        pp._register(md)
+        stash = md.htmlStash
+        stash.store('<img src="image.png">')
+        pp.run("")
+        self.assertEqual(stash.rawHtmlBlocks, ['<img src="../image.png">'])
+        # Already fixed: not looked at again, so not changed twice.
+        stash.store('<a href="image.png">')
+        pp.run("")
+        self.assertEqual(
+            stash.rawHtmlBlocks,
+            ['<img src="../image.png">', '<a href="../image.png">'],
+        )
+        # A block that something else replaced is looked at again.
+        stash.rawHtmlBlocks[0] = '<img src="image.png" alt="">'
+        pp.run("")
+        self.assertEqual(stash.rawHtmlBlocks[0], '<img src="../image.png" alt="">')
+        # `Markdown.reset()` starts a new list of blocks.
+        md.reset()
+        stash = md.htmlStash
+        stash.store('<img src="image.png">')
+        pp.run("")
+        self.assertEqual(stash.rawHtmlBlocks, ['<img src="../image.png">'])
+
     def test_raw_html_in_code_left_as_is(self):
         self.assertEqual(
             self.get_rendered_result(

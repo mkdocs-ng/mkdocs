@@ -59,6 +59,11 @@ Who maintains MkDocs NG and what happens if they step away is described in
 
 * A malformed URL such as `//[x` (a bracket left open) no longer crashes the build with a `ValueError` traceback. In `site_url`, `repo_url`, `edit_uri` and `edit_uri_template` it is a configuration error; in `extra_css`, `extra_javascript` and `nav` it logs a warning and is left unchanged, as links in Markdown already were. #203
 
+### Performance
+
+* Sites with many headings or `mkdocstrings` API pages build up to 20% faster again: since 1.11.2, every heading made MkDocs look at all the raw HTML of the page again. The `vacanza/holidays` docs build in 16.1 s instead of 20.6 s. #209
+* The `readthedocs` theme renders the navigation entries of the current section once per build, not once per page. #209
+
 ## Version 1.11.4 (2026-11-29)
 
 A compatibility fix: a site written for Material for MkDocs keeps building when it switches to another theme without Material installed.

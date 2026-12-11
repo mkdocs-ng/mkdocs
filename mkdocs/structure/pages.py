@@ -718,12 +718,36 @@ class _RawHTMLLinksPostprocessor(markdown.postprocessors.Postprocessor):
         super().__init__()
         self.file = file
         self.files = files
+        # The stash blocks this has fixed so far, by position. The `toc` extension
+        # runs every postprocessor once per heading, and extensions such as
+        # mkdocstrings convert Markdown again on the same instance, so `run` is
+        # called thousands of times per page: each call must only fix new blocks.
+        self._done: list[object] = []
+        self._done_for: list[str | etree.Element] | None = None
 
     def run(self, text: str) -> str:
         blocks = self.md.htmlStash.rawHtmlBlocks
-        for i, html in enumerate(blocks):
+        done = self._done
+        if blocks is not self._done_for:  # `Markdown.reset()` starts a new list.
+            self._done_for = blocks
+            done.clear()
+        n = len(blocks)
+        if len(done) > n:
+            del done[n:]
+        # Start at the first block that changed since the last call. Blocks are
+        # only ever appended, but look at each one cheaply in case a plugin swapped one.
+        start = 0
+        for start in range(len(done)):
+            if blocks[start] is not done[start]:
+                del done[start:]
+                break
+        else:
+            start = len(done)
+        for i in range(start, n):
+            html = blocks[i]
             if isinstance(html, str) and ("href" in html or "src" in html):
-                blocks[i] = _START_TAG_RE.sub(self._fix_tag, html)
+                html = blocks[i] = _START_TAG_RE.sub(self._fix_tag, html)
+            done.append(html)
         return text
 
     def _fix_tag(self, m: re.Match[str]) -> str:
