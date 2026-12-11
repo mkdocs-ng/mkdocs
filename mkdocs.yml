@@ -83,7 +83,10 @@ hooks:
 
 plugins:
   - search
-  - sumi
+  # Page dates come from git history: shown as "Last updated" and in the
+  # JSON-LD dateModified that search engines and AI answers use.
+  - sumi:
+      git_dates: true
   - llms_txt:
       full_output: true
   - redirects:
