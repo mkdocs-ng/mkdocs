@@ -22,8 +22,8 @@
 **MkDocs NG** is the maintained fork of [MkDocs][mkdocs/mkdocs] 1.x. Upstream
 MkDocs has had no 1.x release since August 2024, and its 2.0 rewrite can't
 build existing sites. MkDocs NG keeps the `mkdocs` command, `mkdocs.yml`,
-plugins and themes working, with bug, security and compatibility fixes until at
-least 2028-12-31. See [Is MkDocs still maintained?][is-maintained] and
+plugins and themes working, and is maintained for the long term with bug,
+security and compatibility fixes. See [Is MkDocs still maintained?][is-maintained] and
 [MkDocs alternatives compared][comparison].
 
 One `mkdocs.yml` turns a folder of Markdown files into a fast, static
