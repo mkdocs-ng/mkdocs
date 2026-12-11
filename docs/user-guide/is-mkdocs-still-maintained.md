@@ -88,8 +88,8 @@ pip install mkdocs-ng
 *   **Regular releases.** <!-- release-count --> releases since April 2026,
     the latest on <!-- latest-release-date -->; see the
     [release notes](../about/release-notes.md).
-*   **A dated support promise.** MkDocs NG 1.x gets bug, security and
-    compatibility fixes until at least 2028-12-31; see
+*   **Long-term maintenance.** MkDocs NG 1.x keeps getting bug, security
+    and compatibility fixes, with no end date planned; see
     [Versioning and support](../about/release-notes.md#versioning-and-support).
 *   **Current Python.** It supports Python 3.10 to 3.15.
 *   **Open governance.** Who maintains it, how decisions are made and what

@@ -152,7 +152,7 @@ prepared by you or by a coding agent, go through these steps:
     themselves. If they don't watch your docs requirements yet, add them.
 6.  **Say how to go back.** In the pull request, mention that
     [switching back](#switching-back) is the same one-line change, and that
-    MkDocs NG 1.x gets fixes until at least 2028-12-31 (see
+    MkDocs NG 1.x is maintained for the long term (see
     [Versioning and support]).
 
 ## What changes
