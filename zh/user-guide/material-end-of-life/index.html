@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="zh" data-palette="auto" data-layout="docs" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Material for MkDocs 将于 2027-05-05 停止维护（End of Life）。之后该换什么主题：MkDocs NG Material、Sumi、Zensical 或 MaterialX，各自适合谁，以及怎么切换。"><meta name="author" content="MkDocs NG Team"><link rel="canonical" href="https://mkdocs-ng.org/zh/user-guide/material-end-of-life/"><link rel="prev" href="../is-mkdocs-still-maintained/"><link rel="next" href="../../about/comparison/">
+  <link rel="alternate" hreflang="en" href="https://mkdocs-ng.org/user-guide/material-end-of-life/">
+  <link rel="alternate" hreflang="x-default" href="https://mkdocs-ng.org/user-guide/material-end-of-life/">
+  <link rel="alternate" hreflang="zh" href="https://mkdocs-ng.org/zh/user-guide/material-end-of-life/"><link rel="alternate" type="text/markdown" href="../material-end-of-life.md" title="Markdown"><link rel="alternate" type="text/plain" href="../../llms.txt" title="llms.txt">
+  <link rel="icon" href="../../img/favicon.svg">
+  <meta name="generator" content="mkdocs-1.12.0, sumi">
+  <meta name="theme-color" content="#f8f7f4">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Material for MkDocs 停止维护"><meta property="og:description" content="Material for MkDocs 将于 2027-05-05 停止维护（End of Life）。之后该换什么主题：MkDocs NG Material、Sumi、Zensical 或 MaterialX，各自适合谁，以及怎么切换。">
+  <meta property="og:site_name" content="MkDocs NG">
+  <meta property="og:locale" content="zh_CN"><meta property="og:url" content="https://mkdocs-ng.org/zh/user-guide/material-end-of-life/"><meta property="og:image" content="https://mkdocs-ng.org/zh/img/social.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Material for MkDocs 停止维护"><meta name="twitter:description" content="Material for MkDocs 将于 2027-05-05 停止维护（End of Life）。之后该换什么主题：MkDocs NG Material、Sumi、Zensical 或 MaterialX，各自适合谁，以及怎么切换。">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://mkdocs-ng.org/zh/#website","url":"https://mkdocs-ng.org/zh/","name":"MkDocs NG","description":"写 Markdown，出文档。持续维护、插件照常可用的 MkDocs。"},{"@type":"TechArticle","@id":"https://mkdocs-ng.org/zh/user-guide/material-end-of-life/#article","headline":"Material for MkDocs 停止维护","url":"https://mkdocs-ng.org/zh/user-guide/material-end-of-life/","inLanguage":"zh","isPartOf":{"@id":"https://mkdocs-ng.org/zh/#website"},"mainEntityOfPage":"https://mkdocs-ng.org/zh/user-guide/material-end-of-life/","description":"Material for MkDocs 将于 2027-05-05 停止维护（End of Life）。之后该换什么主题：MkDocs NG Material、Sumi、Zensical 或 MaterialX，各自适合谁，以及怎么切换。","image":"https://mkdocs-ng.org/zh/img/social.png","dateModified":"2026-12-14","author":{"@type":"Person","name":"MkDocs NG Team"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MkDocs NG","item":"https://mkdocs-ng.org/zh/"},{"@type":"ListItem","position":2,"name":"Material for MkDocs 停止维护","item":"https://mkdocs-ng.org/zh/user-guide/material-end-of-life/"}]}]}</script>
+  <title>Material for MkDocs 停止维护 · MkDocs NG</title>
+  <script>
+    (function () {
+      var d = document.documentElement, p = d.dataset.palette, s = null;
+      try { s = localStorage.getItem('sumi.palette'); } catch (e) {}
+      var mode = s || p;
+      if (mode === 'auto' || !mode) mode = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      d.dataset.theme = mode;
+      if (mode === 'dark') document.querySelector('meta[name="theme-color"]').content = '#141413';
+      d.dataset.mdColorScheme = mode === 'dark' ? 'slate' : 'default';
+      d.classList.replace('no-js', 'js');
+      // The reader's own reading width, from an earlier visit.
+      try { var w = localStorage.getItem('sumi.width'); if (w === 'wide' || w === 'full') d.dataset.width = w; } catch (e) {}
+      // A page opened inside the bilingual view shows its content only.
+      if (window.name === 'sumi-pane') d.classList.add('sumi-pane');
+      // Material's `document$`, for scripts written as `document$.subscribe(fn)`:
+      // Sumi loads whole pages, so it calls `fn` once the page is ready.
+      if (!window.document$) window.document$ = { subscribe: function (fn) {
+        var f = typeof fn === 'function' ? fn : fn && fn.next;
+        if (f) {
+          if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { f(document); });
+          else f(document);
+        }
+        return { unsubscribe: function () {} };
+      } };
+      // Material's storage helpers, used by its giscus and palette recipes; Sumi keeps no such state.
+      if (!window.__md_get) window.__md_get = function () { return null; };
+      if (!window.__md_set) window.__md_set = function () {};
+    })();
+  </script><style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style><script type="speculationrules">{"prefetch": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/*\\.(zip|gz|tgz|xz|pdf|epub|whl|tar|dmg|exe|msi|apk|mp4|webm|mp3|png|jpe?g|gif|svg|webp|avif|json|xml|txt|md)"}}, {"not": {"selector_matches": "[download], [target], [rel~=nofollow], [data-no-prefetch]"}}]}, "eagerness": "moderate"}]}</script>
+  <link rel="preload" href="../../assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../assets/css/sumi.css"><style>:root{--sumi-accent:#0061fe}[data-theme="dark"]{--sumi-accent:#0061fe}</style><link rel="stylesheet" href="../../css/extra.css">
+</head>
+<body>
+  <a class="sumi-skip" href="#content">跳到正文</a><header class="sumi-header">
+  <div class="sumi-header-inner">
+    <button class="sumi-icon-btn sumi-menu-btn" type="button" aria-label="菜单" aria-expanded="false"><svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg></button>
+    <a class="sumi-brand" href="../.." aria-label="MkDocs NG">
+      <img class="sumi-logo sumi-when-light" src="../../img/logo-mark.svg" alt="">
+      <img class="sumi-logo sumi-when-dark" src="../../img/logo-mark-dark.svg" alt="">
+      <span class="sumi-brand-name">MkDocs NG</span>
+    </a>
+    <div class="sumi-header-tools">
+      <button class="sumi-search-btn" type="button" data-sumi-palette aria-label="搜索">
+        <svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg><span class="sumi-search-label">搜索</span><kbd class="sumi-search-kbd" data-mod>Ctrl K</kbd>
+      </button>
+      <div class="sumi-menu sumi-lang-menu">
+        <button class="sumi-icon-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="语言" title="语言"><svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg></button>
+        <ul class="sumi-menu-list" role="menu">
+          <li role="none"><a role="menuitem" href="../../../user-guide/material-end-of-life/" hreflang="en" data-lang-link>English</a></li>
+          <li role="none"><a role="menuitem" href="./" hreflang="zh" data-lang-link aria-current="true">简体中文</a></li>
+        </ul>
+      </div>
+      <button class="sumi-icon-btn sumi-theme-btn" type="button" data-sumi-theme aria-label="切换深色模式" title="切换深色模式"><svg class="sumi-icon sumi-when-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg><svg class="sumi-icon sumi-when-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg></button>
+      <a class="sumi-icon-btn sumi-repo" href="https://github.com/mkdocs-ng/mkdocs/" aria-label="代码仓库" title="GitHub" rel="noopener"><svg class="sumi-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
+    </div>
+  </div>
+</header><div class="sumi-version-banner" hidden></div>
+  <div class="sumi-lang-suggest" data-lang="en" lang="en" hidden>
+    <span class="sumi-lang-suggest-text"><svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>This page is also available in English.</span>
+    <a class="sumi-lang-suggest-go" href="../../../user-guide/material-end-of-life/" hreflang="en" data-lang-link>Switch to English<svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+    <button class="sumi-icon-btn sumi-lang-suggest-close" type="button" aria-label="关闭"><svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+  </div>
+  <div class="sumi-shell">
+<aside class="sumi-sidebar" id="sumi-sidebar" aria-label="导航">
+  <div class="sumi-sidebar-inner">
+    <nav class="sumi-nav"><ul class="sumi-nav-list" data-depth="1">
+    <li class="sumi-nav-page"><a href="../..">首页</a></li>
+    <li class="sumi-nav-page"><a href="../choosing-a-docs-tool/">如何选择文档工具</a></li>
+    <li class="sumi-nav-page"><a href="../is-mkdocs-still-maintained/">MkDocs 还在维护吗？</a></li>
+    <li class="sumi-nav-page"><a href="./" aria-current="page" class="is-current">Material for MkDocs 停止维护</a></li>
+    <li class="sumi-nav-page"><a href="../../about/comparison/">MkDocs 替代方案对比</a></li>
+</ul></nav>
+  </div>
+</aside>
+    <main class="sumi-main" id="content">
+      <article class="sumi-article">
+        <div class="sumi-article-top"><div></div><div class="sumi-actions">
+  <button class="sumi-icon-btn sumi-chip-icon sumi-compare-btn" type="button" data-sumi-compare aria-label="打开双语对照" title="打开双语对照"><svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M12 3v18"/></svg></button>
+  <button class="sumi-chip-btn sumi-copy-page" type="button" data-sumi-copy-page aria-label="复制为 Markdown" title="复制为 Markdown"><svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>复制为 Markdown</span></button>
+  <div class="sumi-menu sumi-actions-menu">
+    <button class="sumi-icon-btn sumi-chip-icon" type="button" aria-haspopup="true" aria-expanded="false" aria-label="页面操作" title="页面操作"><svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+    <ul class="sumi-menu-list sumi-menu-right" role="menu">
+      <li role="none"><button role="menuitem" type="button" data-sumi-copy-rich><svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M9 12v-1h6v1"/><path d="M11 17h2"/><path d="M12 11v6"/></svg>复制排版</button></li>
+      <li role="none"><a role="menuitem" href="../material-end-of-life.md" target="_blank"><svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>查看 Markdown</a></li>
+      <li role="none"><a role="menuitem" href="https://github.com/mkdocs-ng/mkdocs/blob/main/docs-zh/user-guide/material-end-of-life.md" rel="noopener"><svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z"/></svg>编辑此页</a></li><li role="none" class="sumi-width-item"><button role="menuitem" type="button" data-sumi-width><svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 8 4 4-4 4"/><path d="M2 12h20"/><path d="m6 8-4 4 4 4"/></svg>阅读宽度<span class="sumi-menu-note" data-sumi-width-value>标准</span></button></li>
+      <li role="none" hidden><button role="menuitem" type="button" data-sumi-collapse><svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 20 5-5 5 5"/><path d="m7 4 5 5 5-5"/></svg><span>全部折叠</span><kbd class="sumi-menu-note">o</kbd></button></li>
+      <li role="none"><button role="menuitem" type="button" data-sumi-print><svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg>打印</button></li>
+      <li role="none"><a role="menuitem" href="../../print/"><svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v16"/><path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z"/></svg>打印版 · 全站</a></li>
+    </ul>
+  </div>
+</div>
+        </div>
+        <details class="sumi-toc-inline">
+          <summary><svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h.01"/><path d="M3 12h.01"/><path d="M3 19h.01"/><path d="M8 5h13"/><path d="M8 12h13"/><path d="M8 19h13"/></svg><span>本页目录</span><svg class="sumi-icon sumi-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <nav class="sumi-toc"><ul>
+  <li><a href="#at-a-glance" data-level="2">一览</a>
+  </li>
+  <li><a href="#which-theme-should-replace-material-for-mkdocs" data-level="2">用什么主题替代 Material for MkDocs？</a>
+  </li>
+  <li><a href="#keep-material-with-mkdocs-ng" data-level="2">用 MkDocs NG 继续使用 Material</a><ul>
+  <li><a href="#try-it-first" data-level="3">先试一下</a>
+  </li>
+  <li><a href="#switch" data-level="3">切换</a>
+  </li>
+  <li><a href="#switching-back" data-level="3">切换回去</a>
+  </li>
+</ul>
+  </li>
+  <li><a href="#sources" data-level="2">来源</a>
+  </li>
+</ul></nav>
+        </details>
+        <div class="sumi-content sumi-prose" data-pagefind-body><h1 id="material-for-mkdocs-end-of-life">Material for MkDocs 停止维护<a class="headerlink" href="#material-for-mkdocs-end-of-life" title="Permanent link"></a></h1>
+<p>Material for MkDocs 不再维护之后，该用什么主题。</p>
+<hr />
+<p>简短回答：<strong>想让站点保持原样，就换成 MkDocs NG Material，只需在依赖文件里改两行。</strong>
+它保留 <code>material</code> 主题，2027-05-05 之后继续获得安全和兼容性修复。想要一个更轻、更新、又能读取大部分 Material 配置的主题，用 <a href="https://sumi.mkdocs-ng.org/zh/" rel="external">Sumi</a>。如果你准备换一个新的构建工具，并且只用它支持的插件，Zensical 会保留 Material 的外观。</p>
+<p>Material for MkDocs 已进入维护模式。维护者宣布它将于 2027-05-05 停止维护，在此之前只提供关键修复和安全更新，9.8.0 版本每次构建都会打印这条通知。过了那一天，站点仍能构建，但 bug 和安全问题不会再修复。</p>
+<p>你不必今天就做决定，也不必重写站点。本页列出可行的路，以及每条路适合谁。</p>
+<p>本页内容于 2026-11-06 核对，版本号和插件数量于 2026-12-14 核对，见<a href="#sources">来源</a>。各项目变化很快，请以它们的文档为准。如有错误或过时之处，欢迎<a href="https://github.com/mkdocs-ng/mkdocs/issues" rel="external">提交 issue</a>。</p>
+<h2 id="at-a-glance">一览<a class="headerlink" href="#at-a-glance" title="Permanent link"></a></h2>
+<div class="sumi-table">
+<table>
+<thead>
+<tr>
+<th>&nbsp;</th>
+<th>要改什么</th>
+<th>插件</th>
+<th>2027-05-05 之后是否维护</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>继续用 Material 9.8</td>
+<td>什么都不改</td>
+<td>所有 MkDocs 插件</td>
+<td>否</td>
+</tr>
+<tr>
+<td><a href="#keep-material-with-mkdocs-ng">MkDocs NG Material</a></td>
+<td>两个包名</td>
+<td>所有 MkDocs 插件</td>
+<td>是：安全和兼容性修复</td>
+</tr>
+<tr>
+<td><a href="https://zensical.org/" rel="external">Zensical</a></td>
+<td>构建工具；<code>mkdocs.yml</code> 和外观可以保留</td>
+<td>35 个常用插件，重新实现；其余忽略</td>
+<td>是</td>
+</tr>
+<tr>
+<td><a href="https://github.com/jaywhj/mkdocs-materialx" rel="external">MaterialX</a></td>
+<td>主题包，并加入新功能</td>
+<td>所有 MkDocs 插件</td>
+<td>是，由其作者维护</td>
+</tr>
+<tr>
+<td><a href="https://sumi.mkdocs-ng.org/zh/" rel="external">Sumi</a></td>
+<td>主题，运行在 MkDocs NG 上</td>
+<td>所有 MkDocs 插件</td>
+<td>是</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="which-theme-should-replace-material-for-mkdocs">用什么主题替代 Material for MkDocs？<a class="headerlink" href="#which-theme-should-replace-material-for-mkdocs" title="Permanent link"></a></h2>
+<ul>
+<li><strong>想让站点保持原样：</strong> MkDocs NG Material。它就是 Material for MkDocs，主题名仍是 <code>material</code>，配置完全相同，作为 MkDocs NG 的一部分维护。只需在依赖文件里改两行，别的都不用动。</li>
+<li><strong>准备换新的构建工具，并且 Zensical 支持你用的每个插件：</strong> Zensical，来自
+    Material for MkDocs 背后的团队。它读取 <code>mkdocs.yml</code> 并保留 Material 的外观。请先查看它的<a href="https://zensical.org/docs/compatibility/mkdocs/plugins/" rel="external">插件列表</a>：列表里没有的插件以及 <code>hooks</code> 不会运行，相关配置会被忽略。</li>
+<li><strong>想在 Material 风格的主题上获得新功能：</strong> MaterialX 在 Material for MkDocs 的基础上继续开发自己的功能。它依赖 ProperDocs 和 MkDocs 1.6。</li>
+<li><strong>想要一个为 MkDocs NG 打造的更轻的主题：</strong> Sumi 能直接读取大部分 Material 的配置和内容。它的<a href="https://sumi.mkdocs-ng.org/zh/docs/start/migrate/" rel="external">迁移指南</a>列出了哪些可以直接沿用。也可以先换成
+    MkDocs NG Material，以后再迁到 Sumi。</li>
+<li><strong>想要一个无需另装的简单主题：</strong> MkDocs NG 自带 <code>mkdocs</code> 和 <code>readthedocs</code> 两个内置主题。其他第三方主题列在 <a href="https://mkdocs-ng.org/user-guide/choosing-your-theme/" rel="external">Choosing Your Theme</a>（英文）和<a href="https://catalog.mkdocs-ng.org/" rel="external">插件目录</a>里。和上面几个选项不同，它们不读取 Material 的配置，需要调整 <code>mkdocs.yml</code> 和 Material 专用的 Markdown 写法。</li>
+</ul>
+<h2 id="keep-material-with-mkdocs-ng">用 MkDocs NG 继续使用 Material<a class="headerlink" href="#keep-material-with-mkdocs-ng" title="Permanent link"></a></h2>
+<p>MkDocs NG 是持续维护的 MkDocs 1.x 分支，MkDocs NG Material（<code>mkdocs-ng-material</code>）是随它一起维护的 Material for MkDocs 分支。</p>
+<ul>
+<li><strong>站点不变。</strong> <code>material</code> 主题名、<code>mkdocs.yml</code>、<code>overrides/</code>、Markdown 和插件都保持原样。</li>
+<li><strong>2027-05-05 之后继续维护。</strong> 在那之前，上游的安全和 bug 修复会随发布移植过来。之后，MkDocs NG Material 会继续获得安全修复，以及针对新版 MkDocs NG、Python、
+    Python-Markdown 和 PyMdown Extensions 的兼容性修复。它不加入自己的新功能。</li>
+<li><strong>一起测试。</strong> MkDocs NG 的每次改动都会用 Material for MkDocs 和约 30 个常用插件实际构建站点来测试。</li>
+<li><strong>支持 Python 3.10 及以上。</strong> Material for MkDocs 9.8 需要 Python 3.11。</li>
+</ul>
+<h3 id="try-it-first">先试一下<a class="headerlink" href="#try-it-first" title="Permanent link"></a></h3>
+<p>想在改动任何东西之前看看站点能否构建，可以用 <a href="https://docs.astral.sh/uv/" rel="external">uv</a> 运行一次。它会把所有东西装进一个用完即弃的环境：</p>
+<div class="highlight"><pre><span></span><code>uvx<span class="w"> </span>--from<span class="w"> </span>mkdocs-ng<span class="w"> </span>--with<span class="w"> </span>mkdocs-ng-material<span class="w"> </span>--with-requirements<span class="w"> </span>requirements.txt<span class="w"> </span>mkdocs<span class="w"> </span>build<span class="w"> </span>--strict
+</code></pre></div>
+<p>把 <code>--with-requirements</code> 指向列出你所用插件的文件。</p>
+<h3 id="switch">切换<a class="headerlink" href="#switch" title="Permanent link"></a></h3>
+<ol>
+<li>
+<p>在依赖文件里，把 <code>mkdocs</code> 换成 <code>mkdocs-ng</code>，把 <code>mkdocs-material</code> 换成
+    <code>mkdocs-ng-material</code>：</p>
+<div class="highlight"><pre><span></span><code>mkdocs-ng
+mkdocs-ng-material
+</code></pre></div>
+<p>如果用了 <code>[imaging]</code> 或 <code>[recommended]</code> extras，保留它们：
+<code>mkdocs-ng-material[imaging]</code>。</p>
+</li>
+<li>
+<p>在构建站点的环境里安装：</p>
+<div class="highlight"><pre><span></span><code>pip<span class="w"> </span>install<span class="w"> </span>-U<span class="w"> </span>mkdocs-ng<span class="w"> </span>mkdocs-ng-material
+</code></pre></div>
+</li>
+<li>
+<p>照常构建：</p>
+<div class="highlight"><pre><span></span><code>mkdocs<span class="w"> </span>build<span class="w"> </span>--strict
+</code></pre></div>
+<p>Material for MkDocs 的停止维护通知不会再出现。</p>
+</li>
+</ol>
+<p>不需要卸载 <code>mkdocs</code> 或 <code>mkdocs-material</code>。依赖它们的插件可以继续安装它们，
+MkDocs NG 和 MkDocs NG Material 会优先生效。CI、Poetry、uv 和 Read the Docs 的写法见
+<a href="https://mkdocs-ng.org/user-guide/migrating/" rel="external">Switching to MkDocs NG</a>（英文）。</p>
+<h3 id="switching-back">切换回去<a class="headerlink" href="#switching-back" title="Permanent link"></a></h3>
+<p>要切回去，把依赖文件里的包名改回 <code>mkdocs</code> 和 <code>mkdocs-material</code> 并重新安装：</p>
+<div class="highlight"><pre><span></span><code>pip<span class="w"> </span>uninstall<span class="w"> </span>mkdocs-ng<span class="w"> </span>mkdocs-ng-material
+pip<span class="w"> </span>install<span class="w"> </span>--force-reinstall<span class="w"> </span>mkdocs<span class="w"> </span>mkdocs-material
+</code></pre></div>
+<p>站点本身不需要任何改动。</p>
+<h2 id="sources">来源<a class="headerlink" href="#sources" title="Permanent link"></a></h2>
+<ul>
+<li>Material for MkDocs：<a href="https://squidfunk.github.io/mkdocs-material/" rel="external">主页</a>（停止维护日期）和
+    <a href="https://github.com/squidfunk/mkdocs-material/releases/tag/9.8.0" rel="external">9.8.0 发布说明</a>。</li>
+<li>Zensical：<a href="https://zensical.org/upcoming-changes/" rel="external">2026 年 11 月 5 日的变化</a>和
+    <a href="https://zensical.org/docs/compatibility/mkdocs/plugins/" rel="external">MkDocs 插件支持</a>。</li>
+<li>MaterialX：<a href="https://pypi.org/project/mkdocs-materialx/" rel="external">PyPI 页面</a>（10.2.3 版及其依赖）。</li>
+<li>MkDocs NG Material：<a href="https://material.mkdocs-ng.org/" rel="external">文档</a>和 <a href="https://pypi.org/project/mkdocs-ng-material/" rel="external">PyPI 页面</a>。</li>
+<li><a href="../../about/comparison/">MkDocs 替代方案对比</a>比较了各个构建工具。</li>
+</ul>
+        </div>
+<footer class="sumi-article-footer">
+  <div class="sumi-meta-row"><span class="sumi-meta"><svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>最后更新 <time datetime="2026-12-14T08:57:52+02:00">2026年12月14日</time></span><a class="sumi-meta sumi-edit" href="https://github.com/mkdocs-ng/mkdocs/blob/main/docs-zh/user-guide/material-end-of-life.md" rel="noopener"><svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z"/></svg>编辑此页</a>
+  </div>
+  <nav class="sumi-pager" aria-label="上一篇 / 下一篇">
+    <a class="sumi-pager-prev" href="../is-mkdocs-still-maintained/" rel="prev"><span class="sumi-pager-label"><svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>上一篇</span><span class="sumi-pager-title">MkDocs 还在维护吗？</span></a>
+    <a class="sumi-pager-next" href="../../about/comparison/" rel="next"><span class="sumi-pager-label">下一篇<svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span><span class="sumi-pager-title">MkDocs 替代方案对比</span></a>
+  </nav>
+</footer>
+      </article>
+    </main>
+    <aside class="sumi-rail" aria-label="本页目录">
+      <div class="sumi-rail-inner">
+        <div class="sumi-rail-title">本页目录</div>
+        <nav class="sumi-toc"><ul>
+  <li><a href="#at-a-glance" data-level="2">一览</a>
+  </li>
+  <li><a href="#which-theme-should-replace-material-for-mkdocs" data-level="2">用什么主题替代 Material for MkDocs？</a>
+  </li>
+  <li><a href="#keep-material-with-mkdocs-ng" data-level="2">用 MkDocs NG 继续使用 Material</a><ul>
+  <li><a href="#try-it-first" data-level="3">先试一下</a>
+  </li>
+  <li><a href="#switch" data-level="3">切换</a>
+  </li>
+  <li><a href="#switching-back" data-level="3">切换回去</a>
+  </li>
+</ul>
+  </li>
+  <li><a href="#sources" data-level="2">来源</a>
+  </li>
+</ul></nav>
+        <a class="sumi-rail-top" href="#"><svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg>回到顶部</a>
+      </div>
+    </aside>
+  </div><footer class="sumi-footer">
+  <div class="sumi-footer-links">
+    <div class="sumi-footer-col"><div class="sumi-footer-head">文档</div>
+      <ul>
+        <li><a href="../choosing-a-docs-tool/">如何选择文档工具</a></li>
+        <li><a href="https://mkdocs-ng.org/" rel="noopener">English docs</a></li>
+        <li><a href="https://mkdocs-ng.org/about/release-notes/" rel="noopener">Release notes</a></li>
+      </ul>
+    </div>
+    <div class="sumi-footer-col"><div class="sumi-footer-head">切换</div>
+      <ul>
+        <li><a href="../is-mkdocs-still-maintained/">MkDocs 还在维护吗？</a></li>
+        <li><a href="./">Material 停止维护</a></li>
+        <li><a href="../../about/comparison/">替代方案对比</a></li>
+      </ul>
+    </div>
+    <div class="sumi-footer-col"><div class="sumi-footer-head">生态</div>
+      <ul>
+        <li><a href="https://sumi.mkdocs-ng.org/zh/" rel="noopener">Sumi 主题</a></li>
+        <li><a href="https://catalog.mkdocs-ng.org/" rel="noopener">插件目录</a></li>
+        <li><a href="https://material.mkdocs-ng.org/" rel="noopener">Material for MkDocs NG</a></li>
+        <li><a href="https://pypi.org/project/mkdocs-ng/" rel="noopener">PyPI</a></li>
+      </ul>
+    </div>
+    <div class="sumi-footer-col"><div class="sumi-footer-head">项目</div>
+      <ul>
+        <li><a href="https://github.com/mkdocs-ng/mkdocs" rel="noopener">GitHub</a></li>
+        <li><a href="https://mkdocs-ng.org/about/governance/" rel="noopener">Governance</a></li>
+        <li><a href="https://mkdocs-ng.org/about/license/" rel="noopener">License</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="sumi-footer-inner">
+    <div class="sumi-footer-left"><div class="sumi-copyright">Copyright &copy; 2014 <a href="https://twitter.com/starletdreaming">Tom Christie</a>, Maintained by the <a href="https://github.com/mkdocs-ng">MkDocs NG Team</a>.</div>
+      <div class="sumi-credit">由 <a href="https://github.com/mkdocs-ng/mkdocs" rel="noopener">MkDocs NG</a> 与 <a href="https://github.com/mkdocs-ng/mkdocs-sumi" rel="noopener">Sumi</a> 构建</div>
+    </div>
+    <div class="sumi-footer-right">
+      <button class="sumi-icon-btn" type="button" data-sumi-help aria-label="键盘快捷键" title="键盘快捷键"><svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 8h.01"/><path d="M12 12h.01"/><path d="M14 8h.01"/><path d="M16 12h.01"/><path d="M18 8h.01"/><path d="M6 8h.01"/><path d="M7 16h10"/><path d="M8 12h.01"/><rect width="20" height="16" x="2" y="4" rx="2"/></svg></button>
+    </div>
+  </div>
+</footer>
+  <dialog class="sumi-palette" aria-label="搜索">
+  <div class="sumi-palette-box">
+    <div class="sumi-palette-input">
+      <svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+      <input type="search" autocomplete="off" spellcheck="false" placeholder="搜索文档或执行命令…" aria-label="搜索" aria-controls="sumi-palette-results">
+      <kbd>Esc</kbd>
+    </div>
+    <div class="sumi-palette-results" id="sumi-palette-results" role="listbox"></div>
+    <div class="sumi-palette-foot">
+      <span><kbd>↵</kbd> 打开</span>
+      <span><kbd>↑</kbd><kbd>↓</kbd> 移动</span>
+      <span><kbd>Esc</kbd> 关闭</span>
+    </div>
+  </div>
+</dialog>
+<dialog class="sumi-help" aria-label="键盘快捷键">
+  <div class="sumi-help-box">
+    <div class="sumi-help-head"><strong>键盘快捷键</strong><button class="sumi-icon-btn" type="button" data-close aria-label="关闭"><svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
+    <dl>
+      <dt><kbd data-mod>Ctrl K</kbd> <kbd>/</kbd></dt><dd>打开搜索与命令面板</dd>
+      <dt><kbd>t</kbd></dt><dd>切换深色模式</dd>
+      <dt><kbd>[</kbd> <kbd>]</kbd></dt><dd>上一页 / 下一页</dd>
+      <dt><kbd>j</kbd> <kbd>k</kbd></dt><dd>上一个 / 下一个标题</dd>
+      <dt class="sumi-width-item"><kbd>-</kbd> <kbd>=</kbd></dt><dd class="sumi-width-item">收窄 / 加宽正文</dd>
+      <dt><kbd>o</kbd></dt><dd>全部折叠或展开</dd>
+      <dt><kbd>b</kbd></dt><dd>双语对照</dd>
+      <dt><kbd>?</kbd></dt><dd>显示本帮助</dd>
+    </dl>
+  </div>
+</dialog>
+<dialog class="sumi-zoom" aria-label="放大图片"></dialog>
+<dialog class="sumi-compare" aria-label="双语对照" data-show="0">
+  <div class="sumi-compare-bar">
+    <strong class="sumi-compare-title"><svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M12 3v18"/></svg><span>双语对照</span></strong>
+    <div class="sumi-compare-switch" role="group" aria-label="语言">
+      <button type="button" data-pane="0" aria-pressed="true">简体中文</button>
+      <button type="button" data-pane="1" aria-pressed="false" class="sumi-compare-target-name">English</button>
+    </div>
+    <span class="sumi-compare-approx" role="note" title="两边的章节不完全一致，只能大致对齐。" hidden><b aria-hidden="true">≈</b><span>两边的章节不完全一致，只能大致对齐。</span></span>
+    <label class="sumi-compare-sync" title="同步滚动"><input type="checkbox" checked aria-label="同步滚动"><span>同步滚动</span></label>
+    <button type="button" class="sumi-icon-btn" data-close aria-label="关闭" title="关闭"><svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+  </div>
+  <div class="sumi-compare-panes">
+    <div class="sumi-compare-pane"><div class="sumi-compare-head">简体中文</div><iframe name="sumi-pane" title="简体中文" lang="zh"></iframe></div>
+    <div class="sumi-compare-pane"><div class="sumi-compare-head sumi-compare-target-name">English</div><iframe name="sumi-pane" title="English"></iframe></div>
+  </div>
+</dialog>
+<div class="sumi-toast" role="status" aria-live="polite"></div><button class="sumi-to-top" type="button" aria-label="回到顶部" title="回到顶部" hidden><svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg></button>
+  <script>
+    window.sumi = {
+      base: "../..",
+      page: "user-guide/material-end-of-life/",
+      features: [],
+      markdown: "../material-end-of-life.md",
+      search: "../../search/search_index.json",
+      keyboard: true,
+      prefetch: true,
+      versions: null,
+      prev: "../is-mkdocs-still-maintained/",
+      next: "../../about/comparison/",
+      edit: "https://github.com/mkdocs-ng/mkdocs/blob/main/docs-zh/user-guide/material-end-of-life.md",
+      nav: [{"t":"首页","u":"","s":""},{"t":"如何选择文档工具","u":"user-guide/choosing-a-docs-tool/","s":""},{"t":"MkDocs 还在维护吗？","u":"user-guide/is-mkdocs-still-maintained/","s":""},{"t":"Material for MkDocs 停止维护","u":"user-guide/material-end-of-life/","s":""},{"t":"MkDocs 替代方案对比","u":"about/comparison/","s":""}],
+      alternate: [{"lang": "en", "link": "../user-guide/material-end-of-life/", "name": "English"}, {"lang": "zh", "link": "user-guide/material-end-of-life/", "name": "\u7b80\u4f53\u4e2d\u6587"}],
+      suggest: ["en"],
+      translations: [{"href": "../../../user-guide/material-end-of-life/", "lang": "en", "name": "English"}],
+      t: {"field_link":"链接到此条目","reading_width":"阅读宽度","width_standard":"标准","width_wide":"加宽","width_full":"全宽","collapse_all":"全部折叠","shortcut_width":"收窄 / 加宽正文","shortcut_collapse":"全部折叠或展开","search":"搜索","search_placeholder":"搜索文档或执行命令…","search_no_results":"没有找到","search_loading":"正在加载索引…","search_hint_open":"打开","search_hint_move":"移动","search_hint_close":"关闭","pages":"页面","commands":"命令","on_this_page":"本页目录","back_to_top":"回到顶部","previous":"上一篇","next":"下一篇","edit_page":"编辑此页","view_source":"查看源码","copy_markdown":"复制为 Markdown","copied":"已复制","view_markdown":"查看 Markdown","open_in":"在 {name} 中打开","print":"打印","page_actions":"页面操作","copy":"复制","copy_code":"复制代码","toggle_theme":"切换深色模式","theme_light":"浅色","theme_dark":"深色","theme_auto":"跟随系统","menu":"菜单","close":"关闭","navigation":"导航","skip_to_content":"跳到正文","last_updated":"最后更新","reading_time":"约 {n} 分钟","language":"语言","untranslated":"本页还没有翻译，下面是 {language} 版本。","version":"版本","repository":"代码仓库","keyboard_shortcuts":"键盘快捷键","shortcut_search":"打开搜索与命令面板","shortcut_theme":"切换深色模式","shortcut_prev_next":"上一页 / 下一页","shortcut_toc":"上一个 / 下一个标题","shortcut_help":"显示本帮助","built_with":"由 {mkdocs} 与 {sumi} 构建","not_found_title":"页面不存在","not_found_text":"你要找的页面不存在或已经移动。","go_home":"返回首页","blog":"博客","all_posts":"全部文章","tags":"标签","posted_on":"发布于","older_post":"更早的文章","newer_post":"更新的文章","subscribe_rss":"通过 RSS 订阅","releases":"版本发布","latest":"最新","prerelease":"预发布","archived":"已归档","download":"下载","asset":"文件","size":"大小","checksum":"SHA-256","release_notes":"发布说明","old_version":"你正在阅读旧版本的文档。","go_latest":"前往最新版本","expand_all":"全部展开","zoom_image":"放大图片","diagram_expand":"放大查看图表","blog_view":"布局","blog_view_list":"列表视图","blog_view_cards":"卡片视图","diagram_source":"复制图表源码","diagram_download":"下载 SVG","cmd_toggle_theme":"切换浅色 / 深色","cmd_copy_markdown":"复制本页 Markdown","copy_formatted":"复制排版","cmd_copy_formatted":"复制本页排版（可粘贴到公众号）","cmd_view_markdown":"以 Markdown 打开本页","cmd_edit":"编辑本页","cmd_print":"打印本页","cmd_top":"回到顶部","cmd_home":"回到首页","cmd_language":"切换语言：{name}","cmd_version":"切换版本：{name}","cmd_llms":"打开 llms.txt","whole_site":"全站","print_title":"打印版","contents":"目录","compare":"双语对照","compare_open":"打开双语对照","compare_sync":"同步滚动","compare_failed":"无法加载这份译文。","compare_approx":"两边的章节不完全一致，只能大致对齐。","feedback_title":"这页内容对你有帮助吗？","feedback_yes":"有帮助","feedback_no":"没帮助","feedback_thanks":"感谢你的反馈！","comments":"评论","table_expand":"展开表格","zoom_in":"放大","zoom_out":"缩小","zoom_reset":"适应窗口","share":"分享","copy_link":"复制链接","share_email":"邮件","share_weibo":"微博","share_more":"更多","share_wechat":"微信","share_wechat_hint":"用微信扫一扫，在手机上阅读或分享","share_qr":"二维码","share_qr_hint":"扫码在手机上打开本页","lang_suggest":"本页有{name}版本。","lang_switch":"切换到{name}","not_found_guess":"你要找的可能是","status_new":"新","status_updated":"已更新","status_beta":"测试版","status_experimental":"实验性","status_deprecated":"已弃用"}
+    };
+  </script>
+  <script src="../../assets/js/sumi.js" defer></script>
+</body>
+</html>

@@ -1,8 +1,15 @@
 # Material for MkDocs End of Life
 
-Your options when Material for MkDocs stops being maintained.
+Which theme to use when Material for MkDocs stops being maintained.
 
 ---
+
+Short answer: **to keep your site exactly as it is, switch to MkDocs NG
+Material, a two-line change in your requirements.** It keeps the `material`
+theme and gets security and compatibility fixes after 2027-05-05. For a
+lighter, new theme that reads most Material settings, use
+[Sumi](https://sumi.mkdocs-ng.org/). If you want to move to a new build tool
+and use only plugins it supports, Zensical keeps the Material look.
 
 Material for MkDocs is in maintenance mode. Its maintainers have announced
 that it reaches end of life on 2027-05-05, with critical fixes and security
@@ -13,7 +20,8 @@ are no longer fixed.
 You don't have to decide today, and you don't have to rewrite your site. This
 page lists the ways forward and who each one suits.
 
-Facts on this page were checked on 2026-11-06; see [Sources](#sources).
+Facts on this page were checked on 2026-11-06, and versions and plugin
+counts on 2026-12-14; see [Sources](#sources).
 Projects change quickly, so check their documentation for the current state.
 If something here is wrong or out of date, please [open an issue].
 
@@ -23,11 +31,11 @@ If something here is wrong or out of date, please [open an issue].
 --- | --- | --- | ---
 Stay on Material 9.8 | Nothing | All MkDocs plugins | No
 [MkDocs NG Material](#keep-material-with-mkdocs-ng) | Two package names | All MkDocs plugins | Yes: security and compatibility fixes
-[Zensical] | The build tool; the `mkdocs.yml` and the look can stay | About 30 popular ones, reimplemented; others are ignored | Yes
+[Zensical] | The build tool; the `mkdocs.yml` and the look can stay | 35 popular ones, reimplemented; others are ignored | Yes
 [MaterialX] | The theme package, which adds new features | All MkDocs plugins | Yes, by its author
 [Sumi] | The theme, on MkDocs NG | All MkDocs plugins | Yes
 
-## Which one fits
+## Which theme should replace Material for MkDocs?
 
 *   **You want the site to stay exactly as it is:** MkDocs NG Material. It
     is Material for MkDocs with the same `material` theme name and the same
@@ -45,6 +53,12 @@ Stay on Material 9.8 | Nothing | All MkDocs plugins | No
     settings and content as is. Its [migration guide][sumi-migrate] lists
     what carries over. You can also start with MkDocs NG Material and move to
     Sumi later.
+*   **You want a simple theme with nothing to install:** the built-in
+    `mkdocs` and `readthedocs` themes come with MkDocs NG. Other third-party
+    themes are listed in [Choosing Your Theme](choosing-your-theme.md) and in
+    the [plugin catalog](https://catalog.mkdocs-ng.org/). Unlike the options
+    above, they don't read Material settings, so expect to adjust
+    `mkdocs.yml` and any Material-specific Markdown.
 
 ## Keep Material with MkDocs NG
 
@@ -123,7 +137,7 @@ Your site needs no changes.
     [9.8.0 release notes][material-980].
 *   Zensical: [what changed on November 5, 2026][zensical-changes] and
     [MkDocs plugin support][zensical-plugins].
-*   MaterialX: [PyPI page][materialx-pypi] (version 10.2.2 and its
+*   MaterialX: [PyPI page][materialx-pypi] (version 10.2.3 and its
     dependencies).
 *   MkDocs NG Material: [documentation][ng-material] and
     [PyPI page][ng-material-pypi].

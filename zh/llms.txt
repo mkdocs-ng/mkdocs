@@ -1,0 +1,11 @@
+# MkDocs NG
+
+> 写 Markdown，出文档。持续维护、插件照常可用的 MkDocs。
+
+## Pages
+
+- [首页](https://mkdocs-ng.org/zh/index.md): 写 Markdown，出文档。MkDocs NG 是持续维护的 MkDocs 1.x 分支：同样的 mkdocs 命令，同样的 mkdocs.yml，插件和主题照常可用。MkDocs 不维护了，可以直接换成它。
+- [如何选择文档工具](https://mkdocs-ng.org/zh/user-guide/choosing-a-docs-tool.md): 2026 年用什么写文档：Markdown 文档或 Python 项目该选哪个文档工具。MkDocs NG、Sphinx、Zensical、Docusaurus、Starlight 和 VitePress 对比，以及五分钟上手。
+- [MkDocs 还在维护吗？](https://mkdocs-ng.org/zh/user-guide/is-mkdocs-still-maintained.md): MkDocs 不维护了，用什么？上游 MkDocs 1.x 自 2024 年 8 月起没有新版本，MkDocs 2.0 是无法构建现有站点的重写。这对你的站点意味着什么，以及还在维护的替代方案。
+- [Material for MkDocs 停止维护](https://mkdocs-ng.org/zh/user-guide/material-end-of-life.md): Material for MkDocs 将于 2027-05-05 停止维护（End of Life）。之后该换什么主题：MkDocs NG Material、Sumi、Zensical 或 MaterialX，各自适合谁，以及怎么切换。
+- [MkDocs 替代方案对比](https://mkdocs-ng.org/zh/about/comparison.md): MkDocs 替代方案对比：MkDocs NG、ProperDocs、Zensical、MkDocs 1.6 和 MkDocs 2.0，哪些能运行你的插件和主题，构建有多快，该用哪一个。

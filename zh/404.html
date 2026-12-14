@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="zh" data-palette="auto" data-layout="docs" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="写 Markdown，出文档。持续维护、插件照常可用的 MkDocs。"><meta name="author" content="MkDocs NG Team">
+  <link rel="icon" href="/zh/img/favicon.svg">
+  <meta name="generator" content="mkdocs-1.12.0, sumi">
+  <meta name="theme-color" content="#f8f7f4"><title>404 · MkDocs NG</title>
+  <script>
+    (function () {
+      var d = document.documentElement, p = d.dataset.palette, s = null;
+      try { s = localStorage.getItem('sumi.palette'); } catch (e) {}
+      var mode = s || p;
+      if (mode === 'auto' || !mode) mode = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      d.dataset.theme = mode;
+      if (mode === 'dark') document.querySelector('meta[name="theme-color"]').content = '#141413';
+      d.dataset.mdColorScheme = mode === 'dark' ? 'slate' : 'default';
+      d.classList.replace('no-js', 'js');
+      // The reader's own reading width, from an earlier visit.
+      try { var w = localStorage.getItem('sumi.width'); if (w === 'wide' || w === 'full') d.dataset.width = w; } catch (e) {}
+      // A page opened inside the bilingual view shows its content only.
+      if (window.name === 'sumi-pane') d.classList.add('sumi-pane');
+      // Material's `document$`, for scripts written as `document$.subscribe(fn)`:
+      // Sumi loads whole pages, so it calls `fn` once the page is ready.
+      if (!window.document$) window.document$ = { subscribe: function (fn) {
+        var f = typeof fn === 'function' ? fn : fn && fn.next;
+        if (f) {
+          if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { f(document); });
+          else f(document);
+        }
+        return { unsubscribe: function () {} };
+      } };
+      // Material's storage helpers, used by its giscus and palette recipes; Sumi keeps no such state.
+      if (!window.__md_get) window.__md_get = function () { return null; };
+      if (!window.__md_set) window.__md_set = function () {};
+    })();
+  </script><style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style><script type="speculationrules">{"prefetch": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/*\\.(zip|gz|tgz|xz|pdf|epub|whl|tar|dmg|exe|msi|apk|mp4|webm|mp3|png|jpe?g|gif|svg|webp|avif|json|xml|txt|md)"}}, {"not": {"selector_matches": "[download], [target], [rel~=nofollow], [data-no-prefetch]"}}]}, "eagerness": "moderate"}]}</script>
+  <link rel="preload" href="/zh/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/zh/assets/css/sumi.css"><style>:root{--sumi-accent:#0061fe}[data-theme="dark"]{--sumi-accent:#0061fe}</style><link rel="stylesheet" href="/zh/css/extra.css">
+</head>
+<body>
+  <a class="sumi-skip" href="#content">跳到正文</a><header class="sumi-header">
+  <div class="sumi-header-inner">
+    <button class="sumi-icon-btn sumi-menu-btn" type="button" aria-label="菜单" aria-expanded="false"><svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg></button>
+    <a class="sumi-brand" href="/zh/." aria-label="MkDocs NG">
+      <img class="sumi-logo sumi-when-light" src="/zh/img/logo-mark.svg" alt="">
+      <img class="sumi-logo sumi-when-dark" src="/zh/img/logo-mark-dark.svg" alt="">
+      <span class="sumi-brand-name">MkDocs NG</span>
+    </a>
+    <div class="sumi-header-tools">
+      <button class="sumi-search-btn" type="button" data-sumi-palette aria-label="搜索">
+        <svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg><span class="sumi-search-label">搜索</span><kbd class="sumi-search-kbd" data-mod>Ctrl K</kbd>
+      </button>
+      <div class="sumi-menu sumi-lang-menu">
+        <button class="sumi-icon-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="语言" title="语言"><svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg></button>
+        <ul class="sumi-menu-list" role="menu">
+          <li role="none"><a role="menuitem" href="/zh/../" hreflang="en" data-lang-link>English</a></li>
+          <li role="none"><a role="menuitem" href="/zh/./" hreflang="zh" data-lang-link aria-current="true">简体中文</a></li>
+        </ul>
+      </div>
+      <button class="sumi-icon-btn sumi-theme-btn" type="button" data-sumi-theme aria-label="切换深色模式" title="切换深色模式"><svg class="sumi-icon sumi-when-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg><svg class="sumi-icon sumi-when-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg></button>
+      <a class="sumi-icon-btn sumi-repo" href="https://github.com/mkdocs-ng/mkdocs/" aria-label="代码仓库" title="GitHub" rel="noopener"><svg class="sumi-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
+    </div>
+  </div>
+</header><div class="sumi-version-banner" hidden></div>
+<main class="sumi-shell sumi-shell--no-side sumi-shell--no-toc" id="content">
+  <div class="sumi-404">
+    <div>
+      <div class="sumi-404-code">404</div>
+      <h1>页面不存在</h1>
+      <p>你要找的页面不存在或已经移动。</p>
+      <p><a class="sumi-btn sumi-btn--primary" href="/zh/."><svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>返回首页</a>
+         <button class="sumi-btn" type="button" data-sumi-palette><svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>搜索</button></p><nav class="sumi-404-guess" aria-labelledby="sumi-404-guess-title" hidden>
+        <h2 id="sumi-404-guess-title">你要找的可能是</h2>
+        <ul></ul>
+      </nav>
+    </div>
+  </div>
+</main>
+<footer class="sumi-footer">
+  <div class="sumi-footer-links">
+    <div class="sumi-footer-col"><div class="sumi-footer-head">文档</div>
+      <ul>
+        <li><a href="/zh/user-guide/choosing-a-docs-tool/">如何选择文档工具</a></li>
+        <li><a href="https://mkdocs-ng.org/" rel="noopener">English docs</a></li>
+        <li><a href="https://mkdocs-ng.org/about/release-notes/" rel="noopener">Release notes</a></li>
+      </ul>
+    </div>
+    <div class="sumi-footer-col"><div class="sumi-footer-head">切换</div>
+      <ul>
+        <li><a href="/zh/user-guide/is-mkdocs-still-maintained/">MkDocs 还在维护吗？</a></li>
+        <li><a href="/zh/user-guide/material-end-of-life/">Material 停止维护</a></li>
+        <li><a href="/zh/about/comparison/">替代方案对比</a></li>
+      </ul>
+    </div>
+    <div class="sumi-footer-col"><div class="sumi-footer-head">生态</div>
+      <ul>
+        <li><a href="https://sumi.mkdocs-ng.org/zh/" rel="noopener">Sumi 主题</a></li>
+        <li><a href="https://catalog.mkdocs-ng.org/" rel="noopener">插件目录</a></li>
+        <li><a href="https://material.mkdocs-ng.org/" rel="noopener">Material for MkDocs NG</a></li>
+        <li><a href="https://pypi.org/project/mkdocs-ng/" rel="noopener">PyPI</a></li>
+      </ul>
+    </div>
+    <div class="sumi-footer-col"><div class="sumi-footer-head">项目</div>
+      <ul>
+        <li><a href="https://github.com/mkdocs-ng/mkdocs" rel="noopener">GitHub</a></li>
+        <li><a href="https://mkdocs-ng.org/about/governance/" rel="noopener">Governance</a></li>
+        <li><a href="https://mkdocs-ng.org/about/license/" rel="noopener">License</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="sumi-footer-inner">
+    <div class="sumi-footer-left"><div class="sumi-copyright">Copyright &copy; 2014 <a href="https://twitter.com/starletdreaming">Tom Christie</a>, Maintained by the <a href="https://github.com/mkdocs-ng">MkDocs NG Team</a>.</div>
+      <div class="sumi-credit">由 <a href="https://github.com/mkdocs-ng/mkdocs" rel="noopener">MkDocs NG</a> 与 <a href="https://github.com/mkdocs-ng/mkdocs-sumi" rel="noopener">Sumi</a> 构建</div>
+    </div>
+    <div class="sumi-footer-right">
+      <button class="sumi-icon-btn" type="button" data-sumi-help aria-label="键盘快捷键" title="键盘快捷键"><svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 8h.01"/><path d="M12 12h.01"/><path d="M14 8h.01"/><path d="M16 12h.01"/><path d="M18 8h.01"/><path d="M6 8h.01"/><path d="M7 16h10"/><path d="M8 12h.01"/><rect width="20" height="16" x="2" y="4" rx="2"/></svg></button>
+    </div>
+  </div>
+</footer>
+  <dialog class="sumi-palette" aria-label="搜索">
+  <div class="sumi-palette-box">
+    <div class="sumi-palette-input">
+      <svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+      <input type="search" autocomplete="off" spellcheck="false" placeholder="搜索文档或执行命令…" aria-label="搜索" aria-controls="sumi-palette-results">
+      <kbd>Esc</kbd>
+    </div>
+    <div class="sumi-palette-results" id="sumi-palette-results" role="listbox"></div>
+    <div class="sumi-palette-foot">
+      <span><kbd>↵</kbd> 打开</span>
+      <span><kbd>↑</kbd><kbd>↓</kbd> 移动</span>
+      <span><kbd>Esc</kbd> 关闭</span>
+    </div>
+  </div>
+</dialog>
+<dialog class="sumi-help" aria-label="键盘快捷键">
+  <div class="sumi-help-box">
+    <div class="sumi-help-head"><strong>键盘快捷键</strong><button class="sumi-icon-btn" type="button" data-close aria-label="关闭"><svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
+    <dl>
+      <dt><kbd data-mod>Ctrl K</kbd> <kbd>/</kbd></dt><dd>打开搜索与命令面板</dd>
+      <dt><kbd>t</kbd></dt><dd>切换深色模式</dd>
+      <dt><kbd>[</kbd> <kbd>]</kbd></dt><dd>上一页 / 下一页</dd>
+      <dt><kbd>j</kbd> <kbd>k</kbd></dt><dd>上一个 / 下一个标题</dd>
+      <dt class="sumi-width-item"><kbd>-</kbd> <kbd>=</kbd></dt><dd class="sumi-width-item">收窄 / 加宽正文</dd>
+      <dt><kbd>o</kbd></dt><dd>全部折叠或展开</dd>
+      <dt><kbd>?</kbd></dt><dd>显示本帮助</dd>
+    </dl>
+  </div>
+</dialog>
+<dialog class="sumi-zoom" aria-label="放大图片"></dialog>
+<div class="sumi-toast" role="status" aria-live="polite"></div><button class="sumi-to-top" type="button" aria-label="回到顶部" title="回到顶部" hidden><svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg></button>
+  <script>
+    window.sumi = {
+      base: "/zh/",
+      page: "",
+      features: [],
+      markdown: null,
+      search: "/zh/search/search_index.json",
+      keyboard: true,
+      prefetch: true,
+      versions: null,
+      prev: null,
+      next: null,
+      edit: null,
+      nav: [{"t":"首页","u":"","s":""},{"t":"如何选择文档工具","u":"user-guide/choosing-a-docs-tool/","s":""},{"t":"MkDocs 还在维护吗？","u":"user-guide/is-mkdocs-still-maintained/","s":""},{"t":"Material for MkDocs 停止维护","u":"user-guide/material-end-of-life/","s":""},{"t":"MkDocs 替代方案对比","u":"about/comparison/","s":""}],
+      alternate: [{"lang": "en", "link": "../", "name": "English"}, {"lang": "zh", "link": "./", "name": "\u7b80\u4f53\u4e2d\u6587"}],
+      suggest: [],
+      translations: [],
+      t: {"field_link":"链接到此条目","reading_width":"阅读宽度","width_standard":"标准","width_wide":"加宽","width_full":"全宽","collapse_all":"全部折叠","shortcut_width":"收窄 / 加宽正文","shortcut_collapse":"全部折叠或展开","search":"搜索","search_placeholder":"搜索文档或执行命令…","search_no_results":"没有找到","search_loading":"正在加载索引…","search_hint_open":"打开","search_hint_move":"移动","search_hint_close":"关闭","pages":"页面","commands":"命令","on_this_page":"本页目录","back_to_top":"回到顶部","previous":"上一篇","next":"下一篇","edit_page":"编辑此页","view_source":"查看源码","copy_markdown":"复制为 Markdown","copied":"已复制","view_markdown":"查看 Markdown","open_in":"在 {name} 中打开","print":"打印","page_actions":"页面操作","copy":"复制","copy_code":"复制代码","toggle_theme":"切换深色模式","theme_light":"浅色","theme_dark":"深色","theme_auto":"跟随系统","menu":"菜单","close":"关闭","navigation":"导航","skip_to_content":"跳到正文","last_updated":"最后更新","reading_time":"约 {n} 分钟","language":"语言","untranslated":"本页还没有翻译，下面是 {language} 版本。","version":"版本","repository":"代码仓库","keyboard_shortcuts":"键盘快捷键","shortcut_search":"打开搜索与命令面板","shortcut_theme":"切换深色模式","shortcut_prev_next":"上一页 / 下一页","shortcut_toc":"上一个 / 下一个标题","shortcut_help":"显示本帮助","built_with":"由 {mkdocs} 与 {sumi} 构建","not_found_title":"页面不存在","not_found_text":"你要找的页面不存在或已经移动。","go_home":"返回首页","blog":"博客","all_posts":"全部文章","tags":"标签","posted_on":"发布于","older_post":"更早的文章","newer_post":"更新的文章","subscribe_rss":"通过 RSS 订阅","releases":"版本发布","latest":"最新","prerelease":"预发布","archived":"已归档","download":"下载","asset":"文件","size":"大小","checksum":"SHA-256","release_notes":"发布说明","old_version":"你正在阅读旧版本的文档。","go_latest":"前往最新版本","expand_all":"全部展开","zoom_image":"放大图片","diagram_expand":"放大查看图表","blog_view":"布局","blog_view_list":"列表视图","blog_view_cards":"卡片视图","diagram_source":"复制图表源码","diagram_download":"下载 SVG","cmd_toggle_theme":"切换浅色 / 深色","cmd_copy_markdown":"复制本页 Markdown","copy_formatted":"复制排版","cmd_copy_formatted":"复制本页排版（可粘贴到公众号）","cmd_view_markdown":"以 Markdown 打开本页","cmd_edit":"编辑本页","cmd_print":"打印本页","cmd_top":"回到顶部","cmd_home":"回到首页","cmd_language":"切换语言：{name}","cmd_version":"切换版本：{name}","cmd_llms":"打开 llms.txt","whole_site":"全站","print_title":"打印版","contents":"目录","compare":"双语对照","compare_open":"打开双语对照","compare_sync":"同步滚动","compare_failed":"无法加载这份译文。","compare_approx":"两边的章节不完全一致，只能大致对齐。","feedback_title":"这页内容对你有帮助吗？","feedback_yes":"有帮助","feedback_no":"没帮助","feedback_thanks":"感谢你的反馈！","comments":"评论","table_expand":"展开表格","zoom_in":"放大","zoom_out":"缩小","zoom_reset":"适应窗口","share":"分享","copy_link":"复制链接","share_email":"邮件","share_weibo":"微博","share_more":"更多","share_wechat":"微信","share_wechat_hint":"用微信扫一扫，在手机上阅读或分享","share_qr":"二维码","share_qr_hint":"扫码在手机上打开本页","lang_suggest":"本页有{name}版本。","lang_switch":"切换到{name}","not_found_guess":"你要找的可能是","status_new":"新","status_updated":"已更新","status_beta":"测试版","status_experimental":"实验性","status_deprecated":"已弃用"}
+    };
+  </script>
+  <script src="/zh/assets/js/sumi.js" defer></script>
+</body>
+</html>

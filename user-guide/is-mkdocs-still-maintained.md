@@ -11,7 +11,7 @@ can't build existing sites. Your site keeps building on 1.6.1 for now, and
 `mkdocs.yml`, plugins and themes.
 
 Facts on this page were checked on 2026-11-14, and release versions on
-2026-12-07, against the PyPI release history and documentation of each
+2026-12-14, against the PyPI release history and documentation of each
 project; see [Sources](#sources). If something here is wrong or out of date,
 please [open an issue].
 
@@ -60,7 +60,7 @@ Project | What it is | Runs MkDocs plugins | Latest release
 --- | --- | --- | ---
 [MkDocs NG](#what-is-mkdocs-ng) | Maintained fork of MkDocs 1.x, same `mkdocs` command | Yes | 1.12.0 (2026-12-11)
 [ProperDocs] | Fork of MkDocs 1.6, with its own `properdocs` command | Yes | 1.6.7 (2026-03-20)
-[Zensical] | New generator from the team behind Material for MkDocs | No; reimplements about 30 popular plugins | 0.1.5 (2026-12-02)
+[Zensical] | New generator from the team behind Material for MkDocs | No; reimplements 35 popular plugins | 0.1.6 (2026-12-08)
 MkDocs 1.6.1 | The last upstream 1.x release | Yes | 1.6.1 (2024-08-30)
 
 [MkDocs Alternatives Compared](../about/comparison.md) compares them in detail,

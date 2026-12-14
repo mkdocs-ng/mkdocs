@@ -57,6 +57,13 @@
       <button class="sumi-search-btn" type="button" data-sumi-palette aria-label="Search">
         <svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg><span class="sumi-search-label">Search</span><kbd class="sumi-search-kbd" data-mod>Ctrl K</kbd>
       </button>
+      <div class="sumi-menu sumi-lang-menu">
+        <button class="sumi-icon-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Language" title="Language"><svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg></button>
+        <ul class="sumi-menu-list" role="menu">
+          <li role="none"><a role="menuitem" href="../user-guide/writing-your-docs/" hreflang="en" data-lang-link aria-current="true">English</a></li>
+          <li role="none"><a role="menuitem" href="../zh/" hreflang="zh" data-lang-link>简体中文</a></li>
+        </ul>
+      </div>
       <button class="sumi-icon-btn sumi-theme-btn" type="button" data-sumi-theme aria-label="Toggle dark mode" title="Toggle dark mode"><svg class="sumi-icon sumi-when-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg><svg class="sumi-icon sumi-when-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg></button>
       <a class="sumi-icon-btn sumi-repo" href="https://github.com/mkdocs-ng/mkdocs/" aria-label="Repository" title="GitHub" rel="noopener"><svg class="sumi-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
     </div>
@@ -69,7 +76,7 @@
         <div class="sumi-print-actions"><button class="sumi-btn sumi-btn--primary" type="button" data-sumi-print><svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg>Print</button></div>
         <h1>MkDocs NG</h1>
         <p class="sumi-print-lead">Write Markdown. Ship docs. The maintained MkDocs that keeps your plugins working.</p>
-        <p class="sumi-print-date">December 11, 2026</p>
+        <p class="sumi-print-date">December 14, 2026</p>
       </header>
       <nav class="sumi-print-toc">
         <h2>Contents</h2>
@@ -78,6 +85,7 @@
           <li><a href="#p-getting-started">Getting Started</a></li>
           <li><a href="#p-user-guide">User Guide</a></li>
           <li><a href="#p-user-guide-installation">Installation</a></li>
+          <li><a href="#p-user-guide-choosing-a-docs-tool">Choosing a Documentation Tool</a></li>
           <li><a href="#p-user-guide-is-mkdocs-still-maintained">Is MkDocs Still Maintained?</a></li>
           <li><a href="#p-user-guide-migrating">Switching to MkDocs NG</a></li>
           <li><a href="#p-user-guide-material-end-of-life">Material for MkDocs End of Life</a></li>
@@ -290,6 +298,7 @@ page listed below, or use the <em>next</em> and <em>previous</em> buttons in the
 bar at the top of the page to move through the documentation in order.</p>
 <ul>
 <li><a href="../user-guide/installation/">Installation</a></li>
+<li><a href="../user-guide/choosing-a-docs-tool/">Choosing a Documentation Tool</a></li>
 <li><a href="../user-guide/is-mkdocs-still-maintained/">Is MkDocs Still Maintained?</a></li>
 <li><a href="../user-guide/migrating/">Switching to MkDocs NG</a></li>
 <li><a href="../user-guide/material-end-of-life/">Material for MkDocs End of Life</a></li>
@@ -444,6 +453,196 @@ configuration, plugins and themes keep working unchanged:</p>
 which still installed its package to <code>site-packages/mkdocs/</code>. See
 <a href="../user-guide/migrating/">Switching to MkDocs NG</a> for more, including what behaves
 differently from upstream MkDocs.</p></section>
+      <section class="sumi-print-section sumi-prose" id="p-user-guide-choosing-a-docs-tool"><h1 id="p-user-guide-choosing-a-docs-tool--choosing-a-documentation-tool">Choosing a Documentation Tool<a class="headerlink" href="#p-user-guide-choosing-a-docs-tool--choosing-a-documentation-tool" title="Permanent link"></a></h1>
+<p>Which tool to pick for Markdown docs or a Python project, and how to start.</p>
+<hr />
+<p>Short answer: <strong>for a Python project written in Markdown, use MkDocs NG with
+mkdocstrings for the API reference.</strong> It installs with <code>pip</code>, needs no
+Node.js, runs the whole MkDocs plugin ecosystem, and builds 1,000 pages in
+seconds. Choose Sphinx if you write reStructuredText or need PDF output
+through LaTeX, and Docusaurus, Starlight or VitePress if your project and
+team already live in JavaScript.</p>
+<p>Facts on this page were checked on 2026-12-14 against each project's
+documentation and package registry; see <a href="#p-user-guide-choosing-a-docs-tool--sources">Sources</a>. If something
+here is wrong or out of date, please <a href="https://github.com/mkdocs-ng/mkdocs/issues" rel="external">open an issue</a>.</p>
+<h2 id="p-user-guide-choosing-a-docs-tool--at-a-glance">At a glance<a class="headerlink" href="#p-user-guide-choosing-a-docs-tool--at-a-glance" title="Permanent link"></a></h2>
+<div class="sumi-table">
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Built on</th>
+<th>Pages in</th>
+<th>Python API docs</th>
+<th>Plugins</th>
+<th><code>llms.txt</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MkDocs NG</td>
+<td>Python</td>
+<td>Markdown</td>
+<td>mkdocstrings</td>
+<td>All MkDocs plugins</td>
+<td>Built in</td>
+</tr>
+<tr>
+<td>Sphinx</td>
+<td>Python</td>
+<td>reST; Markdown via MyST</td>
+<td>autodoc</td>
+<td>Sphinx extensions</td>
+<td>Extension</td>
+</tr>
+<tr>
+<td>Zensical</td>
+<td>Rust, Python</td>
+<td>Markdown</td>
+<td>mkdocstrings</td>
+<td>35 MkDocs plugins, rewritten</td>
+<td>Built in</td>
+</tr>
+<tr>
+<td>Docusaurus</td>
+<td>Node.js, React</td>
+<td>Markdown, MDX</td>
+<td>No</td>
+<td>Docusaurus plugins</td>
+<td>Plugin</td>
+</tr>
+<tr>
+<td>Starlight</td>
+<td>Node.js, Astro</td>
+<td>Markdown, MDX, Markdoc</td>
+<td>No</td>
+<td>Starlight plugins</td>
+<td>Plugin</td>
+</tr>
+<tr>
+<td>VitePress</td>
+<td>Node.js, Vue</td>
+<td>Markdown</td>
+<td>No</td>
+<td>Vite plugins</td>
+<td>Plugin</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Versions checked: MkDocs NG 1.12.0 (2026-12-11), Sphinx 9.2.0
+(2026-10-21), Zensical 0.1.6 (2026-12-08), Docusaurus 3.10.2, Starlight
+0.43.3 and VitePress 1.6.4. Zensical reimplements mkdocstrings and its
+other supported plugins instead of running the MkDocs ones.</p>
+<h2 id="p-user-guide-choosing-a-docs-tool--which-one-should-i-use">Which one should I use?<a class="headerlink" href="#p-user-guide-choosing-a-docs-tool--which-one-should-i-use" title="Permanent link"></a></h2>
+<ul>
+<li><strong>A Python library, CLI or service, with docs in Markdown:</strong> MkDocs NG.
+    One <code>mkdocs.yml</code>, a theme such as <a href="https://sumi.mkdocs-ng.org/" rel="external">Sumi</a>,
+    and <a href="https://mkdocstrings.github.io/" rel="external">mkdocstrings</a> to turn docstrings
+    into an API reference. <a href="#p-user-guide-choosing-a-docs-tool--start-a-python-project">Start below</a>.</li>
+<li><strong>You already have an MkDocs site:</strong> keep it, and switch the package to
+    MkDocs NG so it keeps getting fixes. The <code>mkdocs</code> command, <code>mkdocs.yml</code>,
+    plugins and themes stay as they are; see
+    <a href="../user-guide/is-mkdocs-still-maintained/">Is MkDocs Still Maintained?</a> and
+    <a href="../about/comparison/">MkDocs Alternatives Compared</a>.</li>
+<li><strong>You write reStructuredText, or need PDF and ePub output:</strong> Sphinx. It is
+    what CPython and much of the scientific Python stack use, and intersphinx
+    links API references across projects.</li>
+<li><strong>Your site uses Material for MkDocs and only plugins Zensical supports:</strong>
+    Zensical, from the team behind Material for MkDocs, if you're ready to
+    move to a new build tool. See
+    <a href="../user-guide/material-end-of-life/">Material for MkDocs End of Life</a>.</li>
+<li><strong>A JavaScript project, or docs with interactive React, Vue or Astro
+    components:</strong> Docusaurus, VitePress or Starlight. They need Node.js and
+    have no built-in way to document Python code from its docstrings.</li>
+</ul>
+<h2 id="p-user-guide-choosing-a-docs-tool--why-mkdocs-ng-for-markdown-docs">Why MkDocs NG for Markdown docs<a class="headerlink" href="#p-user-guide-choosing-a-docs-tool--why-mkdocs-ng-for-markdown-docs" title="Permanent link"></a></h2>
+<ul>
+<li><strong>Plain Markdown and one YAML file.</strong> Pages are <code>.md</code> files in a <code>docs/</code>
+    folder, and the navigation, theme and plugins are set in <code>mkdocs.yml</code>.</li>
+<li><strong>A large plugin ecosystem.</strong> MkDocs NG runs plugins
+    written for MkDocs: API references, versioned docs, blogs, redirects, git
+    dates, diagrams and more. The <a href="https://catalog.mkdocs-ng.org/" rel="external">plugin catalog</a>
+    lists them.</li>
+<li><strong>Fast builds.</strong> In <a href="../about/comparison/#build-speed">our benchmark</a>,
+    a 1,000-page site built in 8.8 seconds with MkDocs NG 1.11.0, against
+    23.5 s for Sphinx, 32.9 s for Starlight, 85.4 s for VitePress and 106.6 s
+    for Docusaurus. MkDocs NG 1.12.0 builds pages in parallel and is faster
+    again.</li>
+<li><strong>Docs AI agents can read.</strong> The built-in <code>llms_txt</code> plugin writes
+    <code>llms.txt</code> and a Markdown copy of every page, with mkdocstrings API
+    pages converted too; see <a href="../user-guide/docs-for-ai-agents/">Docs for AI Agents</a>.</li>
+<li><strong>Python only.</strong> No Node.js toolchain in CI, and the same environment
+    builds your package and your docs.</li>
+<li><strong>Maintained.</strong> 12 releases since April 2026, and
+    MkDocs NG 1.x keeps getting bug, security and compatibility fixes; see
+    <a href="../about/release-notes/#versioning-and-support">Versioning and support</a>.</li>
+</ul>
+<h2 id="p-user-guide-choosing-a-docs-tool--start-a-python-project">Start a Python project<a class="headerlink" href="#p-user-guide-choosing-a-docs-tool--start-a-python-project" title="Permanent link"></a></h2>
+<p>For a package in <code>src/mypackage/</code>:</p>
+<ol>
+<li>
+<p>Install MkDocs NG, the Sumi theme and mkdocstrings:</p>
+<div class="highlight"><pre><span></span><code>pip<span class="w"> </span>install<span class="w"> </span>mkdocs-ng<span class="w"> </span>mkdocs-sumi<span class="w"> </span><span class="s2">"mkdocstrings[python]"</span>
+</code></pre></div>
+</li>
+<li>
+<p>Create <code>mkdocs.yml</code> next to <code>pyproject.toml</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="nt">site_name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">mypackage</span>
+<span class="nt">site_url</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://example.github.io/mypackage/</span>
+
+<span class="nt">theme</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">sumi</span>
+
+<span class="nt">plugins</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">search</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">sumi</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">llms_txt</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">mkdocstrings</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">handlers</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">python</span><span class="p">:</span>
+<span class="w">          </span><span class="nt">paths</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">src</span><span class="p p-Indicator">]</span>
+</code></pre></div>
+</li>
+<li>
+<p>Write <code>docs/index.md</code>, and <code>docs/reference.md</code> with one line that pulls
+    in the API reference from your docstrings:</p>
+<div class="highlight"><pre><span></span><code><span class="gh"># API reference</span>
+
+::: mypackage
+</code></pre></div>
+</li>
+<li>
+<p>Preview the site while you write, then check it:</p>
+<div class="highlight"><pre><span></span><code>mkdocs<span class="w"> </span>serve
+mkdocs<span class="w"> </span>build<span class="w"> </span>--strict
+</code></pre></div>
+</li>
+<li>
+<p>Publish it, for example to GitHub Pages with <code>mkdocs gh-deploy</code>. See
+    <a href="../user-guide/deploying-your-docs/">Deploying Your Docs</a> for Read the Docs, Netlify
+    and others.</p>
+</li>
+</ol>
+<p><a href="../getting-started/">Getting Started</a> walks through a site step by step.</p>
+<h2 id="p-user-guide-choosing-a-docs-tool--sources">Sources<a class="headerlink" href="#p-user-guide-choosing-a-docs-tool--sources" title="Permanent link"></a></h2>
+<ul>
+<li>Package registries: <a href="https://pypi.org/project/mkdocs-ng/" rel="external">mkdocs-ng</a>,
+    <a href="https://pypi.org/project/Sphinx/" rel="external">sphinx</a>,
+    <a href="https://pypi.org/project/zensical/" rel="external">zensical</a>,
+    <a href="https://www.npmjs.com/package/@docusaurus/core" rel="external">@docusaurus/core</a>,
+    <a href="https://www.npmjs.com/package/@astrojs/starlight" rel="external">@astrojs/starlight</a>,
+    <a href="https://www.npmjs.com/package/vitepress" rel="external">vitepress</a>.</li>
+<li>Documentation: <a href="https://www.sphinx-doc.org/" rel="external">Sphinx</a>,
+    <a href="https://myst-parser.readthedocs.io/" rel="external">MyST-Parser</a>,
+    <a href="https://zensical.org/docs/compatibility/mkdocs/plugins/" rel="external">Zensical MkDocs plugin support</a>,
+    <a href="https://docusaurus.io/docs" rel="external">Docusaurus</a>,
+    <a href="https://starlight.astro.build/" rel="external">Starlight</a>,
+    <a href="https://vitepress.dev/" rel="external">VitePress</a>,
+    <a href="https://mkdocstrings.github.io/" rel="external">mkdocstrings</a>.</li>
+<li>Build times: <a href="../about/comparison/#build-speed">MkDocs Alternatives Compared</a>,
+    measured on 2026-11-04 with the script in
+    <a href="https://github.com/mkdocs-ng/mkdocs/tree/main/benchmarks" rel="external"><code>benchmarks/</code></a>.</li>
+</ul></section>
       <section class="sumi-print-section sumi-prose" id="p-user-guide-is-mkdocs-still-maintained"><h1 id="p-user-guide-is-mkdocs-still-maintained--is-mkdocs-still-maintained">Is MkDocs Still Maintained?<a class="headerlink" href="#p-user-guide-is-mkdocs-still-maintained--is-mkdocs-still-maintained" title="Permanent link"></a></h1>
 <p>The state of MkDocs today, and what it means for your site.</p>
 <hr />
@@ -453,7 +652,7 @@ can't build existing sites. Your site keeps building on 1.6.1 for now, and
 <a href="#p-user-guide-is-mkdocs-still-maintained--what-is-mkdocs-ng">MkDocs NG</a> continues 1.x with the same <code>mkdocs</code> command,
 <code>mkdocs.yml</code>, plugins and themes.</p>
 <p>Facts on this page were checked on 2026-11-14, and release versions on
-2026-12-07, against the PyPI release history and documentation of each
+2026-12-14, against the PyPI release history and documentation of each
 project; see <a href="#p-user-guide-is-mkdocs-still-maintained--sources">Sources</a>. If something here is wrong or out of date,
 please <a href="https://github.com/mkdocs-ng/mkdocs/issues" rel="external">open an issue</a>.</p>
 <h2 id="p-user-guide-is-mkdocs-still-maintained--what-is-the-state-of-mkdocs-1x">What is the state of MkDocs 1.x?<a class="headerlink" href="#p-user-guide-is-mkdocs-still-maintained--what-is-the-state-of-mkdocs-1x" title="Permanent link"></a></h2>
@@ -512,8 +711,8 @@ after that date.</p>
 <tr>
 <td><a href="https://zensical.org/" rel="external">Zensical</a></td>
 <td>New generator from the team behind Material for MkDocs</td>
-<td>No; reimplements about 30 popular plugins</td>
-<td>0.1.5 (2026-12-02)</td>
+<td>No; reimplements 35 popular plugins</td>
+<td>0.1.6 (2026-12-08)</td>
 </tr>
 <tr>
 <td>MkDocs 1.6.1</td>
@@ -763,8 +962,14 @@ pip<span class="w"> </span>install<span class="w"> </span>--force-reinstall<span
 MkDocs doesn't have, such as the <a href="../user-guide/configuration/#llmstxt"><code>llms_txt</code></a>
 plugin or a list of files in <a href="../user-guide/configuration/#configuration-inheritance"><code>INHERIT</code></a>.</p></section>
       <section class="sumi-print-section sumi-prose" id="p-user-guide-material-end-of-life"><h1 id="p-user-guide-material-end-of-life--material-for-mkdocs-end-of-life">Material for MkDocs End of Life<a class="headerlink" href="#p-user-guide-material-end-of-life--material-for-mkdocs-end-of-life" title="Permanent link"></a></h1>
-<p>Your options when Material for MkDocs stops being maintained.</p>
+<p>Which theme to use when Material for MkDocs stops being maintained.</p>
 <hr />
+<p>Short answer: <strong>to keep your site exactly as it is, switch to MkDocs NG
+Material, a two-line change in your requirements.</strong> It keeps the <code>material</code>
+theme and gets security and compatibility fixes after 2027-05-05. For a
+lighter, new theme that reads most Material settings, use
+<a href="https://sumi.mkdocs-ng.org/" rel="external">Sumi</a>. If you want to move to a new build tool
+and use only plugins it supports, Zensical keeps the Material look.</p>
 <p>Material for MkDocs is in maintenance mode. Its maintainers have announced
 that it reaches end of life on 2027-05-05, with critical fixes and security
 updates until then, and version 9.8.0 prints a notice saying so on every
@@ -772,7 +977,8 @@ build. After that date your site still builds, but bugs and security issues
 are no longer fixed.</p>
 <p>You don't have to decide today, and you don't have to rewrite your site. This
 page lists the ways forward and who each one suits.</p>
-<p>Facts on this page were checked on 2026-11-06; see <a href="#p-user-guide-material-end-of-life--sources">Sources</a>.
+<p>Facts on this page were checked on 2026-11-06, and versions and plugin
+counts on 2026-12-14; see <a href="#p-user-guide-material-end-of-life--sources">Sources</a>.
 Projects change quickly, so check their documentation for the current state.
 If something here is wrong or out of date, please <a href="https://github.com/mkdocs-ng/mkdocs/issues" rel="external">open an issue</a>.</p>
 <h2 id="p-user-guide-material-end-of-life--at-a-glance">At a glance<a class="headerlink" href="#p-user-guide-material-end-of-life--at-a-glance" title="Permanent link"></a></h2>
@@ -802,7 +1008,7 @@ If something here is wrong or out of date, please <a href="https://github.com/mk
 <tr>
 <td><a href="https://zensical.org/" rel="external">Zensical</a></td>
 <td>The build tool; the <code>mkdocs.yml</code> and the look can stay</td>
-<td>About 30 popular ones, reimplemented; others are ignored</td>
+<td>35 popular ones, reimplemented; others are ignored</td>
 <td>Yes</td>
 </tr>
 <tr>
@@ -820,7 +1026,7 @@ If something here is wrong or out of date, please <a href="https://github.com/mk
 </tbody>
 </table>
 </div>
-<h2 id="p-user-guide-material-end-of-life--which-one-fits">Which one fits<a class="headerlink" href="#p-user-guide-material-end-of-life--which-one-fits" title="Permanent link"></a></h2>
+<h2 id="p-user-guide-material-end-of-life--which-theme-should-replace-material-for-mkdocs">Which theme should replace Material for MkDocs?<a class="headerlink" href="#p-user-guide-material-end-of-life--which-theme-should-replace-material-for-mkdocs" title="Permanent link"></a></h2>
 <ul>
 <li><strong>You want the site to stay exactly as it is:</strong> MkDocs NG Material. It
     is Material for MkDocs with the same <code>material</code> theme name and the same
@@ -838,6 +1044,12 @@ If something here is wrong or out of date, please <a href="https://github.com/mk
     settings and content as is. Its <a href="https://sumi.mkdocs-ng.org/docs/start/migrate/" rel="external">migration guide</a> lists
     what carries over. You can also start with MkDocs NG Material and move to
     Sumi later.</li>
+<li><strong>You want a simple theme with nothing to install:</strong> the built-in
+    <code>mkdocs</code> and <code>readthedocs</code> themes come with MkDocs NG. Other third-party
+    themes are listed in <a href="../user-guide/choosing-your-theme/">Choosing Your Theme</a> and in
+    the <a href="https://catalog.mkdocs-ng.org/" rel="external">plugin catalog</a>. Unlike the options
+    above, they don't read Material settings, so expect to adjust
+    <code>mkdocs.yml</code> and any Material-specific Markdown.</li>
 </ul>
 <h2 id="p-user-guide-material-end-of-life--keep-material-with-mkdocs-ng">Keep Material with MkDocs NG<a class="headerlink" href="#p-user-guide-material-end-of-life--keep-material-with-mkdocs-ng" title="Permanent link"></a></h2>
 <p>MkDocs NG is a maintained fork of MkDocs 1.x, and MkDocs NG Material
@@ -900,7 +1112,7 @@ pip<span class="w"> </span>install<span class="w"> </span>--force-reinstall<span
     <a href="https://github.com/squidfunk/mkdocs-material/releases/tag/9.8.0" rel="external">9.8.0 release notes</a>.</li>
 <li>Zensical: <a href="https://zensical.org/upcoming-changes/" rel="external">what changed on November 5, 2026</a> and
     <a href="https://zensical.org/docs/compatibility/mkdocs/plugins/" rel="external">MkDocs plugin support</a>.</li>
-<li>MaterialX: <a href="https://pypi.org/project/mkdocs-materialx/" rel="external">PyPI page</a> (version 10.2.2 and its
+<li>MaterialX: <a href="https://pypi.org/project/mkdocs-materialx/" rel="external">PyPI page</a> (version 10.2.3 and its
     dependencies).</li>
 <li>MkDocs NG Material: <a href="https://material.mkdocs-ng.org/" rel="external">documentation</a> and
     <a href="https://pypi.org/project/mkdocs-ng-material/" rel="external">PyPI page</a>.</li>
@@ -13278,7 +13490,7 @@ several projects have offered a way forward for existing MkDocs sites. This
 page compares them on what matters when you already have a site: whether it
 keeps building unchanged, and whether your plugins keep running.</p>
 <p>Facts on this page were checked on 2026-11-01, and release versions on
-2026-12-07, against each project's PyPI release history, documentation and
+2026-12-14, against each project's PyPI release history, documentation and
 source code; see <a href="#p-about-comparison--sources">Sources</a>.
 Build times were measured on 2026-11-04.
 Projects change quickly, so check their documentation for the current state.
@@ -13312,7 +13524,7 @@ If something here is wrong or out of date, please
 <td>1.6.1 (2024-08-30)</td>
 <td>2.0.dev6 (2026-09-15)</td>
 <td>1.6.7 (2026-03-20)</td>
-<td>0.1.5 (2026-12-02)</td>
+<td>0.1.6 (2026-12-08)</td>
 </tr>
 <tr>
 <td>PyPI package</td>
@@ -13344,7 +13556,7 @@ If something here is wrong or out of date, please
 <td>Yes</td>
 <td>No</td>
 <td>Yes</td>
-<td>No; reimplements about 30 popular ones</td>
+<td>No; reimplements 35 popular ones</td>
 </tr>
 <tr>
 <td>Runs MkDocs themes</td>
@@ -13424,8 +13636,8 @@ turns that warning off.</p>
 <p>Zensical is a new static site generator from the team behind Material for
 MkDocs, which is in maintenance mode with critical fixes through 2027-05-05.
 It reads existing <code>mkdocs.yml</code> files and supports Material for MkDocs
-settings. It doesn't run MkDocs plugins: it reimplements about 30 popular
-ones natively and ignores the configuration of the rest. <code>gh-deploy</code>,
+settings. It doesn't run MkDocs plugins: it reimplements 35 popular ones
+natively and ignores the configuration of the rest. <code>gh-deploy</code>,
 <code>get-deps</code> and <code>hooks</code> aren't supported, and templates use MiniJinja instead
 of Jinja. It is a good fit if your site uses Material for MkDocs and only
 plugins it supports.</p>
@@ -13865,6 +14077,7 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.</p></section>
         <li><a href="../user-guide/material-end-of-life/">Material end of life</a></li>
         <li><a href="../user-guide/is-mkdocs-still-maintained/">Is MkDocs still maintained?</a></li>
         <li><a href="../about/comparison/">Alternatives compared</a></li>
+        <li><a href="../user-guide/choosing-a-docs-tool/">Choosing a docs tool</a></li>
       </ul>
     </div>
     <div class="sumi-footer-col"><div class="sumi-footer-head">Ecosystem</div>
@@ -13938,7 +14151,7 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.</p></section>
       next: null,
       edit: null,
       nav: [],
-      alternate: [],
+      alternate: [{"lang": "en", "link": "user-guide/writing-your-docs/", "name": "English"}, {"lang": "zh", "link": "zh/", "name": "\u7b80\u4f53\u4e2d\u6587"}],
       suggest: [],
       translations: [],
       t: {}

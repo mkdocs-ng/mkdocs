@@ -1,0 +1,904 @@
+<!doctype html>
+<html lang="zh" data-palette="auto" data-layout="docs" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="写 Markdown，出文档。持续维护、插件照常可用的 MkDocs。"><meta name="author" content="MkDocs NG Team">
+  <link rel="icon" href="../img/favicon.svg">
+  <meta name="generator" content="mkdocs-1.12.0, sumi">
+  <meta name="theme-color" content="#f8f7f4"><title>打印版 · MkDocs NG</title>
+  <script>
+    (function () {
+      var d = document.documentElement, p = d.dataset.palette, s = null;
+      try { s = localStorage.getItem('sumi.palette'); } catch (e) {}
+      var mode = s || p;
+      if (mode === 'auto' || !mode) mode = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      d.dataset.theme = mode;
+      if (mode === 'dark') document.querySelector('meta[name="theme-color"]').content = '#141413';
+      d.dataset.mdColorScheme = mode === 'dark' ? 'slate' : 'default';
+      d.classList.replace('no-js', 'js');
+      // The reader's own reading width, from an earlier visit.
+      try { var w = localStorage.getItem('sumi.width'); if (w === 'wide' || w === 'full') d.dataset.width = w; } catch (e) {}
+      // A page opened inside the bilingual view shows its content only.
+      if (window.name === 'sumi-pane') d.classList.add('sumi-pane');
+      // Material's `document$`, for scripts written as `document$.subscribe(fn)`:
+      // Sumi loads whole pages, so it calls `fn` once the page is ready.
+      if (!window.document$) window.document$ = { subscribe: function (fn) {
+        var f = typeof fn === 'function' ? fn : fn && fn.next;
+        if (f) {
+          if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { f(document); });
+          else f(document);
+        }
+        return { unsubscribe: function () {} };
+      } };
+      // Material's storage helpers, used by its giscus and palette recipes; Sumi keeps no such state.
+      if (!window.__md_get) window.__md_get = function () { return null; };
+      if (!window.__md_set) window.__md_set = function () {};
+    })();
+  </script><style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style><script type="speculationrules">{"prefetch": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/*\\.(zip|gz|tgz|xz|pdf|epub|whl|tar|dmg|exe|msi|apk|mp4|webm|mp3|png|jpe?g|gif|svg|webp|avif|json|xml|txt|md)"}}, {"not": {"selector_matches": "[download], [target], [rel~=nofollow], [data-no-prefetch]"}}]}, "eagerness": "moderate"}]}</script>
+  <link rel="preload" href="../assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/sumi.css"><style>:root{--sumi-accent:#0061fe}[data-theme="dark"]{--sumi-accent:#0061fe}</style><link rel="stylesheet" href="../css/extra.css">
+</head>
+<body>
+  <a class="sumi-skip" href="#content">跳到正文</a><header class="sumi-header">
+  <div class="sumi-header-inner">
+    <button class="sumi-icon-btn sumi-menu-btn" type="button" aria-label="菜单" aria-expanded="false"><svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg></button>
+    <a class="sumi-brand" href="../." aria-label="MkDocs NG">
+      <img class="sumi-logo sumi-when-light" src="../img/logo-mark.svg" alt="">
+      <img class="sumi-logo sumi-when-dark" src="../img/logo-mark-dark.svg" alt="">
+      <span class="sumi-brand-name">MkDocs NG</span>
+    </a>
+    <div class="sumi-header-tools">
+      <button class="sumi-search-btn" type="button" data-sumi-palette aria-label="搜索">
+        <svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg><span class="sumi-search-label">搜索</span><kbd class="sumi-search-kbd" data-mod>Ctrl K</kbd>
+      </button>
+      <div class="sumi-menu sumi-lang-menu">
+        <button class="sumi-icon-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="语言" title="语言"><svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg></button>
+        <ul class="sumi-menu-list" role="menu">
+          <li role="none"><a role="menuitem" href="../../user-guide/material-end-of-life/" hreflang="en" data-lang-link>English</a></li>
+          <li role="none"><a role="menuitem" href="../user-guide/material-end-of-life/" hreflang="zh" data-lang-link aria-current="true">简体中文</a></li>
+        </ul>
+      </div>
+      <button class="sumi-icon-btn sumi-theme-btn" type="button" data-sumi-theme aria-label="切换深色模式" title="切换深色模式"><svg class="sumi-icon sumi-when-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg><svg class="sumi-icon sumi-when-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg></button>
+      <a class="sumi-icon-btn sumi-repo" href="https://github.com/mkdocs-ng/mkdocs/" aria-label="代码仓库" title="GitHub" rel="noopener"><svg class="sumi-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
+    </div>
+  </div>
+</header><div class="sumi-version-banner" hidden></div>
+<div class="sumi-shell sumi-shell--no-side sumi-shell--no-toc">
+  <main class="sumi-main" id="content">
+    <article class="sumi-article sumi-print">
+      <header class="sumi-print-cover">
+        <div class="sumi-print-actions"><button class="sumi-btn sumi-btn--primary" type="button" data-sumi-print><svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg>打印</button></div>
+        <h1>MkDocs NG</h1>
+        <p class="sumi-print-lead">写 Markdown，出文档。持续维护、插件照常可用的 MkDocs。</p>
+        <p class="sumi-print-date">2026年12月14日</p>
+      </header>
+      <nav class="sumi-print-toc">
+        <h2>目录</h2>
+        <ol>
+          <li><a href="#p-home">首页</a></li>
+          <li><a href="#p-user-guide-choosing-a-docs-tool">如何选择文档工具</a></li>
+          <li><a href="#p-user-guide-is-mkdocs-still-maintained">MkDocs 还在维护吗？</a></li>
+          <li><a href="#p-user-guide-material-end-of-life">Material for MkDocs 停止维护</a></li>
+          <li><a href="#p-about-comparison">MkDocs 替代方案对比</a></li>
+        </ol>
+      </nav>
+      <section class="sumi-print-section sumi-prose" id="p-home"><p>MkDocs NG 是持续维护、插件照常可用的 MkDocs。已经有用 MkDocs 构建的站点？
+<a href="../user-guide/is-mkdocs-still-maintained/">MkDocs 还在维护吗？</a>说明了现状和切换方法：
+只需换一个包，配置、插件和主题都不变。也可以看看它和<a href="../about/comparison/">其他替代方案的对比</a>，或者先读<a href="../user-guide/choosing-a-docs-tool/">如何选择文档工具</a>。</p>
+<p>中文文档目前包含这几页，其余页面请看<a href="https://mkdocs-ng.org/" rel="external">英文文档</a>。</p></section>
+      <section class="sumi-print-section sumi-prose" id="p-user-guide-choosing-a-docs-tool"><h1 id="p-user-guide-choosing-a-docs-tool--choosing-a-documentation-tool">如何选择文档工具<a class="headerlink" href="#p-user-guide-choosing-a-docs-tool--choosing-a-documentation-tool" title="Permanent link"></a></h1>
+<p>为 Markdown 文档或 Python 项目挑选工具，以及怎么开始。</p>
+<hr />
+<p>简短回答：<strong>用 Markdown 写的 Python 项目，选 MkDocs NG，再用 mkdocstrings 生成
+API 参考。</strong> 它用 <code>pip</code> 安装，不需要 Node.js，能运行整个 MkDocs 插件生态，构建
+1,000 页只要几秒。如果你写 reStructuredText，或需要通过 LaTeX 输出 PDF，选 Sphinx；如果你的项目和团队本来就在 JavaScript 生态里，选 Docusaurus、Starlight 或 VitePress。</p>
+<p>本页内容于 2026-12-14 对照各项目的文档和包仓库核对，见<a href="#p-user-guide-choosing-a-docs-tool--sources">来源</a>。如有错误或过时之处，欢迎<a href="https://github.com/mkdocs-ng/mkdocs/issues" rel="external">提交 issue</a>。</p>
+<h2 id="p-user-guide-choosing-a-docs-tool--at-a-glance">一览<a class="headerlink" href="#p-user-guide-choosing-a-docs-tool--at-a-glance" title="Permanent link"></a></h2>
+<div class="sumi-table">
+<table>
+<thead>
+<tr>
+<th>工具</th>
+<th>基于</th>
+<th>页面格式</th>
+<th>Python API 文档</th>
+<th>插件</th>
+<th><code>llms.txt</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MkDocs NG</td>
+<td>Python</td>
+<td>Markdown</td>
+<td>mkdocstrings</td>
+<td>所有 MkDocs 插件</td>
+<td>内置</td>
+</tr>
+<tr>
+<td>Sphinx</td>
+<td>Python</td>
+<td>reST；经 MyST 支持 Markdown</td>
+<td>autodoc</td>
+<td>Sphinx 扩展</td>
+<td>扩展</td>
+</tr>
+<tr>
+<td>Zensical</td>
+<td>Rust、Python</td>
+<td>Markdown</td>
+<td>mkdocstrings</td>
+<td>35 个 MkDocs 插件（重写）</td>
+<td>内置</td>
+</tr>
+<tr>
+<td>Docusaurus</td>
+<td>Node.js、React</td>
+<td>Markdown 和 MDX</td>
+<td>无</td>
+<td>Docusaurus 插件</td>
+<td>插件</td>
+</tr>
+<tr>
+<td>Starlight</td>
+<td>Node.js、Astro</td>
+<td>Markdown、MDX 和 Markdoc</td>
+<td>无</td>
+<td>Starlight 插件</td>
+<td>插件</td>
+</tr>
+<tr>
+<td>VitePress</td>
+<td>Node.js、Vue</td>
+<td>Markdown</td>
+<td>无</td>
+<td>Vite 插件</td>
+<td>插件</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>核对的版本：MkDocs NG 1.12.0 (2026-12-11)、Sphinx 9.2.0 (2026-10-21)、Zensical 0.1.6 (2026-12-08)、Docusaurus 3.10.2、Starlight 0.43.3 和 VitePress 1.6.4。Zensical 重新实现了 mkdocstrings 和它支持的其他插件，而不是运行 MkDocs 版本的插件。</p>
+<h2 id="p-user-guide-choosing-a-docs-tool--which-one-should-i-use">我该用哪一个？<a class="headerlink" href="#p-user-guide-choosing-a-docs-tool--which-one-should-i-use" title="Permanent link"></a></h2>
+<ul>
+<li><strong>用 Markdown 写文档的 Python 库、命令行工具或服务：</strong> MkDocs NG。一个
+    <code>mkdocs.yml</code>，一个主题（比如 <a href="https://sumi.mkdocs-ng.org/zh/" rel="external">Sumi</a>），再用
+    <a href="https://mkdocstrings.github.io/" rel="external">mkdocstrings</a> 把 docstring 变成 API 参考。
+    <a href="#p-user-guide-choosing-a-docs-tool--start-a-python-project">从下面开始</a>。</li>
+<li><strong>已经有 MkDocs 站点：</strong> 保留它，把包换成 MkDocs NG，让它继续得到修复。
+    <code>mkdocs</code> 命令、<code>mkdocs.yml</code>、插件和主题都不变；见
+    <a href="../user-guide/is-mkdocs-still-maintained/">MkDocs 还在维护吗？</a>和
+    <a href="../about/comparison/">MkDocs 替代方案对比</a>。</li>
+<li><strong>写 reStructuredText，或需要输出 PDF 和 ePub：</strong> Sphinx。CPython 和大部分科学计算 Python 项目都在用它，intersphinx 可以在项目之间互相链接 API 参考。</li>
+<li><strong>站点用的是 Material for MkDocs，并且只用 Zensical 支持的插件：</strong> 如果你准备换一个新的构建工具，可以选 Material for MkDocs 团队开发的 Zensical。见
+    <a href="../user-guide/material-end-of-life/">Material for MkDocs 停止维护</a>。</li>
+<li><strong>JavaScript 项目，或文档里需要可交互的 React、Vue、Astro 组件：</strong> Docusaurus、
+    VitePress 或 Starlight。它们需要 Node.js，也没有内置从 docstring 生成 Python
+    代码文档的方式。</li>
+</ul>
+<h2 id="p-user-guide-choosing-a-docs-tool--why-mkdocs-ng-for-markdown-docs">为什么用 MkDocs NG 写 Markdown 文档<a class="headerlink" href="#p-user-guide-choosing-a-docs-tool--why-mkdocs-ng-for-markdown-docs" title="Permanent link"></a></h2>
+<ul>
+<li><strong>纯 Markdown 加一个 YAML 文件。</strong> 页面是 <code>docs/</code> 目录下的 <code>.md</code> 文件，导航、主题和插件都在 <code>mkdocs.yml</code> 里设置。</li>
+<li><strong>插件生态庞大。</strong> MkDocs NG 能运行为 MkDocs 编写的插件：API 参考、多版本文档、博客、重定向、git 日期、图表等等。<a href="https://catalog.mkdocs-ng.org/" rel="external">插件目录</a>里都能找到。</li>
+<li><strong>构建快。</strong> 在<a href="../about/comparison/#build-speed">我们的基准测试</a>里，一个 1,000 页的站点用 MkDocs NG 1.11.0 构建只要 8.8 秒，Sphinx 是 23.5 秒，Starlight 32.9 秒，
+    VitePress 85.4 秒，Docusaurus 106.6 秒。MkDocs NG 1.12.0 并行构建页面，速度更快。</li>
+<li><strong>AI agent 也能读。</strong> 内置的 <code>llms_txt</code> 插件会生成 <code>llms.txt</code> 和每个页面的
+    Markdown 副本，mkdocstrings 生成的 API 页面也会一并转换；见
+    <a href="https://mkdocs-ng.org/user-guide/docs-for-ai-agents/" rel="external">Docs for AI Agents</a>（英文）。</li>
+<li><strong>只用 Python。</strong> CI 里不需要 Node.js 工具链，构建包和构建文档用同一个环境。</li>
+<li><strong>持续维护。</strong> 自 2026 年 4 月以来发布了 12 个版本，MkDocs NG 1.x
+    会持续得到 bug、安全和兼容性修复；见
+    <a href="https://mkdocs-ng.org/about/release-notes/#versioning-and-support" rel="external">Versioning and support</a>（英文）。</li>
+</ul>
+<h2 id="p-user-guide-choosing-a-docs-tool--start-a-python-project">为 Python 项目搭建文档<a class="headerlink" href="#p-user-guide-choosing-a-docs-tool--start-a-python-project" title="Permanent link"></a></h2>
+<p>假设包在 <code>src/mypackage/</code> 下：</p>
+<ol>
+<li>
+<p>安装 MkDocs NG、Sumi 主题和 mkdocstrings：</p>
+<div class="highlight"><pre><span></span><code>pip<span class="w"> </span>install<span class="w"> </span>mkdocs-ng<span class="w"> </span>mkdocs-sumi<span class="w"> </span><span class="s2">"mkdocstrings[python]"</span>
+</code></pre></div>
+</li>
+<li>
+<p>在 <code>pyproject.toml</code> 旁边创建 <code>mkdocs.yml</code>：</p>
+<div class="highlight"><pre><span></span><code><span class="nt">site_name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">mypackage</span>
+<span class="nt">site_url</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://example.github.io/mypackage/</span>
+
+<span class="nt">theme</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">sumi</span>
+
+<span class="nt">plugins</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">search</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">sumi</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">llms_txt</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">mkdocstrings</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">handlers</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">python</span><span class="p">:</span>
+<span class="w">          </span><span class="nt">paths</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">src</span><span class="p p-Indicator">]</span>
+</code></pre></div>
+</li>
+<li>
+<p>编写 <code>docs/index.md</code>，再写一个 <code>docs/reference.md</code>，用一行从 docstring 拉取
+    API 参考：</p>
+<div class="highlight"><pre><span></span><code><span class="gh"># API 参考</span>
+
+::: mypackage
+</code></pre></div>
+</li>
+<li>
+<p>边写边预览，写完检查一遍：</p>
+<div class="highlight"><pre><span></span><code>mkdocs<span class="w"> </span>serve
+mkdocs<span class="w"> </span>build<span class="w"> </span>--strict
+</code></pre></div>
+</li>
+<li>
+<p>发布，比如用 <code>mkdocs gh-deploy</code> 发布到 GitHub Pages。Read the Docs、Netlify
+    等平台见 <a href="https://mkdocs-ng.org/user-guide/deploying-your-docs/" rel="external">Deploying Your Docs</a>（英文）。</p>
+</li>
+</ol>
+<p><a href="https://mkdocs-ng.org/getting-started/" rel="external">Getting Started</a>（英文）会一步步带你搭一个站点。</p>
+<h2 id="p-user-guide-choosing-a-docs-tool--sources">来源<a class="headerlink" href="#p-user-guide-choosing-a-docs-tool--sources" title="Permanent link"></a></h2>
+<ul>
+<li>包仓库：<a href="https://pypi.org/project/mkdocs-ng/" rel="external">mkdocs-ng</a>、
+    <a href="https://pypi.org/project/Sphinx/" rel="external">sphinx</a>、
+    <a href="https://pypi.org/project/zensical/" rel="external">zensical</a>、
+    <a href="https://www.npmjs.com/package/@docusaurus/core" rel="external">@docusaurus/core</a>、
+    <a href="https://www.npmjs.com/package/@astrojs/starlight" rel="external">@astrojs/starlight</a>、
+    <a href="https://www.npmjs.com/package/vitepress" rel="external">vitepress</a>。</li>
+<li>文档：<a href="https://www.sphinx-doc.org/" rel="external">Sphinx</a>、
+    <a href="https://myst-parser.readthedocs.io/" rel="external">MyST-Parser</a>、
+    <a href="https://zensical.org/docs/compatibility/mkdocs/plugins/" rel="external">Zensical MkDocs 插件支持</a>、
+    <a href="https://docusaurus.io/docs" rel="external">Docusaurus</a>、
+    <a href="https://starlight.astro.build/" rel="external">Starlight</a>、
+    <a href="https://vitepress.dev/" rel="external">VitePress</a>、
+    <a href="https://mkdocstrings.github.io/" rel="external">mkdocstrings</a>。</li>
+<li>构建时间：<a href="../about/comparison/#build-speed">MkDocs 替代方案对比</a>，测于 2026-11-04，脚本在 <a href="https://github.com/mkdocs-ng/mkdocs/tree/main/benchmarks" rel="external"><code>benchmarks/</code></a>。</li>
+</ul></section>
+      <section class="sumi-print-section sumi-prose" id="p-user-guide-is-mkdocs-still-maintained"><h1 id="p-user-guide-is-mkdocs-still-maintained--is-mkdocs-still-maintained">MkDocs 还在维护吗？<a class="headerlink" href="#p-user-guide-is-mkdocs-still-maintained--is-mkdocs-still-maintained" title="Permanent link"></a></h1>
+<p>MkDocs 的现状，以及它对你的站点意味着什么。</p>
+<hr />
+<p>简短回答：<strong>上游 MkDocs 1.x 已经不再开发。</strong> 最后一个版本是 2024-08-30 发布的
+1.6.1。上游的工作转向了 MkDocs 2.0，这是一次重写，无法构建现有站点。你的站点目前在 1.6.1 上还能继续构建；<a href="#p-user-guide-is-mkdocs-still-maintained--what-is-mkdocs-ng">MkDocs NG</a> 延续了 1.x，<code>mkdocs</code>
+命令、<code>mkdocs.yml</code>、插件和主题都保持不变。</p>
+<p>本页内容于 2026-11-14 核对，版本号于 2026-12-14 核对，依据是各项目在 PyPI 上的发布历史和文档，见<a href="#p-user-guide-is-mkdocs-still-maintained--sources">来源</a>。如有错误或过时之处，欢迎<a href="https://github.com/mkdocs-ng/mkdocs/issues" rel="external">提交 issue</a>。</p>
+<h2 id="p-user-guide-is-mkdocs-still-maintained--what-is-the-state-of-mkdocs-1x">MkDocs 1.x 现在是什么状态？<a class="headerlink" href="#p-user-guide-is-mkdocs-still-maintained--what-is-the-state-of-mkdocs-1x" title="Permanent link"></a></h2>
+<p>自 2024-08-30 的 1.6.1 之后，MkDocs 1.x 再没有发布过新版本。<code>pip install mkdocs</code>
+仍然会安装它，为它编写的站点、插件和主题也都还能用。但此后报告的 bug 一直没有修复，而且 1.6.1 声明支持的 Python 版本只到 3.8 至 3.12。上游一直没有修的许多
+bug 及其修复，列在 <a href="https://mkdocs-ng.org/about/fixed-upstream-issues/" rel="external">Fixed Upstream Issues</a>（英文）里。</p>
+<h2 id="p-user-guide-is-mkdocs-still-maintained--what-is-mkdocs-20">MkDocs 2.0 是什么？<a class="headerlink" href="#p-user-guide-is-mkdocs-still-maintained--what-is-mkdocs-20" title="Permanent link"></a></h2>
+<p>MkDocs 2.0 是一次重写，自 2026-08-28 起以 <code>mkdocs</code> 包的预发布版本发布，最新的是
+2026-09-15 的 2.0.dev6。它没有配置文件、插件和主题：只用一个 Jinja 模板构建一个
+Markdown 文件夹，并且一旦发现 <code>mkdocs.yml</code> 就报错退出。现有站点无法用它构建。</p>
+<p>因为这些是预发布版本，<code>pip install mkdocs</code> 不会安装它们，但 <code>pip install --pre mkdocs</code>
+和 <code>uv --prerelease allow</code> 会。所以在构建站点的环境里不要使用这两种方式。</p>
+<h2 id="p-user-guide-is-mkdocs-still-maintained--will-my-site-stop-building">我的站点会构建失败吗？<a class="headerlink" href="#p-user-guide-is-mkdocs-still-maintained--will-my-site-stop-building" title="Permanent link"></a></h2>
+<p>现在不会。只要把 <code>mkdocs</code> 固定在 2.0 以下，比如 <code>mkdocs&lt;2</code>，站点就会像现在这样继续构建。留在 1.6.1 上得不到的是修复：bug 修复、新 Python 版本的适配，以及
+Python-Markdown、Jinja 等依赖库新版本的适配。站点在 1.6.1 上停留得越久，其中某一项把它弄坏的可能就越大。</p>
+<h2 id="p-user-guide-is-mkdocs-still-maintained--is-material-for-mkdocs-still-maintained">Material for MkDocs 还在维护吗？<a class="headerlink" href="#p-user-guide-is-mkdocs-still-maintained--is-material-for-mkdocs-still-maintained" title="Permanent link"></a></h2>
+<p>Material for MkDocs 已进入维护模式，在 2027-05-05 停止维护之前只提供关键修复和安全更新，它的团队现在在开发 Zensical。
+<a href="../user-guide/material-end-of-life/">Material for MkDocs 停止维护</a>列出了你的选择，其中
+MkDocs NG Material 会在那之后继续维护 <code>material</code> 主题。</p>
+<h2 id="p-user-guide-is-mkdocs-still-maintained--what-are-the-alternatives-to-mkdocs">MkDocs 有哪些替代方案？<a class="headerlink" href="#p-user-guide-is-mkdocs-still-maintained--what-are-the-alternatives-to-mkdocs" title="Permanent link"></a></h2>
+<p>对已有的 MkDocs 站点，可以这样往前走：</p>
+<div class="sumi-table">
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>是什么</th>
+<th>能运行 MkDocs 插件</th>
+<th>最新版本</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#p-user-guide-is-mkdocs-still-maintained--what-is-mkdocs-ng">MkDocs NG</a></td>
+<td>持续维护的 MkDocs 1.x 分支，仍用 <code>mkdocs</code> 命令</td>
+<td>能</td>
+<td>1.12.0 (2026-12-11)</td>
+</tr>
+<tr>
+<td><a href="https://properdocs.org/" rel="external">ProperDocs</a></td>
+<td>MkDocs 1.6 的分支，使用自己的 <code>properdocs</code> 命令</td>
+<td>能</td>
+<td>1.6.7 (2026-03-20)</td>
+</tr>
+<tr>
+<td><a href="https://zensical.org/" rel="external">Zensical</a></td>
+<td>Material for MkDocs 团队开发的新生成器</td>
+<td>不能；重新实现了 35 个常用插件</td>
+<td>0.1.6 (2026-12-08)</td>
+</tr>
+<tr>
+<td>MkDocs 1.6.1</td>
+<td>上游最后一个 1.x 版本</td>
+<td>能</td>
+<td>1.6.1 (2024-08-30)</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a href="../about/comparison/">MkDocs 替代方案对比</a>有更详细的比较和构建时间，并说明哪种站点适合哪个方案。如果你要为新项目挑选文档工具，见<a href="../user-guide/choosing-a-docs-tool/">如何选择文档工具</a>。</p>
+<h2 id="p-user-guide-is-mkdocs-still-maintained--what-is-mkdocs-ng">MkDocs NG 是什么？<a class="headerlink" href="#p-user-guide-is-mkdocs-still-maintained--what-is-mkdocs-ng" title="Permanent link"></a></h2>
+<p>MkDocs NG 是持续维护的 MkDocs 1.x 分支，在 PyPI 上的包名是 <code>mkdocs-ng</code>。它保留了
+<code>mkdocs</code> 命令、<code>mkdocs.yml</code>、<code>import mkdocs</code> 以及插件和主题 API，所以切换只是换一个包：</p>
+<div class="highlight"><pre><span></span><code>pip<span class="w"> </span>install<span class="w"> </span>mkdocs-ng
+</code></pre></div>
+<ul>
+<li><strong>直接替换 1.6.1。</strong> MkDocs NG 1.7 及以后的版本延续 1.6.1 这条线，内置的
+    <code>mkdocs</code> 和 <code>readthedocs</code> 主题也都包含在内，不用另装主题包。</li>
+<li><strong>插件照常可用。</strong> 每次改动都会用约 30 个常用插件、主题和 Markdown 扩展实际构建站点来测试。</li>
+<li><strong>定期发布。</strong> 自 2026 年 4 月以来发布了 12 个版本，最新一个发布于 2026-12-11，见<a href="https://mkdocs-ng.org/about/release-notes/" rel="external">发布说明</a>（英文）。</li>
+<li><strong>长期维护。</strong> MkDocs NG 1.x 会持续得到 bug、安全和兼容性修复，没有计划中的终止日期，见 <a href="https://mkdocs-ng.org/about/release-notes/#versioning-and-support" rel="external">Versioning and support</a>（英文）。</li>
+<li><strong>支持新版 Python。</strong> 支持 Python 3.10 至 3.15。</li>
+<li><strong>公开的治理方式。</strong> 谁在维护、如何做决定、维护者离开时怎么办，都写在
+    <a href="https://mkdocs-ng.org/about/governance/" rel="external">Governance</a>（英文）里。</li>
+<li><strong>项目之外也在用。</strong> 用它构建的站点包括
+    <a href="https://jotjunior.github.io/cstk/" rel="external">cstk</a>、
+    <a href="https://jrp2014.github.io/convolver/" rel="external">Convolver</a>、
+    <a href="https://slopecraft.rtfd.io/" rel="external">SlopeCraft</a> 的文档，以及 CircleCI API 的
+    <a href="https://github.com/circleci-tools/CircleCI" rel="external">circleci-tools</a> Kotlin 客户端的文档。</li>
+</ul>
+<h3 id="p-user-guide-is-mkdocs-still-maintained--try-it-first">先试一下<a class="headerlink" href="#p-user-guide-is-mkdocs-still-maintained--try-it-first" title="Permanent link"></a></h3>
+<p>想在改动任何东西之前看看站点能否构建，可以用 <a href="https://docs.astral.sh/uv/" rel="external">uv</a> 运行一次。它会把所有东西装进一个用完即弃的环境：</p>
+<div class="highlight"><pre><span></span><code>uvx<span class="w"> </span>--from<span class="w"> </span>mkdocs-ng<span class="w"> </span>--with-requirements<span class="w"> </span>requirements.txt<span class="w"> </span>mkdocs<span class="w"> </span>build<span class="w"> </span>--strict
+</code></pre></div>
+<p>把 <code>--with-requirements</code> 指向列出你所用插件的文件。确认没问题后，在依赖文件里把
+<code>mkdocs</code> 换成 <code>mkdocs-ng</code> 即可；CI、Poetry、uv 和 Read the Docs 的写法见<a href="https://mkdocs-ng.org/user-guide/migrating/" rel="external">Switching to MkDocs NG</a>（英文）。切换回去也是同样的一行改动。</p>
+<h2 id="p-user-guide-is-mkdocs-still-maintained--sources">来源<a class="headerlink" href="#p-user-guide-is-mkdocs-still-maintained--sources" title="Permanent link"></a></h2>
+<ul>
+<li>PyPI 发布历史：
+    <a href="https://pypi.org/project/mkdocs/#history" rel="external">mkdocs</a>、
+    <a href="https://pypi.org/project/mkdocs-ng/#history" rel="external">mkdocs-ng</a>、
+    <a href="https://pypi.org/project/properdocs/#history" rel="external">properdocs</a>、
+    <a href="https://pypi.org/project/zensical/#history" rel="external">zensical</a>。</li>
+<li>MkDocs 2.0：<a href="https://pypi.org/project/mkdocs/2.0.dev6/" rel="external">包说明</a>以及 2.0.dev6 的源代码。</li>
+<li>Material for MkDocs 的维护状态：
+    <a href="https://zensical.org/upcoming-changes/#material-for-mkdocs" rel="external">upcoming changes</a>。</li>
+<li>Zensical：
+    <a href="https://zensical.org/docs/compatibility/mkdocs/plugins/" rel="external">MkDocs 插件支持</a>。</li>
+</ul></section>
+      <section class="sumi-print-section sumi-prose" id="p-user-guide-material-end-of-life"><h1 id="p-user-guide-material-end-of-life--material-for-mkdocs-end-of-life">Material for MkDocs 停止维护<a class="headerlink" href="#p-user-guide-material-end-of-life--material-for-mkdocs-end-of-life" title="Permanent link"></a></h1>
+<p>Material for MkDocs 不再维护之后，该用什么主题。</p>
+<hr />
+<p>简短回答：<strong>想让站点保持原样，就换成 MkDocs NG Material，只需在依赖文件里改两行。</strong>
+它保留 <code>material</code> 主题，2027-05-05 之后继续获得安全和兼容性修复。想要一个更轻、更新、又能读取大部分 Material 配置的主题，用 <a href="https://sumi.mkdocs-ng.org/zh/" rel="external">Sumi</a>。如果你准备换一个新的构建工具，并且只用它支持的插件，Zensical 会保留 Material 的外观。</p>
+<p>Material for MkDocs 已进入维护模式。维护者宣布它将于 2027-05-05 停止维护，在此之前只提供关键修复和安全更新，9.8.0 版本每次构建都会打印这条通知。过了那一天，站点仍能构建，但 bug 和安全问题不会再修复。</p>
+<p>你不必今天就做决定，也不必重写站点。本页列出可行的路，以及每条路适合谁。</p>
+<p>本页内容于 2026-11-06 核对，版本号和插件数量于 2026-12-14 核对，见<a href="#p-user-guide-material-end-of-life--sources">来源</a>。各项目变化很快，请以它们的文档为准。如有错误或过时之处，欢迎<a href="https://github.com/mkdocs-ng/mkdocs/issues" rel="external">提交 issue</a>。</p>
+<h2 id="p-user-guide-material-end-of-life--at-a-glance">一览<a class="headerlink" href="#p-user-guide-material-end-of-life--at-a-glance" title="Permanent link"></a></h2>
+<div class="sumi-table">
+<table>
+<thead>
+<tr>
+<th>&nbsp;</th>
+<th>要改什么</th>
+<th>插件</th>
+<th>2027-05-05 之后是否维护</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>继续用 Material 9.8</td>
+<td>什么都不改</td>
+<td>所有 MkDocs 插件</td>
+<td>否</td>
+</tr>
+<tr>
+<td><a href="#p-user-guide-material-end-of-life--keep-material-with-mkdocs-ng">MkDocs NG Material</a></td>
+<td>两个包名</td>
+<td>所有 MkDocs 插件</td>
+<td>是：安全和兼容性修复</td>
+</tr>
+<tr>
+<td><a href="https://zensical.org/" rel="external">Zensical</a></td>
+<td>构建工具；<code>mkdocs.yml</code> 和外观可以保留</td>
+<td>35 个常用插件，重新实现；其余忽略</td>
+<td>是</td>
+</tr>
+<tr>
+<td><a href="https://github.com/jaywhj/mkdocs-materialx" rel="external">MaterialX</a></td>
+<td>主题包，并加入新功能</td>
+<td>所有 MkDocs 插件</td>
+<td>是，由其作者维护</td>
+</tr>
+<tr>
+<td><a href="https://sumi.mkdocs-ng.org/zh/" rel="external">Sumi</a></td>
+<td>主题，运行在 MkDocs NG 上</td>
+<td>所有 MkDocs 插件</td>
+<td>是</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="p-user-guide-material-end-of-life--which-theme-should-replace-material-for-mkdocs">用什么主题替代 Material for MkDocs？<a class="headerlink" href="#p-user-guide-material-end-of-life--which-theme-should-replace-material-for-mkdocs" title="Permanent link"></a></h2>
+<ul>
+<li><strong>想让站点保持原样：</strong> MkDocs NG Material。它就是 Material for MkDocs，主题名仍是 <code>material</code>，配置完全相同，作为 MkDocs NG 的一部分维护。只需在依赖文件里改两行，别的都不用动。</li>
+<li><strong>准备换新的构建工具，并且 Zensical 支持你用的每个插件：</strong> Zensical，来自
+    Material for MkDocs 背后的团队。它读取 <code>mkdocs.yml</code> 并保留 Material 的外观。请先查看它的<a href="https://zensical.org/docs/compatibility/mkdocs/plugins/" rel="external">插件列表</a>：列表里没有的插件以及 <code>hooks</code> 不会运行，相关配置会被忽略。</li>
+<li><strong>想在 Material 风格的主题上获得新功能：</strong> MaterialX 在 Material for MkDocs 的基础上继续开发自己的功能。它依赖 ProperDocs 和 MkDocs 1.6。</li>
+<li><strong>想要一个为 MkDocs NG 打造的更轻的主题：</strong> Sumi 能直接读取大部分 Material 的配置和内容。它的<a href="https://sumi.mkdocs-ng.org/zh/docs/start/migrate/" rel="external">迁移指南</a>列出了哪些可以直接沿用。也可以先换成
+    MkDocs NG Material，以后再迁到 Sumi。</li>
+<li><strong>想要一个无需另装的简单主题：</strong> MkDocs NG 自带 <code>mkdocs</code> 和 <code>readthedocs</code> 两个内置主题。其他第三方主题列在 <a href="https://mkdocs-ng.org/user-guide/choosing-your-theme/" rel="external">Choosing Your Theme</a>（英文）和<a href="https://catalog.mkdocs-ng.org/" rel="external">插件目录</a>里。和上面几个选项不同，它们不读取 Material 的配置，需要调整 <code>mkdocs.yml</code> 和 Material 专用的 Markdown 写法。</li>
+</ul>
+<h2 id="p-user-guide-material-end-of-life--keep-material-with-mkdocs-ng">用 MkDocs NG 继续使用 Material<a class="headerlink" href="#p-user-guide-material-end-of-life--keep-material-with-mkdocs-ng" title="Permanent link"></a></h2>
+<p>MkDocs NG 是持续维护的 MkDocs 1.x 分支，MkDocs NG Material（<code>mkdocs-ng-material</code>）是随它一起维护的 Material for MkDocs 分支。</p>
+<ul>
+<li><strong>站点不变。</strong> <code>material</code> 主题名、<code>mkdocs.yml</code>、<code>overrides/</code>、Markdown 和插件都保持原样。</li>
+<li><strong>2027-05-05 之后继续维护。</strong> 在那之前，上游的安全和 bug 修复会随发布移植过来。之后，MkDocs NG Material 会继续获得安全修复，以及针对新版 MkDocs NG、Python、
+    Python-Markdown 和 PyMdown Extensions 的兼容性修复。它不加入自己的新功能。</li>
+<li><strong>一起测试。</strong> MkDocs NG 的每次改动都会用 Material for MkDocs 和约 30 个常用插件实际构建站点来测试。</li>
+<li><strong>支持 Python 3.10 及以上。</strong> Material for MkDocs 9.8 需要 Python 3.11。</li>
+</ul>
+<h3 id="p-user-guide-material-end-of-life--try-it-first">先试一下<a class="headerlink" href="#p-user-guide-material-end-of-life--try-it-first" title="Permanent link"></a></h3>
+<p>想在改动任何东西之前看看站点能否构建，可以用 <a href="https://docs.astral.sh/uv/" rel="external">uv</a> 运行一次。它会把所有东西装进一个用完即弃的环境：</p>
+<div class="highlight"><pre><span></span><code>uvx<span class="w"> </span>--from<span class="w"> </span>mkdocs-ng<span class="w"> </span>--with<span class="w"> </span>mkdocs-ng-material<span class="w"> </span>--with-requirements<span class="w"> </span>requirements.txt<span class="w"> </span>mkdocs<span class="w"> </span>build<span class="w"> </span>--strict
+</code></pre></div>
+<p>把 <code>--with-requirements</code> 指向列出你所用插件的文件。</p>
+<h3 id="p-user-guide-material-end-of-life--switch">切换<a class="headerlink" href="#p-user-guide-material-end-of-life--switch" title="Permanent link"></a></h3>
+<ol>
+<li>
+<p>在依赖文件里，把 <code>mkdocs</code> 换成 <code>mkdocs-ng</code>，把 <code>mkdocs-material</code> 换成
+    <code>mkdocs-ng-material</code>：</p>
+<div class="highlight"><pre><span></span><code>mkdocs-ng
+mkdocs-ng-material
+</code></pre></div>
+<p>如果用了 <code>[imaging]</code> 或 <code>[recommended]</code> extras，保留它们：
+<code>mkdocs-ng-material[imaging]</code>。</p>
+</li>
+<li>
+<p>在构建站点的环境里安装：</p>
+<div class="highlight"><pre><span></span><code>pip<span class="w"> </span>install<span class="w"> </span>-U<span class="w"> </span>mkdocs-ng<span class="w"> </span>mkdocs-ng-material
+</code></pre></div>
+</li>
+<li>
+<p>照常构建：</p>
+<div class="highlight"><pre><span></span><code>mkdocs<span class="w"> </span>build<span class="w"> </span>--strict
+</code></pre></div>
+<p>Material for MkDocs 的停止维护通知不会再出现。</p>
+</li>
+</ol>
+<p>不需要卸载 <code>mkdocs</code> 或 <code>mkdocs-material</code>。依赖它们的插件可以继续安装它们，
+MkDocs NG 和 MkDocs NG Material 会优先生效。CI、Poetry、uv 和 Read the Docs 的写法见
+<a href="https://mkdocs-ng.org/user-guide/migrating/" rel="external">Switching to MkDocs NG</a>（英文）。</p>
+<h3 id="p-user-guide-material-end-of-life--switching-back">切换回去<a class="headerlink" href="#p-user-guide-material-end-of-life--switching-back" title="Permanent link"></a></h3>
+<p>要切回去，把依赖文件里的包名改回 <code>mkdocs</code> 和 <code>mkdocs-material</code> 并重新安装：</p>
+<div class="highlight"><pre><span></span><code>pip<span class="w"> </span>uninstall<span class="w"> </span>mkdocs-ng<span class="w"> </span>mkdocs-ng-material
+pip<span class="w"> </span>install<span class="w"> </span>--force-reinstall<span class="w"> </span>mkdocs<span class="w"> </span>mkdocs-material
+</code></pre></div>
+<p>站点本身不需要任何改动。</p>
+<h2 id="p-user-guide-material-end-of-life--sources">来源<a class="headerlink" href="#p-user-guide-material-end-of-life--sources" title="Permanent link"></a></h2>
+<ul>
+<li>Material for MkDocs：<a href="https://squidfunk.github.io/mkdocs-material/" rel="external">主页</a>（停止维护日期）和
+    <a href="https://github.com/squidfunk/mkdocs-material/releases/tag/9.8.0" rel="external">9.8.0 发布说明</a>。</li>
+<li>Zensical：<a href="https://zensical.org/upcoming-changes/" rel="external">2026 年 11 月 5 日的变化</a>和
+    <a href="https://zensical.org/docs/compatibility/mkdocs/plugins/" rel="external">MkDocs 插件支持</a>。</li>
+<li>MaterialX：<a href="https://pypi.org/project/mkdocs-materialx/" rel="external">PyPI 页面</a>（10.2.3 版及其依赖）。</li>
+<li>MkDocs NG Material：<a href="https://material.mkdocs-ng.org/" rel="external">文档</a>和 <a href="https://pypi.org/project/mkdocs-ng-material/" rel="external">PyPI 页面</a>。</li>
+<li><a href="../about/comparison/">MkDocs 替代方案对比</a>比较了各个构建工具。</li>
+</ul></section>
+      <section class="sumi-print-section sumi-prose" id="p-about-comparison"><h1 id="p-about-comparison--mkdocs-alternatives-compared">MkDocs 替代方案对比<a class="headerlink" href="#p-about-comparison--mkdocs-alternatives-compared" title="Permanent link"></a></h1>
+<p>MkDocs NG、ProperDocs、Zensical 和上游 MkDocs 的并排比较。</p>
+<hr />
+<p>上游 MkDocs 1.x 停止开发之后（见 <a href="../user-guide/is-mkdocs-still-maintained/">MkDocs 还在维护吗？</a>），有几个项目为现有的 MkDocs 站点提供了出路。本页从已有站点最关心的角度比较它们：站点能否原样继续构建，插件能否继续运行。</p>
+<p>本页内容于 2026-11-01 核对，版本号于 2026-12-14 核对，依据是各项目的 PyPI 发布历史、文档和源代码，见<a href="#p-about-comparison--sources">来源</a>。构建时间测于 2026-11-04。各项目变化很快，请以它们的文档为准。如有错误或过时之处，欢迎<a href="https://github.com/mkdocs-ng/mkdocs/issues" rel="external">提交 issue</a>。</p>
+<h2 id="p-about-comparison--at-a-glance">一览<a class="headerlink" href="#p-about-comparison--at-a-glance" title="Permanent link"></a></h2>
+<div class="sumi-table">
+<table>
+<thead>
+<tr>
+<th>&nbsp;</th>
+<th>MkDocs NG</th>
+<th>MkDocs 1.6</th>
+<th>MkDocs 2.0 预发布版</th>
+<th>ProperDocs</th>
+<th>Zensical</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>是什么</td>
+<td>持续维护的 MkDocs 1.x 分支</td>
+<td>上游最后一个 1.x 版本</td>
+<td>上游的重写</td>
+<td>MkDocs 1.6 的分支</td>
+<td>Material for MkDocs 团队开发的新生成器</td>
+</tr>
+<tr>
+<td>最新版本</td>
+<td>1.12.0 (2026-12-11)</td>
+<td>1.6.1 (2024-08-30)</td>
+<td>2.0.dev6 (2026-09-15)</td>
+<td>1.6.7 (2026-03-20)</td>
+<td>0.1.6 (2026-12-08)</td>
+</tr>
+<tr>
+<td>PyPI 包</td>
+<td><code>mkdocs-ng</code></td>
+<td><code>mkdocs</code></td>
+<td><code>mkdocs</code>（<code>--pre</code>）</td>
+<td><code>properdocs</code></td>
+<td><code>zensical</code></td>
+</tr>
+<tr>
+<td>命令</td>
+<td><code>mkdocs</code></td>
+<td><code>mkdocs</code></td>
+<td><code>mkdocs</code></td>
+<td><code>properdocs</code></td>
+<td><code>zensical</code></td>
+</tr>
+<tr>
+<td>配置</td>
+<td><code>mkdocs.yml</code></td>
+<td><code>mkdocs.yml</code></td>
+<td>无；存在 <code>mkdocs.yml</code> 时拒绝运行</td>
+<td><code>properdocs.yml</code>，找不到时读 <code>mkdocs.yml</code></td>
+<td><code>mkdocs.yml</code> 或 <code>zensical.toml</code></td>
+</tr>
+<tr>
+<td>运行 MkDocs 插件</td>
+<td>能</td>
+<td>能</td>
+<td>不能</td>
+<td>能</td>
+<td>不能；重新实现了 35 个常用插件</td>
+</tr>
+<tr>
+<td>运行 MkDocs 主题</td>
+<td>能</td>
+<td>能</td>
+<td>不能</td>
+<td>能</td>
+<td>不能；自带主题支持 Material for MkDocs 的配置</td>
+</tr>
+<tr>
+<td>Python</td>
+<td>3.10+</td>
+<td>3.8+</td>
+<td>3.10+</td>
+<td>3.9+</td>
+<td>3.11+</td>
+</tr>
+<tr>
+<td>用 Material for MkDocs 构建 1,000 页的站点</td>
+<td>11.1 秒</td>
+<td>34.2 秒</td>
+<td>无法构建</td>
+<td>32.1 秒</td>
+<td>15.9 秒；使用缓存时 5.7 秒</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>测量方法见<a href="#p-about-comparison--build-speed">构建速度</a>。</p>
+<h2 id="p-about-comparison--which-one-should-i-use">我该用哪一个？<a class="headerlink" href="#p-about-comparison--which-one-should-i-use" title="Permanent link"></a></h2>
+<ul>
+<li><strong>已有 MkDocs 站点，希望它连同插件原样继续构建：</strong> MkDocs NG 或 ProperDocs。两者都能运行 MkDocs 插件和主题。用 MkDocs NG 只需改包名：<code>mkdocs</code> 命令、
+    <code>mkdocs.yml</code>、CI 脚本和 <code>.readthedocs.yaml</code> 都不变。ProperDocs 使用自己的
+    <code>properdocs</code> 命令。</li>
+<li><strong>站点用的是 Material for MkDocs，希望在它 2027-05-05 停止维护后原样继续构建：</strong>
+    MkDocs NG 加 <a href="../user-guide/material-end-of-life/">MkDocs NG Material</a>，它保留
+    <code>material</code> 主题，并在那之后继续获得安全和兼容性修复。</li>
+<li><strong>站点用的是 Material for MkDocs，而且只用 Zensical 重新实现了的插件：</strong> 如果你准备换一个新的生成器，Zensical 是一个选择。请先查看它的插件支持情况，因为其他插件会被忽略。</li>
+<li><strong>开始写新的文档，想用 MkDocs 插件生态：</strong> MkDocs NG。<code>mkdocs new</code> 会生成一个起步站点。要和 Sphinx、Docusaurus 等工具比较，见<a href="../user-guide/choosing-a-docs-tool/">如何选择文档工具</a>。</li>
+<li><strong>留在 MkDocs 1.6.1</strong> 目前还能用，但 bug 不再修复，而且它声明支持的 Python
+    只到 3.8 至 3.12。</li>
+<li><strong>MkDocs 2.0 预发布版</strong>无法构建现有站点。不要用 <code>pip install --pre</code> 或
+    <code>uv --prerelease allow</code> 安装。</li>
+</ul>
+<h2 id="p-about-comparison--mkdocs-16">MkDocs 1.6<a class="headerlink" href="#p-about-comparison--mkdocs-16" title="Permanent link"></a></h2>
+<p>上游 MkDocs 1.x 的最后一个版本是 2024 年 8 月的 1.6.1。为它编写的站点和插件还能用，但此后报告的 bug 一直没有修复，而且它声明支持的 Python 只到 3.8 至 3.12。插件和主题仍会把它作为依赖安装，所以 MkDocs NG 是和它并存并优先生效，而不是替换它。见 <a href="https://mkdocs-ng.org/user-guide/installation/#plugins-themes-and-the-mkdocs-package" rel="external">Plugins, themes and the <code>mkdocs</code> package</a>（英文）。</p>
+<h2 id="p-about-comparison--mkdocs-20-pre-releases">MkDocs 2.0 预发布版<a class="headerlink" href="#p-about-comparison--mkdocs-20-pre-releases" title="Permanent link"></a></h2>
+<p>上游 MkDocs 2.0 是一次重写，以 <code>mkdocs</code> 包的预发布版本发布，所以
+<code>pip install mkdocs</code> 仍然安装 1.6.1，只有 <code>pip install --pre mkdocs</code> 才会安装 2.0。截至 2.0.dev6，它用一个 Jinja 模板（<code>templates/base.html</code>）构建一个 Markdown 文件目录。它没有配置文件、插件和主题，发现 <code>mkdocs.yml</code> 就报错退出。现有站点无法用它构建。</p>
+<h2 id="p-about-comparison--properdocs">ProperDocs<a class="headerlink" href="#p-about-comparison--properdocs" title="Permanent link"></a></h2>
+<p>ProperDocs 是 MkDocs 1.6 的分支，有自己的包名、命令和配置文件名。它能加载为
+MkDocs 编写的插件和主题，所以现有站点改用 <code>properdocs</code> 命令就能迁过去；它也会读取 <code>mkdocs.yml</code>。包括 <code>mkdocs-redirects</code>、<code>mkdocs-gen-files</code>、<code>mkdocs-literate-nav</code>、
+<code>mkdocs-section-index</code> 和 <code>mkdocs-rss-plugin</code> 在内的几个插件现在依赖 ProperDocs，用 <code>mkdocs</code> 命令运行时会打印一条建议改用它的警告。这些插件在 MkDocs NG 上照常工作，MkDocs NG 会关掉这条警告。</p>
+<h2 id="p-about-comparison--zensical">Zensical<a class="headerlink" href="#p-about-comparison--zensical" title="Permanent link"></a></h2>
+<p>Zensical 是 Material for MkDocs 背后的团队开发的新静态站点生成器；Material for
+MkDocs 已进入维护模式，关键修复持续到 2027-05-05。Zensical 读取现有的 <code>mkdocs.yml</code>，支持 Material for MkDocs 的配置。它不运行 MkDocs 插件：它原生重新实现了 35 个常用插件，其余插件的配置会被忽略。<code>gh-deploy</code>、<code>get-deps</code> 和 <code>hooks</code> 不受支持，模板使用 MiniJinja 而不是 Jinja。如果你的站点用 Material for MkDocs，并且只用它支持的插件，它很合适。</p>
+<h2 id="p-about-comparison--mkdocs-ng">MkDocs NG<a class="headerlink" href="#p-about-comparison--mkdocs-ng" title="Permanent link"></a></h2>
+<p>MkDocs NG 延续 MkDocs 1.x：同样的命令、同样的 <code>mkdocs.yml</code>、同样的插件和主题 API，所以切换只是换一个包。在此基础上，它支持新版 Python（3.10 至 3.15），修复了<a href="https://mkdocs-ng.org/about/fixed-upstream-issues/" rel="external">上游长期未修的 bug</a>（英文），并加入了新功能，比如为大模型和编程 agent 输出的 <code>llms.txt</code>、稳定的 Python API，以及不从
+CDN 加载任何资源的内置主题。每次改动都会用约 30 个常用插件、主题和 Markdown
+扩展实际构建站点来测试。见 <a href="https://mkdocs-ng.org/user-guide/migrating/" rel="external">Switching to MkDocs NG</a>（英文）。</p>
+<h2 id="p-about-comparison--build-speed">构建速度<a class="headerlink" href="#p-about-comparison--build-speed" title="Permanent link"></a></h2>
+<p>我们用每个工具构建同一个生成的站点：Markdown 页面包含标题、列表、表格、代码块和页面间链接，每 49 页一个分区。每个工具都构建所有页面和搜索索引，并在支持的情况下使用相同的 Markdown 扩展。Python 工具取 5 次全新构建的中位数，其他工具取
+3 次，逐个依次运行，机器为 4 核 Linux、16 GB 内存、Python 3.13 和 Node.js 22，测于 2026-11-04。脚本是<a href="https://github.com/mkdocs-ng/mkdocs/tree/main/benchmarks" rel="external"><code>benchmarks/compare.py</code></a>，你可以在自己的机器上复现。</p>
+<h3 id="p-about-comparison--clean-build-of-1000-pages">全新构建 1,000 页<a class="headerlink" href="#p-about-comparison--clean-build-of-1000-pages" title="Permanent link"></a></h3>
+<div class="sumi-table">
+<table>
+<thead>
+<tr>
+<th>工具</th>
+<th>主题</th>
+<th>时间</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MkDocs NG 1.11.0</td>
+<td><code>mkdocs</code></td>
+<td>8.8 秒</td>
+</tr>
+<tr>
+<td>MkDocs NG 1.11.0</td>
+<td>Material for MkDocs（<code>mkdocs-ng-material</code> 9.8.0）</td>
+<td>11.1 秒</td>
+</tr>
+<tr>
+<td>MkDocs NG 1.11.0</td>
+<td><a href="https://sumi.mkdocs-ng.org/zh/" rel="external">Sumi</a> 0.2.0</td>
+<td>12.2 秒</td>
+</tr>
+<tr>
+<td>Zensical 0.0.74</td>
+<td>自带主题，基于 Material for MkDocs</td>
+<td>15.9 秒；使用缓存时 5.7 秒</td>
+</tr>
+<tr>
+<td>MkDocs 1.6.1</td>
+<td><code>mkdocs</code></td>
+<td>16.4 秒</td>
+</tr>
+<tr>
+<td>ProperDocs 1.6.7</td>
+<td><code>mkdocs</code></td>
+<td>16.9 秒</td>
+</tr>
+<tr>
+<td>Sphinx 9.2，4 个进程</td>
+<td>Alabaster</td>
+<td>23.5 秒</td>
+</tr>
+<tr>
+<td>ProperDocs 1.6.7</td>
+<td>Material for MkDocs 9.8.0</td>
+<td>32.1 秒</td>
+</tr>
+<tr>
+<td>Astro Starlight 0.42.8</td>
+<td>自带主题</td>
+<td>32.9 秒；使用缓存时 21.8 秒</td>
+</tr>
+<tr>
+<td>MkDocs 1.6.1</td>
+<td>Material for MkDocs 9.8.0</td>
+<td>34.2 秒</td>
+</tr>
+<tr>
+<td>VitePress 1.6.4</td>
+<td>自带主题</td>
+<td>85.4 秒</td>
+</tr>
+<tr>
+<td>Docusaurus 3.10.2</td>
+<td>自带主题</td>
+<td>106.6 秒；使用缓存时 39.3 秒</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>每个工具都使用默认设置。Zensical、Starlight 和 Docusaurus 会在构建之间保留缓存（分别在 <code>.cache</code>、<code>node_modules/.astro</code> 和 <code>node_modules/.cache</code>）；第一个时间是构建前删除缓存，第二个是保留缓存、在一次无改动构建之后测得。MkDocs NG 在构建之间没有缓存。请同类相比：Zensical 的主题基于 Material for MkDocs，所以最接近的 MkDocs NG
+时间是使用 Material 的那一行。ProperDocs 是 MkDocs 1.6 的分支，构建速度和它一样：两者的差别在多次运行的波动范围之内。</p>
+<h3 id="p-about-comparison--clean-build-of-5000-pages">全新构建 5,000 页<a class="headerlink" href="#p-about-comparison--clean-build-of-5000-pages" title="Permanent link"></a></h3>
+<p>每个工具运行一次，测于 2026-11-02（ProperDocs 测于 2026-11-04）。</p>
+<div class="sumi-table">
+<table>
+<thead>
+<tr>
+<th>工具</th>
+<th>主题</th>
+<th>时间</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Zensical 0.0.74，保留缓存</td>
+<td>自带主题</td>
+<td>59.2 秒</td>
+</tr>
+<tr>
+<td>MkDocs NG 1.11.0rc1</td>
+<td><code>mkdocs</code></td>
+<td>59.6 秒</td>
+</tr>
+<tr>
+<td>MkDocs NG 1.11.0rc1</td>
+<td>Sumi 0.2.0</td>
+<td>67.6 秒</td>
+</tr>
+<tr>
+<td>MkDocs NG 1.11.0rc1</td>
+<td>Material for MkDocs（<code>mkdocs-ng-material</code> 9.8.0）</td>
+<td>134.5 秒</td>
+</tr>
+<tr>
+<td>Zensical 0.0.74，清除缓存</td>
+<td>自带主题</td>
+<td>185.7 秒</td>
+</tr>
+<tr>
+<td>MkDocs 1.6.1</td>
+<td><code>mkdocs</code></td>
+<td>340.0 秒</td>
+</tr>
+<tr>
+<td>ProperDocs 1.6.7</td>
+<td><code>mkdocs</code></td>
+<td>341.2 秒</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>使用 Material for MkDocs 时，每个页面都包含完整的导航，所以这个站点的 HTML 超过
+4 GB，这占了大部分时间。Zensical 为它生成的缓存另占 8 GB。</p>
+<h3 id="p-about-comparison--showing-an-edit-in-serve"><code>serve</code> 中显示一次编辑<a class="headerlink" href="#p-about-comparison--showing-an-edit-in-serve" title="Permanent link"></a></h3>
+<p>在 1,000 页的站点里保存一个页面后，开发服务器多久能提供改动后的页面，取 5 次编辑的中位数，测于 2026-11-04：</p>
+<div class="sumi-table">
+<table>
+<thead>
+<tr>
+<th>工具</th>
+<th>主题</th>
+<th>时间</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Zensical 0.0.74</td>
+<td>自带主题，基于 Material for MkDocs</td>
+<td>1.2 秒</td>
+</tr>
+<tr>
+<td>MkDocs NG 1.11.0</td>
+<td><code>mkdocs</code></td>
+<td>1.2 秒</td>
+</tr>
+<tr>
+<td>MkDocs NG 1.11.0</td>
+<td>Sumi 0.2.0</td>
+<td>1.8 秒</td>
+</tr>
+<tr>
+<td>MkDocs NG 1.11.0</td>
+<td>Material for MkDocs（<code>mkdocs-ng-material</code> 9.8.0）</td>
+<td>2.7 秒</td>
+</tr>
+<tr>
+<td>ProperDocs 1.6.7</td>
+<td><code>mkdocs</code></td>
+<td>17.9 秒</td>
+</tr>
+<tr>
+<td>MkDocs 1.6.1</td>
+<td><code>mkdocs</code></td>
+<td>18.6 秒</td>
+</tr>
+<tr>
+<td>MkDocs 1.6.1</td>
+<td>Material for MkDocs 9.8.0</td>
+<td>35.9 秒</td>
+</tr>
+<tr>
+<td>ProperDocs 1.6.7</td>
+<td>Material for MkDocs 9.8.0</td>
+<td>37.3 秒</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Zensical 只重新构建改动过的页面。MkDocs NG 会为整个站点运行插件事件，因为一个页面变化时，插件可能改动任何页面，但它会复用未改动页面已渲染好的 Markdown 和
+HTML。MkDocs 1.6.1 和 ProperDocs 会重新构建整个站点。</p>
+<h2 id="p-about-comparison--sources">来源<a class="headerlink" href="#p-about-comparison--sources" title="Permanent link"></a></h2>
+<ul>
+<li>PyPI 发布历史：
+    <a href="https://pypi.org/project/mkdocs-ng/#history" rel="external">mkdocs-ng</a>、
+    <a href="https://pypi.org/project/mkdocs/#history" rel="external">mkdocs</a>、
+    <a href="https://pypi.org/project/properdocs/#history" rel="external">properdocs</a>、
+    <a href="https://pypi.org/project/zensical/#history" rel="external">zensical</a>。</li>
+<li>MkDocs 2.0：<a href="https://pypi.org/project/mkdocs/2.0.dev6/" rel="external">包说明</a>以及 2.0.dev6 的源代码。</li>
+<li>ProperDocs：<a href="https://properdocs.org/" rel="external">文档</a>以及 1.6.7 的源代码。</li>
+<li>Zensical：
+    <a href="https://zensical.org/docs/compatibility/mkdocs/migration/" rel="external">从 MkDocs 迁移</a>、
+    <a href="https://zensical.org/docs/compatibility/mkdocs/plugins/" rel="external">MkDocs 插件支持</a>。</li>
+<li>Material for MkDocs 的维护状态：
+    <a href="https://zensical.org/upcoming-changes/#material-for-mkdocs" rel="external">upcoming changes</a>。</li>
+</ul></section>
+    </article>
+  </main>
+</div>
+<footer class="sumi-footer">
+  <div class="sumi-footer-links">
+    <div class="sumi-footer-col"><div class="sumi-footer-head">文档</div>
+      <ul>
+        <li><a href="../user-guide/choosing-a-docs-tool/">如何选择文档工具</a></li>
+        <li><a href="https://mkdocs-ng.org/" rel="noopener">English docs</a></li>
+        <li><a href="https://mkdocs-ng.org/about/release-notes/" rel="noopener">Release notes</a></li>
+      </ul>
+    </div>
+    <div class="sumi-footer-col"><div class="sumi-footer-head">切换</div>
+      <ul>
+        <li><a href="../user-guide/is-mkdocs-still-maintained/">MkDocs 还在维护吗？</a></li>
+        <li><a href="../user-guide/material-end-of-life/">Material 停止维护</a></li>
+        <li><a href="../about/comparison/">替代方案对比</a></li>
+      </ul>
+    </div>
+    <div class="sumi-footer-col"><div class="sumi-footer-head">生态</div>
+      <ul>
+        <li><a href="https://sumi.mkdocs-ng.org/zh/" rel="noopener">Sumi 主题</a></li>
+        <li><a href="https://catalog.mkdocs-ng.org/" rel="noopener">插件目录</a></li>
+        <li><a href="https://material.mkdocs-ng.org/" rel="noopener">Material for MkDocs NG</a></li>
+        <li><a href="https://pypi.org/project/mkdocs-ng/" rel="noopener">PyPI</a></li>
+      </ul>
+    </div>
+    <div class="sumi-footer-col"><div class="sumi-footer-head">项目</div>
+      <ul>
+        <li><a href="https://github.com/mkdocs-ng/mkdocs" rel="noopener">GitHub</a></li>
+        <li><a href="https://mkdocs-ng.org/about/governance/" rel="noopener">Governance</a></li>
+        <li><a href="https://mkdocs-ng.org/about/license/" rel="noopener">License</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="sumi-footer-inner">
+    <div class="sumi-footer-left"><div class="sumi-copyright">Copyright &copy; 2014 <a href="https://twitter.com/starletdreaming">Tom Christie</a>, Maintained by the <a href="https://github.com/mkdocs-ng">MkDocs NG Team</a>.</div>
+      <div class="sumi-credit">由 <a href="https://github.com/mkdocs-ng/mkdocs" rel="noopener">MkDocs NG</a> 与 <a href="https://github.com/mkdocs-ng/mkdocs-sumi" rel="noopener">Sumi</a> 构建</div>
+    </div>
+    <div class="sumi-footer-right">
+      <button class="sumi-icon-btn" type="button" data-sumi-help aria-label="键盘快捷键" title="键盘快捷键"><svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 8h.01"/><path d="M12 12h.01"/><path d="M14 8h.01"/><path d="M16 12h.01"/><path d="M18 8h.01"/><path d="M6 8h.01"/><path d="M7 16h10"/><path d="M8 12h.01"/><rect width="20" height="16" x="2" y="4" rx="2"/></svg></button>
+    </div>
+  </div>
+</footer>
+  <dialog class="sumi-palette" aria-label="搜索">
+  <div class="sumi-palette-box">
+    <div class="sumi-palette-input">
+      <svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+      <input type="search" autocomplete="off" spellcheck="false" placeholder="搜索文档或执行命令…" aria-label="搜索" aria-controls="sumi-palette-results">
+      <kbd>Esc</kbd>
+    </div>
+    <div class="sumi-palette-results" id="sumi-palette-results" role="listbox"></div>
+    <div class="sumi-palette-foot">
+      <span><kbd>↵</kbd> 打开</span>
+      <span><kbd>↑</kbd><kbd>↓</kbd> 移动</span>
+      <span><kbd>Esc</kbd> 关闭</span>
+    </div>
+  </div>
+</dialog>
+<dialog class="sumi-help" aria-label="键盘快捷键">
+  <div class="sumi-help-box">
+    <div class="sumi-help-head"><strong>键盘快捷键</strong><button class="sumi-icon-btn" type="button" data-close aria-label="关闭"><svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
+    <dl>
+      <dt><kbd data-mod>Ctrl K</kbd> <kbd>/</kbd></dt><dd>打开搜索与命令面板</dd>
+      <dt><kbd>t</kbd></dt><dd>切换深色模式</dd>
+      <dt><kbd>[</kbd> <kbd>]</kbd></dt><dd>上一页 / 下一页</dd>
+      <dt><kbd>j</kbd> <kbd>k</kbd></dt><dd>上一个 / 下一个标题</dd>
+      <dt class="sumi-width-item"><kbd>-</kbd> <kbd>=</kbd></dt><dd class="sumi-width-item">收窄 / 加宽正文</dd>
+      <dt><kbd>o</kbd></dt><dd>全部折叠或展开</dd>
+      <dt><kbd>?</kbd></dt><dd>显示本帮助</dd>
+    </dl>
+  </div>
+</dialog>
+<dialog class="sumi-zoom" aria-label="放大图片"></dialog>
+<div class="sumi-toast" role="status" aria-live="polite"></div><button class="sumi-to-top" type="button" aria-label="回到顶部" title="回到顶部" hidden><svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg></button>
+  <script>
+    window.sumi = {
+      base: "..",
+      page: "",
+      features: [],
+      markdown: null,
+      search: "../search/search_index.json",
+      keyboard: true,
+      prefetch: true,
+      versions: null,
+      prev: null,
+      next: null,
+      edit: null,
+      nav: [],
+      alternate: [{"lang": "en", "link": "../user-guide/material-end-of-life/", "name": "English"}, {"lang": "zh", "link": "user-guide/material-end-of-life/", "name": "\u7b80\u4f53\u4e2d\u6587"}],
+      suggest: [],
+      translations: [],
+      t: {}
+    };
+  </script>
+  <script src="../assets/js/sumi.js" defer></script>
+</body>
+</html>

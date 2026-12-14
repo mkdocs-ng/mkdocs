@@ -392,6 +392,7 @@ page listed below, or use the *next* and *previous* buttons in the navigation
 bar at the top of the page to move through the documentation in order.
 
 - [Installation](installation.md)
+- [Choosing a Documentation Tool](choosing-a-docs-tool.md)
 - [Is MkDocs Still Maintained?](is-mkdocs-still-maintained.md)
 - [Switching to MkDocs NG](migrating.md)
 - [Material for MkDocs End of Life](material-end-of-life.md)
@@ -606,6 +607,154 @@ differently from upstream MkDocs.
 [click-man documentation]: https://github.com/click-contrib/click-man#automatic-man-page-installation-with-setuptools-and-pip
 [a2p]: https://github.com/python/cpython/blob/master/Tools/scripts/win_add2path.py
 
+# Choosing a Documentation Tool
+
+Which tool to pick for Markdown docs or a Python project, and how to start.
+
+---
+
+Short answer: **for a Python project written in Markdown, use MkDocs NG with
+mkdocstrings for the API reference.** It installs with `pip`, needs no
+Node.js, runs the whole MkDocs plugin ecosystem, and builds 1,000 pages in
+seconds. Choose Sphinx if you write reStructuredText or need PDF output
+through LaTeX, and Docusaurus, Starlight or VitePress if your project and
+team already live in JavaScript.
+
+Facts on this page were checked on 2026-12-14 against each project's
+documentation and package registry; see [Sources](#sources). If something
+here is wrong or out of date, please [open an issue].
+
+## At a glance
+
+Tool | Built on | Pages in | Python API docs | Plugins | `llms.txt`
+--- | --- | --- | --- | --- | ---
+MkDocs NG | Python | Markdown | mkdocstrings | All MkDocs plugins | Built in
+Sphinx | Python | reST; Markdown via MyST | autodoc | Sphinx extensions | Extension
+Zensical | Rust, Python | Markdown | mkdocstrings | 35 MkDocs plugins, rewritten | Built in
+Docusaurus | Node.js, React | Markdown, MDX | No | Docusaurus plugins | Plugin
+Starlight | Node.js, Astro | Markdown, MDX, Markdoc | No | Starlight plugins | Plugin
+VitePress | Node.js, Vue | Markdown | No | Vite plugins | Plugin
+
+Versions checked: MkDocs NG 1.12.0 (2026-12-11), Sphinx 9.2.0
+(2026-10-21), Zensical 0.1.6 (2026-12-08), Docusaurus 3.10.2, Starlight
+0.43.3 and VitePress 1.6.4. Zensical reimplements mkdocstrings and its
+other supported plugins instead of running the MkDocs ones.
+
+## Which one should I use?
+
+*   **A Python library, CLI or service, with docs in Markdown:** MkDocs NG.
+    One `mkdocs.yml`, a theme such as [Sumi](https://sumi.mkdocs-ng.org/),
+    and [mkdocstrings](https://mkdocstrings.github.io/) to turn docstrings
+    into an API reference. [Start below](#start-a-python-project).
+*   **You already have an MkDocs site:** keep it, and switch the package to
+    MkDocs NG so it keeps getting fixes. The `mkdocs` command, `mkdocs.yml`,
+    plugins and themes stay as they are; see
+    [Is MkDocs Still Maintained?](is-mkdocs-still-maintained.md) and
+    [MkDocs Alternatives Compared](../about/comparison.md).
+*   **You write reStructuredText, or need PDF and ePub output:** Sphinx. It is
+    what CPython and much of the scientific Python stack use, and intersphinx
+    links API references across projects.
+*   **Your site uses Material for MkDocs and only plugins Zensical supports:**
+    Zensical, from the team behind Material for MkDocs, if you're ready to
+    move to a new build tool. See
+    [Material for MkDocs End of Life](material-end-of-life.md).
+*   **A JavaScript project, or docs with interactive React, Vue or Astro
+    components:** Docusaurus, VitePress or Starlight. They need Node.js and
+    have no built-in way to document Python code from its docstrings.
+
+## Why MkDocs NG for Markdown docs
+
+*   **Plain Markdown and one YAML file.** Pages are `.md` files in a `docs/`
+    folder, and the navigation, theme and plugins are set in `mkdocs.yml`.
+*   **A large plugin ecosystem.** MkDocs NG runs plugins
+    written for MkDocs: API references, versioned docs, blogs, redirects, git
+    dates, diagrams and more. The [plugin catalog](https://catalog.mkdocs-ng.org/)
+    lists them.
+*   **Fast builds.** In [our benchmark](../about/comparison.md#build-speed),
+    a 1,000-page site built in 8.8 seconds with MkDocs NG 1.11.0, against
+    23.5 s for Sphinx, 32.9 s for Starlight, 85.4 s for VitePress and 106.6 s
+    for Docusaurus. MkDocs NG 1.12.0 builds pages in parallel and is faster
+    again.
+*   **Docs AI agents can read.** The built-in `llms_txt` plugin writes
+    `llms.txt` and a Markdown copy of every page, with mkdocstrings API
+    pages converted too; see [Docs for AI Agents](docs-for-ai-agents.md).
+*   **Python only.** No Node.js toolchain in CI, and the same environment
+    builds your package and your docs.
+*   **Maintained.** 12 releases since April 2026, and
+    MkDocs NG 1.x keeps getting bug, security and compatibility fixes; see
+    [Versioning and support](../about/release-notes.md#versioning-and-support).
+
+## Start a Python project
+
+For a package in `src/mypackage/`:
+
+1.  Install MkDocs NG, the Sumi theme and mkdocstrings:
+
+    ```bash
+    pip install mkdocs-ng mkdocs-sumi "mkdocstrings[python]"
+    ```
+
+2.  Create `mkdocs.yml` next to `pyproject.toml`:
+
+    ```yaml
+    site_name: mypackage
+    site_url: https://example.github.io/mypackage/
+
+    theme: sumi
+
+    plugins:
+      - search
+      - sumi
+      - llms_txt
+      - mkdocstrings:
+          handlers:
+            python:
+              paths: [src]
+    ```
+
+3.  Write `docs/index.md`, and `docs/reference.md` with one line that pulls
+    in the API reference from your docstrings:
+
+    ```markdown
+    # API reference
+
+    ::: mypackage
+    ```
+
+4.  Preview the site while you write, then check it:
+
+    ```bash
+    mkdocs serve
+    mkdocs build --strict
+    ```
+
+5.  Publish it, for example to GitHub Pages with `mkdocs gh-deploy`. See
+    [Deploying Your Docs](deploying-your-docs.md) for Read the Docs, Netlify
+    and others.
+
+[Getting Started](../getting-started.md) walks through a site step by step.
+
+## Sources
+
+*   Package registries: [mkdocs-ng](https://pypi.org/project/mkdocs-ng/),
+    [sphinx](https://pypi.org/project/Sphinx/),
+    [zensical](https://pypi.org/project/zensical/),
+    [@docusaurus/core](https://www.npmjs.com/package/@docusaurus/core),
+    [@astrojs/starlight](https://www.npmjs.com/package/@astrojs/starlight),
+    [vitepress](https://www.npmjs.com/package/vitepress).
+*   Documentation: [Sphinx](https://www.sphinx-doc.org/),
+    [MyST-Parser](https://myst-parser.readthedocs.io/),
+    [Zensical MkDocs plugin support](https://zensical.org/docs/compatibility/mkdocs/plugins/),
+    [Docusaurus](https://docusaurus.io/docs),
+    [Starlight](https://starlight.astro.build/),
+    [VitePress](https://vitepress.dev/),
+    [mkdocstrings](https://mkdocstrings.github.io/).
+*   Build times: [MkDocs Alternatives Compared](../about/comparison.md#build-speed),
+    measured on 2026-11-04 with the script in
+    [`benchmarks/`](https://github.com/mkdocs-ng/mkdocs/tree/main/benchmarks).
+
+[open an issue]: https://github.com/mkdocs-ng/mkdocs/issues
+
 # Is MkDocs Still Maintained?
 
 The state of MkDocs today, and what it means for your site.
@@ -619,7 +768,7 @@ can't build existing sites. Your site keeps building on 1.6.1 for now, and
 `mkdocs.yml`, plugins and themes.
 
 Facts on this page were checked on 2026-11-14, and release versions on
-2026-12-07, against the PyPI release history and documentation of each
+2026-12-14, against the PyPI release history and documentation of each
 project; see [Sources](#sources). If something here is wrong or out of date,
 please [open an issue].
 
@@ -668,7 +817,7 @@ Project | What it is | Runs MkDocs plugins | Latest release
 --- | --- | --- | ---
 [MkDocs NG](#what-is-mkdocs-ng) | Maintained fork of MkDocs 1.x, same `mkdocs` command | Yes | 1.12.0 (2026-12-11)
 [ProperDocs] | Fork of MkDocs 1.6, with its own `properdocs` command | Yes | 1.6.7 (2026-03-20)
-[Zensical] | New generator from the team behind Material for MkDocs | No; reimplements about 30 popular plugins | 0.1.5 (2026-12-02)
+[Zensical] | New generator from the team behind Material for MkDocs | No; reimplements 35 popular plugins | 0.1.6 (2026-12-08)
 MkDocs 1.6.1 | The last upstream 1.x release | Yes | 1.6.1 (2024-08-30)
 
 [MkDocs Alternatives Compared](../about/comparison.md) compares them in detail,
@@ -983,9 +1132,16 @@ plugin or a list of files in [`INHERIT`](configuration.md#configuration-inherita
 
 # Material for MkDocs End of Life
 
-Your options when Material for MkDocs stops being maintained.
+Which theme to use when Material for MkDocs stops being maintained.
 
 ---
+
+Short answer: **to keep your site exactly as it is, switch to MkDocs NG
+Material, a two-line change in your requirements.** It keeps the `material`
+theme and gets security and compatibility fixes after 2027-05-05. For a
+lighter, new theme that reads most Material settings, use
+[Sumi](https://sumi.mkdocs-ng.org/). If you want to move to a new build tool
+and use only plugins it supports, Zensical keeps the Material look.
 
 Material for MkDocs is in maintenance mode. Its maintainers have announced
 that it reaches end of life on 2027-05-05, with critical fixes and security
@@ -996,7 +1152,8 @@ are no longer fixed.
 You don't have to decide today, and you don't have to rewrite your site. This
 page lists the ways forward and who each one suits.
 
-Facts on this page were checked on 2026-11-06; see [Sources](#sources).
+Facts on this page were checked on 2026-11-06, and versions and plugin
+counts on 2026-12-14; see [Sources](#sources).
 Projects change quickly, so check their documentation for the current state.
 If something here is wrong or out of date, please [open an issue].
 
@@ -1006,11 +1163,11 @@ If something here is wrong or out of date, please [open an issue].
 --- | --- | --- | ---
 Stay on Material 9.8 | Nothing | All MkDocs plugins | No
 [MkDocs NG Material](#keep-material-with-mkdocs-ng) | Two package names | All MkDocs plugins | Yes: security and compatibility fixes
-[Zensical] | The build tool; the `mkdocs.yml` and the look can stay | About 30 popular ones, reimplemented; others are ignored | Yes
+[Zensical] | The build tool; the `mkdocs.yml` and the look can stay | 35 popular ones, reimplemented; others are ignored | Yes
 [MaterialX] | The theme package, which adds new features | All MkDocs plugins | Yes, by its author
 [Sumi] | The theme, on MkDocs NG | All MkDocs plugins | Yes
 
-## Which one fits
+## Which theme should replace Material for MkDocs?
 
 *   **You want the site to stay exactly as it is:** MkDocs NG Material. It
     is Material for MkDocs with the same `material` theme name and the same
@@ -1028,6 +1185,12 @@ Stay on Material 9.8 | Nothing | All MkDocs plugins | No
     settings and content as is. Its [migration guide][sumi-migrate] lists
     what carries over. You can also start with MkDocs NG Material and move to
     Sumi later.
+*   **You want a simple theme with nothing to install:** the built-in
+    `mkdocs` and `readthedocs` themes come with MkDocs NG. Other third-party
+    themes are listed in [Choosing Your Theme](choosing-your-theme.md) and in
+    the [plugin catalog](https://catalog.mkdocs-ng.org/). Unlike the options
+    above, they don't read Material settings, so expect to adjust
+    `mkdocs.yml` and any Material-specific Markdown.
 
 ## Keep Material with MkDocs NG
 
@@ -1106,7 +1269,7 @@ Your site needs no changes.
     [9.8.0 release notes][material-980].
 *   Zensical: [what changed on November 5, 2026][zensical-changes] and
     [MkDocs plugin support][zensical-plugins].
-*   MaterialX: [PyPI page][materialx-pypi] (version 10.2.2 and its
+*   MaterialX: [PyPI page][materialx-pypi] (version 10.2.3 and its
     dependencies).
 *   MkDocs NG Material: [documentation][ng-material] and
     [PyPI page][ng-material-pypi].
@@ -10297,7 +10460,7 @@ page compares them on what matters when you already have a site: whether it
 keeps building unchanged, and whether your plugins keep running.
 
 Facts on this page were checked on 2026-11-01, and release versions on
-2026-12-07, against each project's PyPI release history, documentation and
+2026-12-14, against each project's PyPI release history, documentation and
 source code; see [Sources](#sources).
 Build times were measured on 2026-11-04.
 Projects change quickly, so check their documentation for the current state.
@@ -10309,11 +10472,11 @@ If something here is wrong or out of date, please
 &nbsp; | MkDocs NG | MkDocs 1.6 | MkDocs 2.0 pre-releases | ProperDocs | Zensical
 --- | --- | --- | --- | --- | ---
 What it is | Maintained fork of MkDocs 1.x | Last upstream 1.x release | Upstream rewrite | Fork of MkDocs 1.6 | New generator by the Material for MkDocs team
-Latest release | 1.12.0 (2026-12-11) | 1.6.1 (2024-08-30) | 2.0.dev6 (2026-09-15) | 1.6.7 (2026-03-20) | 0.1.5 (2026-12-02)
+Latest release | 1.12.0 (2026-12-11) | 1.6.1 (2024-08-30) | 2.0.dev6 (2026-09-15) | 1.6.7 (2026-03-20) | 0.1.6 (2026-12-08)
 PyPI package | `mkdocs-ng` | `mkdocs` | `mkdocs` (`--pre`) | `properdocs` | `zensical`
 Command | `mkdocs` | `mkdocs` | `mkdocs` | `properdocs` | `zensical`
 Configuration | `mkdocs.yml` | `mkdocs.yml` | None; refuses to run when `mkdocs.yml` exists | `properdocs.yml`, falls back to `mkdocs.yml` | `mkdocs.yml` or `zensical.toml`
-Runs MkDocs plugins | Yes | Yes | No | Yes | No; reimplements about 30 popular ones
+Runs MkDocs plugins | Yes | Yes | No | Yes | No; reimplements 35 popular ones
 Runs MkDocs themes | Yes | Yes | No | Yes | No; its own theme supports Material for MkDocs settings
 Python | 3.10+ | 3.8+ | 3.10+ | 3.9+ | 3.11+
 Build of a 1,000-page site with Material for MkDocs | 11.1 s | 34.2 s | Can't build it | 32.1 s | 15.9 s; 5.7 s with its cache
@@ -10377,8 +10540,8 @@ turns that warning off.
 Zensical is a new static site generator from the team behind Material for
 MkDocs, which is in maintenance mode with critical fixes through 2027-05-05.
 It reads existing `mkdocs.yml` files and supports Material for MkDocs
-settings. It doesn't run MkDocs plugins: it reimplements about 30 popular
-ones natively and ignores the configuration of the rest. `gh-deploy`,
+settings. It doesn't run MkDocs plugins: it reimplements 35 popular ones
+natively and ignores the configuration of the rest. `gh-deploy`,
 `get-deps` and `hooks` aren't supported, and templates use MiniJinja instead
 of Jinja. It is a good fit if your site uses Material for MkDocs and only
 plugins it supports.

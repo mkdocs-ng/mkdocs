@@ -1,0 +1,589 @@
+# MkDocs NG
+
+> 写 Markdown，出文档。持续维护、插件照常可用的 MkDocs。
+
+# 首页
+
+**写 Markdown， *出文档。***
+
+> 持续维护、插件照常可用的 MkDocs。一个 YAML 文件，就能把 Markdown 变成一个**快速**、**简单**、**好看**的文档站点，部署在任何地方。
+
+```sh
+pip install mkdocs-ng
+```
+
+```yaml title="mkdocs.yml"
+site_name: 我的项目
+
+nav:
+  - 首页: index.md
+  - 指南: guide.md
+
+theme:
+  name: mkdocs    # 或 readthedocs、sumi、material……
+
+plugins:
+  - search
+```
+
+```markdown title="docs/getting-started.md"
+# 快速开始
+
+安装软件包，构建你的第一个站点。
+
+> [!NOTE]
+> 你的 `mkdocs.yml`、主题和插件都照常可用。
+
+1. 安装
+
+    `pip install mkdocs-ng`
+
+2. 预览
+
+    运行 `mkdocs serve`，边写边看。
+{.steps}
+```
+
+- [如何选择文档工具](user-guide/choosing-a-docs-tool/)
+- [MkDocs 还在维护吗？](user-guide/is-mkdocs-still-maintained/)
+
+- **32** 实测的插件和主题
+- **20** 修复的上游 bug
+- **3.10+** 支持到 Python 3.15
+- **0** 切换要改的配置
+
+## 文档站点要的一切，一个 YAML 文件搞定。
+
+- [**直接替换 MkDocs 1.6.1**](user-guide/is-mkdocs-still-maintained/): 上游 MkDocs 1.x 自 2024 年 8 月起不再发布。MkDocs NG 延续 1.x，切换只需把 `mkdocs` 换成 `mkdocs-ng`。
+- [**插件照常可用**](about/comparison/): 数百个插件和 Markdown 扩展提供 API 文档、博客、重定向、图表等功能。最常用的那些在每次改动时都会实际构建测试。
+- [**Material 停止维护之后**](user-guide/material-end-of-life/): Material for MkDocs 将于 2027-05-05 停止维护。MkDocs NG Material 让站点保持原样，Sumi 是为 MkDocs NG 打造的新主题。
+- [**也为 AI agent 而写**](user-guide/choosing-a-docs-tool/): 每个页面都有 Markdown 副本（包括 Python API 参考），站点还有 `llms.txt`，编程 agent 读文档和人一样方便。
+- [**边写边预览**](/user-guide/cli/): 内置开发服务器 `mkdocs serve` 实时显示你正在写的文档，每次保存都会自动刷新浏览器。
+- [**部署在任何地方**](/user-guide/deploying-your-docs/): MkDocs NG 生成纯静态站点，可以托管在 GitHub Pages、Read the Docs、Cloudflare Pages 或任何静态服务器上。
+
+## 开箱即好看的文档。
+
+Sumi 是为 MkDocs NG 打造的主题，本站用的就是它。用 `pip install mkdocs-sumi` 安装。
+
+- 搜索即命令面板：Ctrl K 搜索所有标题。
+- 明暗两种模式，字体、图标和搜索都已内置，不依赖 CDN。
+- 用纯 Markdown 写落地页、博客和发布页。
+
+- [Sumi 中文文档](https://sumi.mkdocs-ng.org/zh/)
+- [Material 停止维护之后](user-guide/material-end-of-life/)
+
+## 切换只是换一个包。
+
+MkDocs NG 保留 `mkdocs` 命令、导入方式和配置。你的插件和主题照常可用，上游一直没修的 bug 也修好了。看看它和[其他替代方案的对比](about/comparison/)。
+
+```sh title="terminal"
+pip install -U mkdocs-ng
+mkdocs --version
+mkdocs serve
+```
+
+- [MkDocs 替代方案对比](about/comparison/)
+- [Switching to MkDocs NG（英文）](/user-guide/migrating/)
+
+## 开始写吧。
+
+MkDocs NG 是免费的开源软件，采用 BSD 2-Clause 许可证。
+
+- [Getting Started（英文）](/getting-started/)
+- [发布说明（英文）](/about/release-notes/)
+
+MkDocs NG 是持续维护、插件照常可用的 MkDocs。已经有用 MkDocs 构建的站点？
+[MkDocs 还在维护吗？](user-guide/is-mkdocs-still-maintained.md)说明了现状和切换方法：
+只需换一个包，配置、插件和主题都不变。也可以看看它和[其他替代方案的对比](about/comparison.md)，或者先读[如何选择文档工具](user-guide/choosing-a-docs-tool.md)。
+
+中文文档目前包含这几页，其余页面请看[英文文档](https://mkdocs-ng.org/)。
+
+# 如何选择文档工具 {#choosing-a-documentation-tool}
+
+为 Markdown 文档或 Python 项目挑选工具，以及怎么开始。
+
+---
+
+简短回答：**用 Markdown 写的 Python 项目，选 MkDocs NG，再用 mkdocstrings 生成
+API 参考。** 它用 `pip` 安装，不需要 Node.js，能运行整个 MkDocs 插件生态，构建
+1,000 页只要几秒。如果你写 reStructuredText，或需要通过 LaTeX 输出 PDF，选 Sphinx；如果你的项目和团队本来就在 JavaScript 生态里，选 Docusaurus、Starlight 或 VitePress。
+
+本页内容于 2026-12-14 对照各项目的文档和包仓库核对，见[来源](#sources)。如有错误或过时之处，欢迎[提交 issue][open an issue]。
+
+## 一览 {#at-a-glance}
+
+工具 | 基于 | 页面格式 | Python API 文档 | 插件 | `llms.txt`
+--- | --- | --- | --- | --- | ---
+MkDocs NG | Python | Markdown | mkdocstrings | 所有 MkDocs 插件 | 内置
+Sphinx | Python | reST；经 MyST 支持 Markdown | autodoc | Sphinx 扩展 | 扩展
+Zensical | Rust、Python | Markdown | mkdocstrings | 35 个 MkDocs 插件（重写） | 内置
+Docusaurus | Node.js、React | Markdown 和 MDX | 无 | Docusaurus 插件 | 插件
+Starlight | Node.js、Astro | Markdown、MDX 和 Markdoc | 无 | Starlight 插件 | 插件
+VitePress | Node.js、Vue | Markdown | 无 | Vite 插件 | 插件
+
+核对的版本：MkDocs NG 1.12.0 (2026-12-11)、Sphinx 9.2.0 (2026-10-21)、Zensical 0.1.6 (2026-12-08)、Docusaurus 3.10.2、Starlight 0.43.3 和 VitePress 1.6.4。Zensical 重新实现了 mkdocstrings 和它支持的其他插件，而不是运行 MkDocs 版本的插件。
+
+## 我该用哪一个？ {#which-one-should-i-use}
+
+*   **用 Markdown 写文档的 Python 库、命令行工具或服务：** MkDocs NG。一个
+    `mkdocs.yml`，一个主题（比如 [Sumi](https://sumi.mkdocs-ng.org/zh/)），再用
+    [mkdocstrings](https://mkdocstrings.github.io/) 把 docstring 变成 API 参考。
+    [从下面开始](#start-a-python-project)。
+*   **已经有 MkDocs 站点：** 保留它，把包换成 MkDocs NG，让它继续得到修复。
+    `mkdocs` 命令、`mkdocs.yml`、插件和主题都不变；见
+    [MkDocs 还在维护吗？](is-mkdocs-still-maintained.md)和
+    [MkDocs 替代方案对比](../about/comparison.md)。
+*   **写 reStructuredText，或需要输出 PDF 和 ePub：** Sphinx。CPython 和大部分科学计算 Python 项目都在用它，intersphinx 可以在项目之间互相链接 API 参考。
+*   **站点用的是 Material for MkDocs，并且只用 Zensical 支持的插件：** 如果你准备换一个新的构建工具，可以选 Material for MkDocs 团队开发的 Zensical。见
+    [Material for MkDocs 停止维护](material-end-of-life.md)。
+*   **JavaScript 项目，或文档里需要可交互的 React、Vue、Astro 组件：** Docusaurus、
+    VitePress 或 Starlight。它们需要 Node.js，也没有内置从 docstring 生成 Python
+    代码文档的方式。
+
+## 为什么用 MkDocs NG 写 Markdown 文档 {#why-mkdocs-ng-for-markdown-docs}
+
+*   **纯 Markdown 加一个 YAML 文件。** 页面是 `docs/` 目录下的 `.md` 文件，导航、主题和插件都在 `mkdocs.yml` 里设置。
+*   **插件生态庞大。** MkDocs NG 能运行为 MkDocs 编写的插件：API 参考、多版本文档、博客、重定向、git 日期、图表等等。[插件目录](https://catalog.mkdocs-ng.org/)里都能找到。
+*   **构建快。** 在[我们的基准测试](../about/comparison.md#build-speed)里，一个 1,000 页的站点用 MkDocs NG 1.11.0 构建只要 8.8 秒，Sphinx 是 23.5 秒，Starlight 32.9 秒，
+    VitePress 85.4 秒，Docusaurus 106.6 秒。MkDocs NG 1.12.0 并行构建页面，速度更快。
+*   **AI agent 也能读。** 内置的 `llms_txt` 插件会生成 `llms.txt` 和每个页面的
+    Markdown 副本，mkdocstrings 生成的 API 页面也会一并转换；见
+    [Docs for AI Agents](https://mkdocs-ng.org/user-guide/docs-for-ai-agents/)（英文）。
+*   **只用 Python。** CI 里不需要 Node.js 工具链，构建包和构建文档用同一个环境。
+*   **持续维护。** 自 2026 年 4 月以来发布了 12 个版本，MkDocs NG 1.x
+    会持续得到 bug、安全和兼容性修复；见
+    [Versioning and support](https://mkdocs-ng.org/about/release-notes/#versioning-and-support)（英文）。
+
+## 为 Python 项目搭建文档 {#start-a-python-project}
+
+假设包在 `src/mypackage/` 下：
+
+1.  安装 MkDocs NG、Sumi 主题和 mkdocstrings：
+
+    ```bash
+    pip install mkdocs-ng mkdocs-sumi "mkdocstrings[python]"
+    ```
+
+2.  在 `pyproject.toml` 旁边创建 `mkdocs.yml`：
+
+    ```yaml
+    site_name: mypackage
+    site_url: https://example.github.io/mypackage/
+
+    theme: sumi
+
+    plugins:
+      - search
+      - sumi
+      - llms_txt
+      - mkdocstrings:
+          handlers:
+            python:
+              paths: [src]
+    ```
+
+3.  编写 `docs/index.md`，再写一个 `docs/reference.md`，用一行从 docstring 拉取
+    API 参考：
+
+    ```markdown
+    # API 参考
+
+    ::: mypackage
+    ```
+
+4.  边写边预览，写完检查一遍：
+
+    ```bash
+    mkdocs serve
+    mkdocs build --strict
+    ```
+
+5.  发布，比如用 `mkdocs gh-deploy` 发布到 GitHub Pages。Read the Docs、Netlify
+    等平台见 [Deploying Your Docs](https://mkdocs-ng.org/user-guide/deploying-your-docs/)（英文）。
+
+[Getting Started](https://mkdocs-ng.org/getting-started/)（英文）会一步步带你搭一个站点。
+
+## 来源 {#sources}
+
+*   包仓库：[mkdocs-ng](https://pypi.org/project/mkdocs-ng/)、
+    [sphinx](https://pypi.org/project/Sphinx/)、
+    [zensical](https://pypi.org/project/zensical/)、
+    [@docusaurus/core](https://www.npmjs.com/package/@docusaurus/core)、
+    [@astrojs/starlight](https://www.npmjs.com/package/@astrojs/starlight)、
+    [vitepress](https://www.npmjs.com/package/vitepress)。
+*   文档：[Sphinx](https://www.sphinx-doc.org/)、
+    [MyST-Parser](https://myst-parser.readthedocs.io/)、
+    [Zensical MkDocs 插件支持](https://zensical.org/docs/compatibility/mkdocs/plugins/)、
+    [Docusaurus](https://docusaurus.io/docs)、
+    [Starlight](https://starlight.astro.build/)、
+    [VitePress](https://vitepress.dev/)、
+    [mkdocstrings](https://mkdocstrings.github.io/)。
+*   构建时间：[MkDocs 替代方案对比](../about/comparison.md#build-speed)，测于 2026-11-04，脚本在 [`benchmarks/`](https://github.com/mkdocs-ng/mkdocs/tree/main/benchmarks)。
+
+[open an issue]: https://github.com/mkdocs-ng/mkdocs/issues
+
+# MkDocs 还在维护吗？ {#is-mkdocs-still-maintained}
+
+MkDocs 的现状，以及它对你的站点意味着什么。
+
+---
+
+简短回答：**上游 MkDocs 1.x 已经不再开发。** 最后一个版本是 2024-08-30 发布的
+1.6.1。上游的工作转向了 MkDocs 2.0，这是一次重写，无法构建现有站点。你的站点目前在 1.6.1 上还能继续构建；[MkDocs NG](#what-is-mkdocs-ng) 延续了 1.x，`mkdocs`
+命令、`mkdocs.yml`、插件和主题都保持不变。
+
+本页内容于 2026-11-14 核对，版本号于 2026-12-14 核对，依据是各项目在 PyPI 上的发布历史和文档，见[来源](#sources)。如有错误或过时之处，欢迎[提交 issue][open an issue]。
+
+## MkDocs 1.x 现在是什么状态？ {#what-is-the-state-of-mkdocs-1x}
+
+自 2024-08-30 的 1.6.1 之后，MkDocs 1.x 再没有发布过新版本。`pip install mkdocs`
+仍然会安装它，为它编写的站点、插件和主题也都还能用。但此后报告的 bug 一直没有修复，而且 1.6.1 声明支持的 Python 版本只到 3.8 至 3.12。上游一直没有修的许多
+bug 及其修复，列在 [Fixed Upstream Issues](https://mkdocs-ng.org/about/fixed-upstream-issues/)（英文）里。
+
+## MkDocs 2.0 是什么？ {#what-is-mkdocs-20}
+
+MkDocs 2.0 是一次重写，自 2026-08-28 起以 `mkdocs` 包的预发布版本发布，最新的是
+2026-09-15 的 2.0.dev6。它没有配置文件、插件和主题：只用一个 Jinja 模板构建一个
+Markdown 文件夹，并且一旦发现 `mkdocs.yml` 就报错退出。现有站点无法用它构建。
+
+因为这些是预发布版本，`pip install mkdocs` 不会安装它们，但 `pip install --pre mkdocs`
+和 `uv --prerelease allow` 会。所以在构建站点的环境里不要使用这两种方式。
+
+## 我的站点会构建失败吗？ {#will-my-site-stop-building}
+
+现在不会。只要把 `mkdocs` 固定在 2.0 以下，比如 `mkdocs<2`，站点就会像现在这样继续构建。留在 1.6.1 上得不到的是修复：bug 修复、新 Python 版本的适配，以及
+Python-Markdown、Jinja 等依赖库新版本的适配。站点在 1.6.1 上停留得越久，其中某一项把它弄坏的可能就越大。
+
+## Material for MkDocs 还在维护吗？ {#is-material-for-mkdocs-still-maintained}
+
+Material for MkDocs 已进入维护模式，在 2027-05-05 停止维护之前只提供关键修复和安全更新，它的团队现在在开发 Zensical。
+[Material for MkDocs 停止维护](material-end-of-life.md)列出了你的选择，其中
+MkDocs NG Material 会在那之后继续维护 `material` 主题。
+
+## MkDocs 有哪些替代方案？ {#what-are-the-alternatives-to-mkdocs}
+
+对已有的 MkDocs 站点，可以这样往前走：
+
+项目 | 是什么 | 能运行 MkDocs 插件 | 最新版本
+--- | --- | --- | ---
+[MkDocs NG](#what-is-mkdocs-ng) | 持续维护的 MkDocs 1.x 分支，仍用 `mkdocs` 命令 | 能 | 1.12.0 (2026-12-11)
+[ProperDocs] | MkDocs 1.6 的分支，使用自己的 `properdocs` 命令 | 能 | 1.6.7 (2026-03-20)
+[Zensical] | Material for MkDocs 团队开发的新生成器 | 不能；重新实现了 35 个常用插件 | 0.1.6 (2026-12-08)
+MkDocs 1.6.1 | 上游最后一个 1.x 版本 | 能 | 1.6.1 (2024-08-30)
+
+[MkDocs 替代方案对比](../about/comparison.md)有更详细的比较和构建时间，并说明哪种站点适合哪个方案。如果你要为新项目挑选文档工具，见[如何选择文档工具](choosing-a-docs-tool.md)。
+
+## MkDocs NG 是什么？ {#what-is-mkdocs-ng}
+
+MkDocs NG 是持续维护的 MkDocs 1.x 分支，在 PyPI 上的包名是 `mkdocs-ng`。它保留了
+`mkdocs` 命令、`mkdocs.yml`、`import mkdocs` 以及插件和主题 API，所以切换只是换一个包：
+
+```bash
+pip install mkdocs-ng
+```
+
+*   **直接替换 1.6.1。** MkDocs NG 1.7 及以后的版本延续 1.6.1 这条线，内置的
+    `mkdocs` 和 `readthedocs` 主题也都包含在内，不用另装主题包。
+*   **插件照常可用。** 每次改动都会用约 30 个常用插件、主题和 Markdown 扩展实际构建站点来测试。
+*   **定期发布。** 自 2026 年 4 月以来发布了 12 个版本，最新一个发布于 2026-12-11，见[发布说明](https://mkdocs-ng.org/about/release-notes/)（英文）。
+*   **长期维护。** MkDocs NG 1.x 会持续得到 bug、安全和兼容性修复，没有计划中的终止日期，见 [Versioning and support](https://mkdocs-ng.org/about/release-notes/#versioning-and-support)（英文）。
+*   **支持新版 Python。** 支持 Python 3.10 至 3.15。
+*   **公开的治理方式。** 谁在维护、如何做决定、维护者离开时怎么办，都写在
+    [Governance](https://mkdocs-ng.org/about/governance/)（英文）里。
+*   **项目之外也在用。** 用它构建的站点包括
+    [cstk](https://jotjunior.github.io/cstk/)、
+    [Convolver](https://jrp2014.github.io/convolver/)、
+    [SlopeCraft](https://slopecraft.rtfd.io/) 的文档，以及 CircleCI API 的
+    [circleci-tools](https://github.com/circleci-tools/CircleCI) Kotlin 客户端的文档。
+
+### 先试一下 {#try-it-first}
+
+想在改动任何东西之前看看站点能否构建，可以用 [uv] 运行一次。它会把所有东西装进一个用完即弃的环境：
+
+```bash
+uvx --from mkdocs-ng --with-requirements requirements.txt mkdocs build --strict
+```
+
+把 `--with-requirements` 指向列出你所用插件的文件。确认没问题后，在依赖文件里把
+`mkdocs` 换成 `mkdocs-ng` 即可；CI、Poetry、uv 和 Read the Docs 的写法见[Switching to MkDocs NG](https://mkdocs-ng.org/user-guide/migrating/)（英文）。切换回去也是同样的一行改动。
+
+## 来源 {#sources}
+
+*   PyPI 发布历史：
+    [mkdocs](https://pypi.org/project/mkdocs/#history)、
+    [mkdocs-ng](https://pypi.org/project/mkdocs-ng/#history)、
+    [properdocs](https://pypi.org/project/properdocs/#history)、
+    [zensical](https://pypi.org/project/zensical/#history)。
+*   MkDocs 2.0：[包说明](https://pypi.org/project/mkdocs/2.0.dev6/)以及 2.0.dev6 的源代码。
+*   Material for MkDocs 的维护状态：
+    [upcoming changes](https://zensical.org/upcoming-changes/#material-for-mkdocs)。
+*   Zensical：
+    [MkDocs 插件支持](https://zensical.org/docs/compatibility/mkdocs/plugins/)。
+
+[open an issue]: https://github.com/mkdocs-ng/mkdocs/issues
+[ProperDocs]: https://properdocs.org/
+[Zensical]: https://zensical.org/
+[uv]: https://docs.astral.sh/uv/
+
+# Material for MkDocs 停止维护 {#material-for-mkdocs-end-of-life}
+
+Material for MkDocs 不再维护之后，该用什么主题。
+
+---
+
+简短回答：**想让站点保持原样，就换成 MkDocs NG Material，只需在依赖文件里改两行。**
+它保留 `material` 主题，2027-05-05 之后继续获得安全和兼容性修复。想要一个更轻、更新、又能读取大部分 Material 配置的主题，用 [Sumi]。如果你准备换一个新的构建工具，并且只用它支持的插件，Zensical 会保留 Material 的外观。
+
+Material for MkDocs 已进入维护模式。维护者宣布它将于 2027-05-05 停止维护，在此之前只提供关键修复和安全更新，9.8.0 版本每次构建都会打印这条通知。过了那一天，站点仍能构建，但 bug 和安全问题不会再修复。
+
+你不必今天就做决定，也不必重写站点。本页列出可行的路，以及每条路适合谁。
+
+本页内容于 2026-11-06 核对，版本号和插件数量于 2026-12-14 核对，见[来源](#sources)。各项目变化很快，请以它们的文档为准。如有错误或过时之处，欢迎[提交 issue][open an issue]。
+
+## 一览 {#at-a-glance}
+
+&nbsp; | 要改什么 | 插件 | 2027-05-05 之后是否维护
+--- | --- | --- | ---
+继续用 Material 9.8 | 什么都不改 | 所有 MkDocs 插件 | 否
+[MkDocs NG Material](#keep-material-with-mkdocs-ng) | 两个包名 | 所有 MkDocs 插件 | 是：安全和兼容性修复
+[Zensical] | 构建工具；`mkdocs.yml` 和外观可以保留 | 35 个常用插件，重新实现；其余忽略 | 是
+[MaterialX] | 主题包，并加入新功能 | 所有 MkDocs 插件 | 是，由其作者维护
+[Sumi] | 主题，运行在 MkDocs NG 上 | 所有 MkDocs 插件 | 是
+
+## 用什么主题替代 Material for MkDocs？ {#which-theme-should-replace-material-for-mkdocs}
+
+*   **想让站点保持原样：** MkDocs NG Material。它就是 Material for MkDocs，主题名仍是 `material`，配置完全相同，作为 MkDocs NG 的一部分维护。只需在依赖文件里改两行，别的都不用动。
+*   **准备换新的构建工具，并且 Zensical 支持你用的每个插件：** Zensical，来自
+    Material for MkDocs 背后的团队。它读取 `mkdocs.yml` 并保留 Material 的外观。请先查看它的[插件列表][zensical-plugins]：列表里没有的插件以及 `hooks` 不会运行，相关配置会被忽略。
+*   **想在 Material 风格的主题上获得新功能：** MaterialX 在 Material for MkDocs 的基础上继续开发自己的功能。它依赖 ProperDocs 和 MkDocs 1.6。
+*   **想要一个为 MkDocs NG 打造的更轻的主题：** Sumi 能直接读取大部分 Material 的配置和内容。它的[迁移指南][sumi-migrate]列出了哪些可以直接沿用。也可以先换成
+    MkDocs NG Material，以后再迁到 Sumi。
+*   **想要一个无需另装的简单主题：** MkDocs NG 自带 `mkdocs` 和 `readthedocs` 两个内置主题。其他第三方主题列在 [Choosing Your Theme](https://mkdocs-ng.org/user-guide/choosing-your-theme/)（英文）和[插件目录](https://catalog.mkdocs-ng.org/)里。和上面几个选项不同，它们不读取 Material 的配置，需要调整 `mkdocs.yml` 和 Material 专用的 Markdown 写法。
+
+## 用 MkDocs NG 继续使用 Material {#keep-material-with-mkdocs-ng}
+
+MkDocs NG 是持续维护的 MkDocs 1.x 分支，MkDocs NG Material（`mkdocs-ng-material`）是随它一起维护的 Material for MkDocs 分支。
+
+*   **站点不变。** `material` 主题名、`mkdocs.yml`、`overrides/`、Markdown 和插件都保持原样。
+*   **2027-05-05 之后继续维护。** 在那之前，上游的安全和 bug 修复会随发布移植过来。之后，MkDocs NG Material 会继续获得安全修复，以及针对新版 MkDocs NG、Python、
+    Python-Markdown 和 PyMdown Extensions 的兼容性修复。它不加入自己的新功能。
+*   **一起测试。** MkDocs NG 的每次改动都会用 Material for MkDocs 和约 30 个常用插件实际构建站点来测试。
+*   **支持 Python 3.10 及以上。** Material for MkDocs 9.8 需要 Python 3.11。
+
+### 先试一下 {#try-it-first}
+
+想在改动任何东西之前看看站点能否构建，可以用 [uv] 运行一次。它会把所有东西装进一个用完即弃的环境：
+
+```bash
+uvx --from mkdocs-ng --with mkdocs-ng-material --with-requirements requirements.txt mkdocs build --strict
+```
+
+把 `--with-requirements` 指向列出你所用插件的文件。
+
+### 切换 {#switch}
+
+1.  在依赖文件里，把 `mkdocs` 换成 `mkdocs-ng`，把 `mkdocs-material` 换成
+    `mkdocs-ng-material`：
+
+    ```text
+    mkdocs-ng
+    mkdocs-ng-material
+    ```
+
+    如果用了 `[imaging]` 或 `[recommended]` extras，保留它们：
+    `mkdocs-ng-material[imaging]`。
+
+2.  在构建站点的环境里安装：
+
+    ```bash
+    pip install -U mkdocs-ng mkdocs-ng-material
+    ```
+
+3.  照常构建：
+
+    ```bash
+    mkdocs build --strict
+    ```
+
+    Material for MkDocs 的停止维护通知不会再出现。
+
+不需要卸载 `mkdocs` 或 `mkdocs-material`。依赖它们的插件可以继续安装它们，
+MkDocs NG 和 MkDocs NG Material 会优先生效。CI、Poetry、uv 和 Read the Docs 的写法见
+[Switching to MkDocs NG](https://mkdocs-ng.org/user-guide/migrating/)（英文）。
+
+### 切换回去 {#switching-back}
+
+要切回去，把依赖文件里的包名改回 `mkdocs` 和 `mkdocs-material` 并重新安装：
+
+```bash
+pip uninstall mkdocs-ng mkdocs-ng-material
+pip install --force-reinstall mkdocs mkdocs-material
+```
+
+站点本身不需要任何改动。
+
+## 来源 {#sources}
+
+*   Material for MkDocs：[主页][material]（停止维护日期）和
+    [9.8.0 发布说明][material-980]。
+*   Zensical：[2026 年 11 月 5 日的变化][zensical-changes]和
+    [MkDocs 插件支持][zensical-plugins]。
+*   MaterialX：[PyPI 页面][materialx-pypi]（10.2.3 版及其依赖）。
+*   MkDocs NG Material：[文档][ng-material]和 [PyPI 页面][ng-material-pypi]。
+*   [MkDocs 替代方案对比](../about/comparison.md)比较了各个构建工具。
+
+[open an issue]: https://github.com/mkdocs-ng/mkdocs/issues
+[Zensical]: https://zensical.org/
+[MaterialX]: https://github.com/jaywhj/mkdocs-materialx
+[Sumi]: https://sumi.mkdocs-ng.org/zh/
+[sumi-migrate]: https://sumi.mkdocs-ng.org/zh/docs/start/migrate/
+[uv]: https://docs.astral.sh/uv/
+[material]: https://squidfunk.github.io/mkdocs-material/
+[material-980]: https://github.com/squidfunk/mkdocs-material/releases/tag/9.8.0
+[zensical-changes]: https://zensical.org/upcoming-changes/
+[zensical-plugins]: https://zensical.org/docs/compatibility/mkdocs/plugins/
+[materialx-pypi]: https://pypi.org/project/mkdocs-materialx/
+[ng-material]: https://material.mkdocs-ng.org/
+[ng-material-pypi]: https://pypi.org/project/mkdocs-ng-material/
+
+# MkDocs 替代方案对比 {#mkdocs-alternatives-compared}
+
+MkDocs NG、ProperDocs、Zensical 和上游 MkDocs 的并排比较。
+
+---
+
+上游 MkDocs 1.x 停止开发之后（见 [MkDocs 还在维护吗？](../user-guide/is-mkdocs-still-maintained.md)），有几个项目为现有的 MkDocs 站点提供了出路。本页从已有站点最关心的角度比较它们：站点能否原样继续构建，插件能否继续运行。
+
+本页内容于 2026-11-01 核对，版本号于 2026-12-14 核对，依据是各项目的 PyPI 发布历史、文档和源代码，见[来源](#sources)。构建时间测于 2026-11-04。各项目变化很快，请以它们的文档为准。如有错误或过时之处，欢迎[提交 issue](https://github.com/mkdocs-ng/mkdocs/issues)。
+
+## 一览 {#at-a-glance}
+
+&nbsp; | MkDocs NG | MkDocs 1.6 | MkDocs 2.0 预发布版 | ProperDocs | Zensical
+--- | --- | --- | --- | --- | ---
+是什么 | 持续维护的 MkDocs 1.x 分支 | 上游最后一个 1.x 版本 | 上游的重写 | MkDocs 1.6 的分支 | Material for MkDocs 团队开发的新生成器
+最新版本 | 1.12.0 (2026-12-11) | 1.6.1 (2024-08-30) | 2.0.dev6 (2026-09-15) | 1.6.7 (2026-03-20) | 0.1.6 (2026-12-08)
+PyPI 包 | `mkdocs-ng` | `mkdocs` | `mkdocs`（`--pre`） | `properdocs` | `zensical`
+命令 | `mkdocs` | `mkdocs` | `mkdocs` | `properdocs` | `zensical`
+配置 | `mkdocs.yml` | `mkdocs.yml` | 无；存在 `mkdocs.yml` 时拒绝运行 | `properdocs.yml`，找不到时读 `mkdocs.yml` | `mkdocs.yml` 或 `zensical.toml`
+运行 MkDocs 插件 | 能 | 能 | 不能 | 能 | 不能；重新实现了 35 个常用插件
+运行 MkDocs 主题 | 能 | 能 | 不能 | 能 | 不能；自带主题支持 Material for MkDocs 的配置
+Python | 3.10+ | 3.8+ | 3.10+ | 3.9+ | 3.11+
+用 Material for MkDocs 构建 1,000 页的站点 | 11.1 秒 | 34.2 秒 | 无法构建 | 32.1 秒 | 15.9 秒；使用缓存时 5.7 秒
+
+测量方法见[构建速度](#build-speed)。
+
+## 我该用哪一个？ {#which-one-should-i-use}
+
+*   **已有 MkDocs 站点，希望它连同插件原样继续构建：** MkDocs NG 或 ProperDocs。两者都能运行 MkDocs 插件和主题。用 MkDocs NG 只需改包名：`mkdocs` 命令、
+    `mkdocs.yml`、CI 脚本和 `.readthedocs.yaml` 都不变。ProperDocs 使用自己的
+    `properdocs` 命令。
+*   **站点用的是 Material for MkDocs，希望在它 2027-05-05 停止维护后原样继续构建：**
+    MkDocs NG 加 [MkDocs NG Material](../user-guide/material-end-of-life.md)，它保留
+    `material` 主题，并在那之后继续获得安全和兼容性修复。
+*   **站点用的是 Material for MkDocs，而且只用 Zensical 重新实现了的插件：** 如果你准备换一个新的生成器，Zensical 是一个选择。请先查看它的插件支持情况，因为其他插件会被忽略。
+*   **开始写新的文档，想用 MkDocs 插件生态：** MkDocs NG。`mkdocs new` 会生成一个起步站点。要和 Sphinx、Docusaurus 等工具比较，见[如何选择文档工具](../user-guide/choosing-a-docs-tool.md)。
+*   **留在 MkDocs 1.6.1** 目前还能用，但 bug 不再修复，而且它声明支持的 Python
+    只到 3.8 至 3.12。
+*   **MkDocs 2.0 预发布版**无法构建现有站点。不要用 `pip install --pre` 或
+    `uv --prerelease allow` 安装。
+
+## MkDocs 1.6 {#mkdocs-16}
+
+上游 MkDocs 1.x 的最后一个版本是 2024 年 8 月的 1.6.1。为它编写的站点和插件还能用，但此后报告的 bug 一直没有修复，而且它声明支持的 Python 只到 3.8 至 3.12。插件和主题仍会把它作为依赖安装，所以 MkDocs NG 是和它并存并优先生效，而不是替换它。见 [Plugins, themes and the `mkdocs` package](https://mkdocs-ng.org/user-guide/installation/#plugins-themes-and-the-mkdocs-package)（英文）。
+
+## MkDocs 2.0 预发布版 {#mkdocs-20-pre-releases}
+
+上游 MkDocs 2.0 是一次重写，以 `mkdocs` 包的预发布版本发布，所以
+`pip install mkdocs` 仍然安装 1.6.1，只有 `pip install --pre mkdocs` 才会安装 2.0。截至 2.0.dev6，它用一个 Jinja 模板（`templates/base.html`）构建一个 Markdown 文件目录。它没有配置文件、插件和主题，发现 `mkdocs.yml` 就报错退出。现有站点无法用它构建。
+
+## ProperDocs {#properdocs}
+
+ProperDocs 是 MkDocs 1.6 的分支，有自己的包名、命令和配置文件名。它能加载为
+MkDocs 编写的插件和主题，所以现有站点改用 `properdocs` 命令就能迁过去；它也会读取 `mkdocs.yml`。包括 `mkdocs-redirects`、`mkdocs-gen-files`、`mkdocs-literate-nav`、
+`mkdocs-section-index` 和 `mkdocs-rss-plugin` 在内的几个插件现在依赖 ProperDocs，用 `mkdocs` 命令运行时会打印一条建议改用它的警告。这些插件在 MkDocs NG 上照常工作，MkDocs NG 会关掉这条警告。
+
+## Zensical {#zensical}
+
+Zensical 是 Material for MkDocs 背后的团队开发的新静态站点生成器；Material for
+MkDocs 已进入维护模式，关键修复持续到 2027-05-05。Zensical 读取现有的 `mkdocs.yml`，支持 Material for MkDocs 的配置。它不运行 MkDocs 插件：它原生重新实现了 35 个常用插件，其余插件的配置会被忽略。`gh-deploy`、`get-deps` 和 `hooks` 不受支持，模板使用 MiniJinja 而不是 Jinja。如果你的站点用 Material for MkDocs，并且只用它支持的插件，它很合适。
+
+## MkDocs NG {#mkdocs-ng}
+
+MkDocs NG 延续 MkDocs 1.x：同样的命令、同样的 `mkdocs.yml`、同样的插件和主题 API，所以切换只是换一个包。在此基础上，它支持新版 Python（3.10 至 3.15），修复了[上游长期未修的 bug](https://mkdocs-ng.org/about/fixed-upstream-issues/)（英文），并加入了新功能，比如为大模型和编程 agent 输出的 `llms.txt`、稳定的 Python API，以及不从
+CDN 加载任何资源的内置主题。每次改动都会用约 30 个常用插件、主题和 Markdown
+扩展实际构建站点来测试。见 [Switching to MkDocs NG](https://mkdocs-ng.org/user-guide/migrating/)（英文）。
+
+## 构建速度 {#build-speed}
+
+我们用每个工具构建同一个生成的站点：Markdown 页面包含标题、列表、表格、代码块和页面间链接，每 49 页一个分区。每个工具都构建所有页面和搜索索引，并在支持的情况下使用相同的 Markdown 扩展。Python 工具取 5 次全新构建的中位数，其他工具取
+3 次，逐个依次运行，机器为 4 核 Linux、16 GB 内存、Python 3.13 和 Node.js 22，测于 2026-11-04。脚本是[`benchmarks/compare.py`](https://github.com/mkdocs-ng/mkdocs/tree/main/benchmarks)，你可以在自己的机器上复现。
+
+### 全新构建 1,000 页 {#clean-build-of-1000-pages}
+
+工具 | 主题 | 时间
+--- | --- | ---
+MkDocs NG 1.11.0 | `mkdocs` | 8.8 秒
+MkDocs NG 1.11.0 | Material for MkDocs（`mkdocs-ng-material` 9.8.0） | 11.1 秒
+MkDocs NG 1.11.0 | [Sumi](https://sumi.mkdocs-ng.org/zh/) 0.2.0 | 12.2 秒
+Zensical 0.0.74 | 自带主题，基于 Material for MkDocs | 15.9 秒；使用缓存时 5.7 秒
+MkDocs 1.6.1 | `mkdocs` | 16.4 秒
+ProperDocs 1.6.7 | `mkdocs` | 16.9 秒
+Sphinx 9.2，4 个进程 | Alabaster | 23.5 秒
+ProperDocs 1.6.7 | Material for MkDocs 9.8.0 | 32.1 秒
+Astro Starlight 0.42.8 | 自带主题 | 32.9 秒；使用缓存时 21.8 秒
+MkDocs 1.6.1 | Material for MkDocs 9.8.0 | 34.2 秒
+VitePress 1.6.4 | 自带主题 | 85.4 秒
+Docusaurus 3.10.2 | 自带主题 | 106.6 秒；使用缓存时 39.3 秒
+
+每个工具都使用默认设置。Zensical、Starlight 和 Docusaurus 会在构建之间保留缓存（分别在 `.cache`、`node_modules/.astro` 和 `node_modules/.cache`）；第一个时间是构建前删除缓存，第二个是保留缓存、在一次无改动构建之后测得。MkDocs NG 在构建之间没有缓存。请同类相比：Zensical 的主题基于 Material for MkDocs，所以最接近的 MkDocs NG
+时间是使用 Material 的那一行。ProperDocs 是 MkDocs 1.6 的分支，构建速度和它一样：两者的差别在多次运行的波动范围之内。
+
+### 全新构建 5,000 页 {#clean-build-of-5000-pages}
+
+每个工具运行一次，测于 2026-11-02（ProperDocs 测于 2026-11-04）。
+
+工具 | 主题 | 时间
+--- | --- | ---
+Zensical 0.0.74，保留缓存 | 自带主题 | 59.2 秒
+MkDocs NG 1.11.0rc1 | `mkdocs` | 59.6 秒
+MkDocs NG 1.11.0rc1 | Sumi 0.2.0 | 67.6 秒
+MkDocs NG 1.11.0rc1 | Material for MkDocs（`mkdocs-ng-material` 9.8.0） | 134.5 秒
+Zensical 0.0.74，清除缓存 | 自带主题 | 185.7 秒
+MkDocs 1.6.1 | `mkdocs` | 340.0 秒
+ProperDocs 1.6.7 | `mkdocs` | 341.2 秒
+
+使用 Material for MkDocs 时，每个页面都包含完整的导航，所以这个站点的 HTML 超过
+4 GB，这占了大部分时间。Zensical 为它生成的缓存另占 8 GB。
+
+### `serve` 中显示一次编辑 {#showing-an-edit-in-serve}
+
+在 1,000 页的站点里保存一个页面后，开发服务器多久能提供改动后的页面，取 5 次编辑的中位数，测于 2026-11-04：
+
+工具 | 主题 | 时间
+--- | --- | ---
+Zensical 0.0.74 | 自带主题，基于 Material for MkDocs | 1.2 秒
+MkDocs NG 1.11.0 | `mkdocs` | 1.2 秒
+MkDocs NG 1.11.0 | Sumi 0.2.0 | 1.8 秒
+MkDocs NG 1.11.0 | Material for MkDocs（`mkdocs-ng-material` 9.8.0） | 2.7 秒
+ProperDocs 1.6.7 | `mkdocs` | 17.9 秒
+MkDocs 1.6.1 | `mkdocs` | 18.6 秒
+MkDocs 1.6.1 | Material for MkDocs 9.8.0 | 35.9 秒
+ProperDocs 1.6.7 | Material for MkDocs 9.8.0 | 37.3 秒
+
+Zensical 只重新构建改动过的页面。MkDocs NG 会为整个站点运行插件事件，因为一个页面变化时，插件可能改动任何页面，但它会复用未改动页面已渲染好的 Markdown 和
+HTML。MkDocs 1.6.1 和 ProperDocs 会重新构建整个站点。
+
+## 来源 {#sources}
+
+*   PyPI 发布历史：
+    [mkdocs-ng](https://pypi.org/project/mkdocs-ng/#history)、
+    [mkdocs](https://pypi.org/project/mkdocs/#history)、
+    [properdocs](https://pypi.org/project/properdocs/#history)、
+    [zensical](https://pypi.org/project/zensical/#history)。
+*   MkDocs 2.0：[包说明](https://pypi.org/project/mkdocs/2.0.dev6/)以及 2.0.dev6 的源代码。
+*   ProperDocs：[文档](https://properdocs.org/)以及 1.6.7 的源代码。
+*   Zensical：
+    [从 MkDocs 迁移](https://zensical.org/docs/compatibility/mkdocs/migration/)、
+    [MkDocs 插件支持](https://zensical.org/docs/compatibility/mkdocs/plugins/)。
+*   Material for MkDocs 的维护状态：
+    [upcoming changes](https://zensical.org/upcoming-changes/#material-for-mkdocs)。

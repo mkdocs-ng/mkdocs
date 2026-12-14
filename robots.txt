@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://mkdocs-ng.org/sitemap.xml
+Sitemap: https://mkdocs-ng.org/zh/sitemap.xml
