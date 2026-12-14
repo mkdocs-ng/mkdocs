@@ -29,6 +29,7 @@ theme:
         - {text: Material end of life, link: user-guide/material-end-of-life/}
         - {text: "Is MkDocs still maintained?", link: user-guide/is-mkdocs-still-maintained/}
         - {text: Alternatives compared, link: about/comparison/}
+        - {text: Choosing a docs tool, link: user-guide/choosing-a-docs-tool/}
     - title: Ecosystem
       links:
         - {text: Sumi theme, link: "https://sumi.mkdocs-ng.org/"}
@@ -54,6 +55,54 @@ nav:
     - Contributing: about/contributing.md
     - Governance: about/governance.md
     - License: about/license.md
+
+# English at the root, Chinese at /zh/. Only the pages in docs-zh/ are built in
+# Chinese (fallback: false), so /zh/ holds no English copies; they link to the
+# English pages by full URL.
+languages:
+  en: English
+  zh:
+    name: 简体中文
+    site_description: 写 Markdown，出文档。持续维护、插件照常可用的 MkDocs。
+    docs_dir: docs-zh
+    edit_uri: blob/main/docs-zh/
+    fallback: false
+    # The English redirects, API reference and literate nav don't apply here.
+    plugins:
+      - search
+      - sumi:
+          git_dates: true
+      - llms_txt:
+          full_output: true
+    nav:
+      - 首页: index.md
+      - 如何选择文档工具: user-guide/choosing-a-docs-tool.md
+      - MkDocs 还在维护吗？: user-guide/is-mkdocs-still-maintained.md
+      - Material for MkDocs 停止维护: user-guide/material-end-of-life.md
+      - MkDocs 替代方案对比: about/comparison.md
+    theme:
+      footer_links:
+        - title: 文档
+          links:
+            - {text: 如何选择文档工具, link: user-guide/choosing-a-docs-tool/}
+            - {text: English docs, link: "https://mkdocs-ng.org/"}
+            - {text: Release notes, link: "https://mkdocs-ng.org/about/release-notes/"}
+        - title: 切换
+          links:
+            - {text: MkDocs 还在维护吗？, link: user-guide/is-mkdocs-still-maintained/}
+            - {text: Material 停止维护, link: user-guide/material-end-of-life/}
+            - {text: 替代方案对比, link: about/comparison/}
+        - title: 生态
+          links:
+            - {text: Sumi 主题, link: "https://sumi.mkdocs-ng.org/zh/"}
+            - {text: 插件目录, link: "https://catalog.mkdocs-ng.org/"}
+            - {text: Material for MkDocs NG, link: "https://material.mkdocs-ng.org/"}
+            - {text: PyPI, link: "https://pypi.org/project/mkdocs-ng/"}
+        - title: 项目
+          links:
+            - {text: GitHub, link: "https://github.com/mkdocs-ng/mkdocs"}
+            - {text: Governance, link: "https://mkdocs-ng.org/about/governance/"}
+            - {text: License, link: "https://mkdocs-ng.org/about/license/"}
 
 extra_css:
   - css/extra.css
