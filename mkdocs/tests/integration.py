@@ -56,13 +56,22 @@ def builtin_theme_config(theme: str, directory: str) -> str:
     with open(hook, "w", encoding="utf-8") as f:
         f.write(SUMI_TEMPLATES_HOOK)
 
+    def without_sumi(plugins: list) -> list:
+        return [
+            p
+            for p in plugins
+            if p != "sumi" and not (isinstance(p, dict) and "sumi" in p)
+        ]
+
     config["theme"] = {"name": theme}
     config["hooks"] = [*config.get("hooks", []), hook]
-    config["plugins"] = [
-        p
-        for p in config.get("plugins", [])
-        if p != "sumi" and not (isinstance(p, dict) and "sumi" in p)
-    ]
+    config["plugins"] = without_sumi(config.get("plugins", []))
+    # Languages can set their own plugins and Sumi theme options.
+    for language in (config.get("languages") or {}).values():
+        if isinstance(language, dict):
+            if "plugins" in language:
+                language["plugins"] = without_sumi(language["plugins"])
+            language.pop("theme", None)
 
     # Next to mkdocs.yml, because plugins such as mkdocstrings resolve paths
     # relative to the configuration file.
