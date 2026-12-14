@@ -15,7 +15,7 @@ page compares them on what matters when you already have a site: whether it
 keeps building unchanged, and whether your plugins keep running.
 
 Facts on this page were checked on 2026-11-01, and release versions on
-2026-12-07, against each project's PyPI release history, documentation and
+2026-12-14, against each project's PyPI release history, documentation and
 source code; see [Sources](#sources).
 Build times were measured on 2026-11-04.
 Projects change quickly, so check their documentation for the current state.
@@ -27,11 +27,11 @@ If something here is wrong or out of date, please
 &nbsp; | MkDocs NG | MkDocs 1.6 | MkDocs 2.0 pre-releases | ProperDocs | Zensical
 --- | --- | --- | --- | --- | ---
 What it is | Maintained fork of MkDocs 1.x | Last upstream 1.x release | Upstream rewrite | Fork of MkDocs 1.6 | New generator by the Material for MkDocs team
-Latest release | <!-- latest-release --> | 1.6.1 (2024-08-30) | 2.0.dev6 (2026-09-15) | 1.6.7 (2026-03-20) | 0.1.5 (2026-12-02)
+Latest release | <!-- latest-release --> | 1.6.1 (2024-08-30) | 2.0.dev6 (2026-09-15) | 1.6.7 (2026-03-20) | 0.1.6 (2026-12-08)
 PyPI package | `mkdocs-ng` | `mkdocs` | `mkdocs` (`--pre`) | `properdocs` | `zensical`
 Command | `mkdocs` | `mkdocs` | `mkdocs` | `properdocs` | `zensical`
 Configuration | `mkdocs.yml` | `mkdocs.yml` | None; refuses to run when `mkdocs.yml` exists | `properdocs.yml`, falls back to `mkdocs.yml` | `mkdocs.yml` or `zensical.toml`
-Runs MkDocs plugins | Yes | Yes | No | Yes | No; reimplements about 30 popular ones
+Runs MkDocs plugins | Yes | Yes | No | Yes | No; reimplements 35 popular ones
 Runs MkDocs themes | Yes | Yes | No | Yes | No; its own theme supports Material for MkDocs settings
 Python | 3.10+ | 3.8+ | 3.10+ | 3.9+ | 3.11+
 Build of a 1,000-page site with Material for MkDocs | 11.1 s | 34.2 s | Can't build it | 32.1 s | 15.9 s; 5.7 s with its cache
@@ -95,8 +95,8 @@ turns that warning off.
 Zensical is a new static site generator from the team behind Material for
 MkDocs, which is in maintenance mode with critical fixes through 2027-05-05.
 It reads existing `mkdocs.yml` files and supports Material for MkDocs
-settings. It doesn't run MkDocs plugins: it reimplements about 30 popular
-ones natively and ignores the configuration of the rest. `gh-deploy`,
+settings. It doesn't run MkDocs plugins: it reimplements 35 popular ones
+natively and ignores the configuration of the rest. `gh-deploy`,
 `get-deps` and `hooks` aren't supported, and templates use MiniJinja instead
 of Jinja. It is a good fit if your site uses Material for MkDocs and only
 plugins it supports.

@@ -38,6 +38,7 @@ RELEASE_NOTES_PATH = Path(__file__).resolve().parent / "about" / "release-notes.
 RELEASE_FACTS_PAGES = {
     "user-guide/is-mkdocs-still-maintained.md",
     "about/comparison.md",
+    "user-guide/choosing-a-docs-tool.md",
 }
 MARKDOWN_SNIPPET_RE = re.compile(r'^--8<-- "([^"]+\.md)"[ \t]*$', re.MULTILINE)
 COMPAT_CASES_PATH = Path(__file__).resolve().parents[1] / "compat" / "cases.yaml"
