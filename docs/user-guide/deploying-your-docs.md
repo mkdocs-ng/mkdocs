@@ -220,12 +220,20 @@ HTML files to some other documentation format.
 
 ## 404 Pages
 
-When MkDocs builds the documentation it will include a 404.html file in the
-[build directory][site_dir]. This file will be automatically used when
-deploying to [GitHub](#github-pages) but only on a custom domain. Other web
-servers may be configured to use it but the feature won't always be available.
-See the documentation for your server of choice for more information.
+When MkDocs builds the documentation, it includes a `404.html` file in the
+[build directory][site_dir]. GitHub Pages uses it as the
+[custom 404 page][github-pages-404] when it is at the root of the published
+site, including project sites on `<owner>.github.io/<repository>/`. On other
+hosts, consult your server's documentation for custom error pages.
 
+After deploying, open a nonexistent path under the published site URL. For a
+public site, you can use a private window or a [guest Chrome session][guest-chrome]
+to check it as a signed-out visitor. Confirm that the response has HTTP status
+404 and that it displays the site's own error page. Opening `404.html` directly
+can return HTTP 200, so exercise a missing URL when checking the deployed fallback.
+
+[github-pages-404]: https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-custom-404-page-for-your-github-pages-site
+[guest-chrome]: https://cloudbrowser.tv/browser-sandbox
 [site_dir]: ./configuration.md#site_dir
 [site_url]: ./configuration.md#site_url
 [use_directory_urls]: ./configuration.md#use_directory_urls
