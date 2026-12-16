@@ -14,13 +14,23 @@ updates:
         patterns:
           - "*"
   - package-ecosystem: pip
-    # The hash-pinned tools the workflows install ride in the same weekly PR.
-    directories:
-      - /
-      - /.github/requirements
+    directory: /
     schedule:
       interval: "weekly"
     groups:
       pip:
+        patterns:
+          - "*"
+  - package-ecosystem: uv
+    # The hash-pinned tools the workflows install. These files are compiled
+    # with `uv pip compile --universal --python-version 3.11`; the pip
+    # ecosystem drops both flags and resolves for its own platform only,
+    # which breaks `pip install --require-hashes` in CI. The uv ecosystem
+    # reads them from each file's header.
+    directory: /.github/requirements
+    schedule:
+      interval: "weekly"
+    groups:
+      ci-tools:
         patterns:
           - "*"

@@ -197,9 +197,9 @@ mkdocs-get-deps==0.2.2 \
     --hash=sha256:8ee8d5f316cdbbb2834bc1df6e69c08fe769a83e040060de26d3c19fad3599a1 \
     --hash=sha256:e7878cbeac04860b8b5e0ca31d3abad3df9411a75a32cde82f8e44b6c16ff650
     # via mkdocs-ng
-mkdocs-ng==1.11.4 \
-    --hash=sha256:2b2a507f8c91dd215b70606d274332e99447d14438f17c3ff559059532b0455a \
-    --hash=sha256:809d63833cfd8b5ddfcf4f090d0cdc29dfcbe6fce0acc4c4adc4c316e4897200
+mkdocs-ng==1.12.0 \
+    --hash=sha256:09519d64a5eba01f99db6683cb9626e0a971862199791d8e675f2bd9e2ab92ae \
+    --hash=sha256:ecd90fbe6d94431ff79a3b84ee0be6ef07f55738e39b4816e60551ef4e13456f
     # via -r bench.in
 packaging==26.4 \
     --hash=sha256:81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2 \
