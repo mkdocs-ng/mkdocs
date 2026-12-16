@@ -355,6 +355,12 @@ button { font: inherit; color: inherit; }
 .sumi-main { min-width: 0; padding: 28px 0 64px; }
 .sumi-article { max-width: var(--sumi-content-w); }
 html[data-layout="wide"] .sumi-article { max-width: none; }
+/* A wide page lines up with a landing page: a 1200px shell, unless the reader picks a wider reading width. */
+html[data-layout="wide"] { --sumi-shell-w: 1200px; }
+@media (min-width: 921px) {
+  html[data-layout="wide"] :is(.sumi-shell, .sumi-header-inner, .sumi-footer-inner, .sumi-footer-links) { padding-inline: 28px; }
+  html[data-layout="wide"] .sumi-footer-links::after { inset-inline: 28px; }
+}
 /* The reader's reading width (page menu, or the - and = keys): a wider shell and a longer line. */
 html[data-width="wide"]:not([data-layout="landing"]) { --sumi-shell-w: 1760px; --sumi-content-w: 62rem; }
 html[data-width="full"]:not([data-layout="landing"]) { --sumi-shell-w: 100%; --sumi-content-w: 100%; }
@@ -755,7 +761,8 @@ details.sumi-callout[open] > summary::after, .sumi-prose details[open]:where(:no
 
 /* ── Cards ──────────────────────────────────────────────────────────────── */
 .sumi-prose ul.sumi-cards {
-  --cols: 2; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, calc((100% - (var(--cols) - 1) * 14px) / var(--cols))), 1fr));
+  /* At most --cols columns, none narrower than 260px: two on a docs page, three on a wide one, one on a phone. */
+  --cols: 3; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, max(260px, calc((100% - (var(--cols) - 1) * 14px) / var(--cols)))), 1fr));
   gap: 14px; margin: 1.4em 0; padding: 0; list-style: none;
 }
 .sumi-cards > li {
@@ -1449,9 +1456,10 @@ a.sumi-feature:hover .sumi-feature-more .sumi-icon { transform: translateX(3px);
 .sumi-check-list .sumi-icon { margin-top: 4px; color: var(--sumi-accent); }
 .sumi-check-list code { padding: .1em .35em; border-radius: 4px; background: var(--sumi-code-inline); font: 500 .88em var(--sumi-font-mono); color: var(--sumi-fg); }
 .sumi-split-art img { width: 100%; border-radius: 14px; border: 1px solid var(--sumi-line); box-shadow: var(--sumi-shadow-md); }
-.sumi-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1px; margin: 0; overflow: hidden; border: 1px solid var(--sumi-line); border-radius: 16px; background: var(--sumi-line); }
+/* Flex, not grid: the last row's items grow to fill it, so an odd count never leaves an empty cell. */
+.sumi-stats { display: flex; flex-wrap: wrap; gap: 1px; margin: 0; overflow: hidden; border: 1px solid var(--sumi-line); border-radius: 16px; background: var(--sumi-line); }
 /* The value is last in the source and first on screen; flex-end packs the reversed column to the top, so values share a line when a label wraps. */
-.sumi-stats > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; padding: 28px; background: var(--sumi-bg-elev); }
+.sumi-stats > div { flex: 1 1 180px; display: flex; flex-direction: column-reverse; justify-content: flex-end; padding: 28px; background: var(--sumi-bg-elev); }
 .sumi-stats dd { margin: 0 0 6px; color: var(--sumi-fg); font-size: 2.4rem; font-weight: 680; letter-spacing: -0.03em; line-height: 1; font-variant-numeric: tabular-nums; }
 .sumi-stats dt { color: var(--sumi-fg-3); font-size: 14px; }
 @media (max-width: 600px) {
@@ -1460,7 +1468,7 @@ a.sumi-feature:hover .sumi-feature-more .sumi-icon { transform: translateX(3px);
   .sumi-announce { font-size: 13px; }
   .sumi-announce-inner { padding: 6px 44px; }
 }
-@media (max-width: 600px) { .sumi-stats { grid-template-columns: 1fr 1fr; } .sumi-stats > div { padding: 20px; } .sumi-stats dd { font-size: 1.9rem; } .sumi-steplist { grid-template-columns: 1fr 1fr; gap: 22px; } }
+@media (max-width: 600px) { .sumi-stats > div { flex-basis: calc(50% - 1px); padding: 20px; } .sumi-stats dd { font-size: 1.9rem; } .sumi-steplist { grid-template-columns: 1fr 1fr; gap: 22px; } }
 .sumi-steplist { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 28px; margin: 0; padding: 0; list-style: none; counter-reset: land; }
 .sumi-steplist li { counter-increment: land; padding-top: 18px; border-top: 2px solid var(--sumi-fg); }
 .sumi-steplist li::before { content: "0" counter(land); display: block; margin-bottom: 10px; color: var(--sumi-accent); font: 600 13px var(--sumi-font-mono); }
