@@ -4247,11 +4247,17 @@ simply need to copy the contents of that directory and distribute it to your
 readers. Alternatively, you may choose to use a third party tool to convert the
 HTML files to some other documentation format.</p>
 <h2 id="p-user-guide-deploying-your-docs--404-pages">404 Pages<a class="headerlink" href="#p-user-guide-deploying-your-docs--404-pages" title="Permanent link"></a></h2>
-<p>When MkDocs builds the documentation it will include a 404.html file in the
-<a href="../user-guide/configuration/#site_dir">build directory</a>. This file will be automatically used when
-deploying to <a href="#p-user-guide-deploying-your-docs--github-pages">GitHub</a> but only on a custom domain. Other web
-servers may be configured to use it but the feature won't always be available.
-See the documentation for your server of choice for more information.</p></section>
+<p>When MkDocs builds the documentation, it includes a <code>404.html</code> file in the
+<a href="../user-guide/configuration/#site_dir">build directory</a>. GitHub Pages serves it as the
+<a href="https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-custom-404-page-for-your-github-pages-site" rel="external">custom 404 page</a>, including for project sites published
+under <code>&lt;owner&gt;.github.io/&lt;repository&gt;/</code>. On other hosts, consult your server's
+documentation for custom error pages.</p>
+<p>The 404 page loads its assets relative to the path of <a href="../user-guide/configuration/#site_url">site_url</a>. For a
+project site, set <code>site_url</code> to the full URL including the repository path
+(for example <code>https://&lt;owner&gt;.github.io/&lt;repository&gt;/</code>); otherwise the error
+page is served without its styles.</p>
+<p>To check the deployed page, open a nonexistent URL under your site (not
+<code>404.html</code> itself) and confirm it returns HTTP 404 with your site's styling.</p></section>
       <section class="sumi-print-section sumi-prose" id="p-user-guide-versioned-docs"><h1 id="p-user-guide-versioned-docs--versioned-docs">Versioned Docs<a class="headerlink" href="#p-user-guide-versioned-docs--versioned-docs" title="Permanent link"></a></h1>
 <p>Keep the docs of older releases online, with a menu to switch between versions.</p>
 <hr />
