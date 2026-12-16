@@ -26,6 +26,12 @@ plugins and themes working, and is maintained for the long term with bug,
 security and compatibility fixes. See [Is MkDocs still maintained?][is-maintained] and
 [MkDocs alternatives compared][comparison].
 
+**Using Material for MkDocs?** It reaches end of life on 2027-05-05.
+[MkDocs NG Material][ng-material] keeps the same `material` theme with
+security and compatibility fixes after that date: replace `mkdocs-material`
+with `mkdocs-ng-material` in your requirements. See
+[Material for MkDocs end of life][material-eol] for the other options.
+
 One `mkdocs.yml` turns a folder of Markdown files into a fast, static
 documentation site you can host anywhere. Pick a built-in theme,
 [Sumi](https://sumi.mkdocs-ng.org/) or any of the hundreds of third-party
@@ -161,6 +167,7 @@ discussion forums are expected to follow the [PyPA Code of Conduct].
 [catalog]: https://catalog.mkdocs-ng.org/
 [sumi]: https://sumi.mkdocs-ng.org/
 [ng-material]: https://material.mkdocs-ng.org/
+[material-eol]: https://mkdocs-ng.org/user-guide/material-end-of-life/
 
 ## License
 
