@@ -2073,6 +2073,21 @@ supports the following options:
 
     See the guide on [localizing your theme] for more information.
 
+The theme gives every table Bootstrap's striped, hover-highlighted look. To keep
+your own styling for a table, give it, or an element around it, the
+`no-bootstrap-table` class. For a Markdown table, wrap it in a `div` (with the
+`md_in_html` extension enabled):
+
+```markdown
+<div class="no-bootstrap-table" markdown>
+
+| Name | Value |
+| ---- | ----- |
+| a    | 1     |
+
+</div>
+```
+
 ## readthedocs
 
 A clone of the default theme used by the [Read the Docs] service, which offers
@@ -4515,6 +4530,24 @@ Follow the [instructions] on their site to arrange the files in your repository 
 create an account and point it at your publicly hosted repository. If properly
 configured, your documentation will update each time you push commits to your
 public repository.
+
+Read the Docs' built-in MkDocs build works with MkDocs NG as it is: it runs the
+`mkdocs` command, and with `mkdocs-ng` in your requirements file that command is
+MkDocs NG, even though Read the Docs installs the original `mkdocs` package
+first. No custom build steps are needed. A minimal `.readthedocs.yaml`:
+
+```yaml
+version: 2
+build:
+  os: ubuntu-24.04
+  tools:
+    python: "3.13"
+mkdocs:
+  configuration: mkdocs.yml
+python:
+  install:
+    - requirements: docs/requirements.txt  # lists mkdocs-ng and your plugins
+```
 
 [rtd]: https://readthedocs.org/
 [instructions]: https://docs.readthedocs.io/en/stable/intro/getting-started-with-mkdocs.html
@@ -7797,6 +7830,17 @@ without checking every plugin first:
 Who maintains MkDocs NG and what happens if they step away is described in
 [Governance](governance.md).
 
+## Version 1.12.1 (2026-xx-xx)
+
+### Fixed
+
+* On a page with several top-level headings, the `readthedocs` theme's sidebar lists all of them with their sections, not only the sections under the first one. A page with one title heading looks the same as before. [#225](https://github.com/mkdocs-ng/mkdocs/issues/225)
+* The `mkdocs` theme leaves tables marked with the `no-bootstrap-table` class, or inside an element marked with it, without its Bootstrap table styling. [#225](https://github.com/mkdocs-ng/mkdocs/issues/225)
+
+### Documentation
+
+* [Deploying your docs](../user-guide/deploying-your-docs.md#read-the-docs): Read the Docs' built-in MkDocs build runs MkDocs NG with no custom build steps. [#225](https://github.com/mkdocs-ng/mkdocs/issues/225)
+
 ## Version 1.12.0 (2026-12-11)
 
 Faster builds and docs that AI agents can read: `mkdocs build` converts Markdown in parallel, and every page has a Markdown version with the Python API reference included.
@@ -10338,6 +10382,7 @@ Upstream issue | Symptom | Fixed in
 [#3630] | The long-dead Universal Analytics (`analytics.js`) snippet was hardcoded into the themes. It is removed; use `analytics.gtag` (GA4) or override the `analytics` template block. | 1.8.0 (#84)
 [#3909] | The arrow that marks a submenu in the navigation dropdown of the mkdocs theme was invisible (a regression in upstream 1.6.1). | 1.7.2 (#44)
 [#4045] | Disabling `highlightjs` broke switching between light and dark mode in the mkdocs theme. | 1.7.1 (#39)
+[#4212] | On a page with several top-level headings, the readthedocs theme's sidebar listed only the sections under the first one. It now lists every top-level heading, as the mkdocs theme does; a page with a single title heading looks the same as before. | 1.12.1 (#225)
 
 ## Markdown
 
@@ -10454,6 +10499,7 @@ Upstream issue | Symptom | Fixed in
 [#4126]: https://github.com/mkdocs/mkdocs/issues/4126
 [#4149]: https://github.com/mkdocs/mkdocs/pull/4149
 [#4167]: https://github.com/mkdocs/mkdocs/issues/4167
+[#4212]: https://github.com/mkdocs/mkdocs/issues/4212
 [open an issue]: https://github.com/mkdocs-ng/mkdocs/issues
 
 # MkDocs Alternatives Compared

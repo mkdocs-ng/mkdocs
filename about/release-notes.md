@@ -43,6 +43,17 @@ without checking every plugin first:
 Who maintains MkDocs NG and what happens if they step away is described in
 [Governance](governance.md).
 
+## Version 1.12.1 (2026-xx-xx)
+
+### Fixed
+
+* On a page with several top-level headings, the `readthedocs` theme's sidebar lists all of them with their sections, not only the sections under the first one. A page with one title heading looks the same as before. [#225](https://github.com/mkdocs-ng/mkdocs/issues/225)
+* The `mkdocs` theme leaves tables marked with the `no-bootstrap-table` class, or inside an element marked with it, without its Bootstrap table styling. [#225](https://github.com/mkdocs-ng/mkdocs/issues/225)
+
+### Documentation
+
+* [Deploying your docs](../user-guide/deploying-your-docs.md#read-the-docs): Read the Docs' built-in MkDocs build runs MkDocs NG with no custom build steps. [#225](https://github.com/mkdocs-ng/mkdocs/issues/225)
+
 ## Version 1.12.0 (2026-12-11)
 
 Faster builds and docs that AI agents can read: `mkdocs build` converts Markdown in parallel, and every page has a Markdown version with the Python API reference included.
