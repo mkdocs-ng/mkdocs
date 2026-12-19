@@ -81,6 +81,9 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
     document.querySelectorAll('table').forEach(function(table) {
+      // A table marked with (or inside an element marked with) the
+      // `no-bootstrap-table` class keeps its own styling.
+      if (table.closest('.no-bootstrap-table')) return;
       table.classList.add('table', 'table-striped', 'table-hover');
     });
 

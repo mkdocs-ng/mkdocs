@@ -122,6 +122,24 @@ create an account and point it at your publicly hosted repository. If properly
 configured, your documentation will update each time you push commits to your
 public repository.
 
+Read the Docs' built-in MkDocs build works with MkDocs NG as it is: it runs the
+`mkdocs` command, and with `mkdocs-ng` in your requirements file that command is
+MkDocs NG, even though Read the Docs installs the original `mkdocs` package
+first. No custom build steps are needed. A minimal `.readthedocs.yaml`:
+
+```yaml
+version: 2
+build:
+  os: ubuntu-24.04
+  tools:
+    python: "3.13"
+mkdocs:
+  configuration: mkdocs.yml
+python:
+  install:
+    - requirements: docs/requirements.txt  # lists mkdocs-ng and your plugins
+```
+
 [rtd]: https://readthedocs.org/
 [instructions]: https://docs.readthedocs.io/en/stable/intro/getting-started-with-mkdocs.html
 

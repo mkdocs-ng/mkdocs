@@ -15,8 +15,14 @@
                 {%- endcall %}
             {%- endfor %}
         {%- elif nav_item.is_page %}
-            {#- Skip first level of toc which is page title. #}
-            {%- set toc_item = nav_item.toc.items and nav_item.toc.items[0] %}
+            {#- A lone top-level heading is the page title: list what is under
+                it. With several top-level headings, list them all, like the
+                mkdocs theme does. #}
+            {%- if nav_item.toc.items|length == 1 %}
+                {%- set toc_item = nav_item.toc.items[0] %}
+            {%- else %}
+                {%- set toc_item = {'children': nav_item.toc.items} %}
+            {%- endif %}
             {%- include 'toc.html' %}
         {%- endif %}
     </ul>

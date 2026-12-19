@@ -140,6 +140,21 @@ supports the following options:
 
     See the guide on [localizing your theme] for more information.
 
+The theme gives every table Bootstrap's striped, hover-highlighted look. To keep
+your own styling for a table, give it, or an element around it, the
+`no-bootstrap-table` class. For a Markdown table, wrap it in a `div` (with the
+`md_in_html` extension enabled):
+
+```markdown
+<div class="no-bootstrap-table" markdown>
+
+| Name | Value |
+| ---- | ----- |
+| a    | 1     |
+
+</div>
+```
+
 ## readthedocs
 
 A clone of the default theme used by the [Read the Docs] service, which offers

@@ -596,6 +596,32 @@ class BuildTests(PathAssertionMixin, unittest.TestCase):
         self.assertPathNotExists(site_dir, ".hidden")
         self.assertPathNotExists(site_dir, ".git/hidden")
 
+    @tempdir(
+        files={
+            "index.md": "# One\n\n## One A\n\n# Two\n\n## Two A\n",
+            "other.md": "# Title\n\n## Section A\n\n## Section B\n",
+        }
+    )
+    @tempdir()
+    def test_readthedocs_sidebar_lists_all_top_level_headings(self, site_dir, docs_dir):
+        # Regression for mkdocs/mkdocs#4212: with several top-level headings,
+        # the readthedocs sidebar only listed the children of the first one.
+        cfg = load_config(
+            docs_dir=docs_dir,
+            site_dir=site_dir,
+            theme={"name": "readthedocs"},
+            nav=[{"Home": "index.md"}, {"Other": "other.md"}],
+        )
+        build.build(cfg)
+
+        def sidebar(path):
+            html = Path(site_dir, path).read_text(encoding="utf-8")
+            return re.findall(r'class="reference internal" href="#([^"]+)"', html)
+
+        self.assertEqual(sidebar("index.html"), ["one", "one-a", "two", "two-a"])
+        # A lone top-level heading is the page title and is still skipped.
+        self.assertEqual(sidebar("other/index.html"), ["section-a", "section-b"])
+
     @tempdir(files={"index.md": "page content"})
     @tempdir()
     def test_copy_theme_files(self, site_dir, docs_dir):

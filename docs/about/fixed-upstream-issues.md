@@ -62,6 +62,7 @@ Upstream issue | Symptom | Fixed in
 [#3630] | The long-dead Universal Analytics (`analytics.js`) snippet was hardcoded into the themes. It is removed; use `analytics.gtag` (GA4) or override the `analytics` template block. | 1.8.0 (#84)
 [#3909] | The arrow that marks a submenu in the navigation dropdown of the mkdocs theme was invisible (a regression in upstream 1.6.1). | 1.7.2 (#44)
 [#4045] | Disabling `highlightjs` broke switching between light and dark mode in the mkdocs theme. | 1.7.1 (#39)
+[#4212] | On a page with several top-level headings, the readthedocs theme's sidebar listed only the sections under the first one. It now lists every top-level heading, as the mkdocs theme does; a page with a single title heading looks the same as before. | 1.12.1 (#225)
 
 ## Markdown
 
@@ -178,4 +179,5 @@ Upstream issue | Symptom | Fixed in
 [#4126]: https://github.com/mkdocs/mkdocs/issues/4126
 [#4149]: https://github.com/mkdocs/mkdocs/pull/4149
 [#4167]: https://github.com/mkdocs/mkdocs/issues/4167
+[#4212]: https://github.com/mkdocs/mkdocs/issues/4212
 [open an issue]: https://github.com/mkdocs-ng/mkdocs/issues
