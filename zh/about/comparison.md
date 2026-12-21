@@ -54,6 +54,8 @@ ProperDocs 是 MkDocs 1.6 的分支，有自己的包名、命令和配置文件
 MkDocs 编写的插件和主题，所以现有站点改用 `properdocs` 命令就能迁过去；它也会读取 `mkdocs.yml`。包括 `mkdocs-redirects`、`mkdocs-gen-files`、`mkdocs-literate-nav`、
 `mkdocs-section-index` 和 `mkdocs-rss-plugin` 在内的几个插件现在依赖 ProperDocs，用 `mkdocs` 命令运行时会打印一条建议改用它的警告。这些插件在 MkDocs NG 上照常工作，MkDocs NG 会关掉这条警告。
 
+把 ProperDocs 站点迁到 MkDocs NG 的步骤见[从 ProperDocs 迁移](../user-guide/migrating-from-properdocs.md)。
+
 ## Zensical {#zensical}
 
 Zensical 是 Material for MkDocs 背后的团队开发的新静态站点生成器；Material for

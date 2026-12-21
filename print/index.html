@@ -37,6 +37,14 @@
   </script><style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style><script type="speculationrules">{"prefetch": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/*\\.(zip|gz|tgz|xz|pdf|epub|whl|tar|dmg|exe|msi|apk|mp4|webm|mp3|png|jpe?g|gif|svg|webp|avif|json|xml|txt|md)"}}, {"not": {"selector_matches": "[download], [target], [rel~=nofollow], [data-no-prefetch]"}}]}, "eagerness": "moderate"}]}</script>
   <link rel="preload" href="../assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../assets/css/sumi.css"><style>:root{--sumi-accent:#0061fe}[data-theme="dark"]{--sumi-accent:#0061fe}</style><link rel="stylesheet" href="../assets/_mkdocstrings.css"><link rel="stylesheet" href="../css/extra.css">
+<script>
+  if (window.name !== 'sumi-pane' && !/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) {
+    var s = document.createElement('script'); s.defer = true;
+    s.setAttribute('data-cf-beacon', JSON.stringify({ token: "51ef30e581694b68b5a0b86aa1560383", spa: false }));
+    s.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+    document.head.appendChild(s);
+  }
+</script>
 </head>
 <body>
   <a class="sumi-skip" href="#content">Skip to content</a><header class="sumi-header">
@@ -88,6 +96,7 @@
           <li><a href="#p-user-guide-choosing-a-docs-tool">Choosing a Documentation Tool</a></li>
           <li><a href="#p-user-guide-is-mkdocs-still-maintained">Is MkDocs Still Maintained?</a></li>
           <li><a href="#p-user-guide-migrating">Switching to MkDocs NG</a></li>
+          <li><a href="#p-user-guide-migrating-from-properdocs">Migrating from ProperDocs</a></li>
           <li><a href="#p-user-guide-material-end-of-life">Material for MkDocs End of Life</a></li>
           <li><a href="#p-user-guide-writing-your-docs">Writing Your Docs</a></li>
           <li><a href="#p-user-guide-choosing-your-theme">Choosing Your Theme</a></li>
@@ -301,6 +310,7 @@ bar at the top of the page to move through the documentation in order.</p>
 <li><a href="../user-guide/choosing-a-docs-tool/">Choosing a Documentation Tool</a></li>
 <li><a href="../user-guide/is-mkdocs-still-maintained/">Is MkDocs Still Maintained?</a></li>
 <li><a href="../user-guide/migrating/">Switching to MkDocs NG</a></li>
+<li><a href="../user-guide/migrating-from-properdocs/">Migrating from ProperDocs</a></li>
 <li><a href="../user-guide/material-end-of-life/">Material for MkDocs End of Life</a></li>
 <li><a href="../user-guide/writing-your-docs/">Writing Your Docs</a></li>
 <li><a href="../user-guide/choosing-your-theme/">Choosing Your Theme</a></li>
@@ -944,7 +954,8 @@ which reads <code>properdocs.yml</code> and falls back to <code>mkdocs.yml</code
 MkDocs NG, rename <code>properdocs.yml</code> to <code>mkdocs.yml</code> if you have one, and run
 <code>mkdocs</code> instead of <code>properdocs</code>. Plugins that moved to ProperDocs, such as
 <code>mkdocs-redirects</code> and <code>mkdocs-gen-files</code>, keep working with MkDocs NG and are
-part of its compatibility tests.</p>
+part of its compatibility tests. <a href="../user-guide/migrating-from-properdocs/">Migrating from ProperDocs</a> has the full
+steps, with the docs of the <code>holidays</code> library as an example.</p>
 <h2 id="p-user-guide-migrating--coming-from-mkdocs-20-pre-releases">Coming from MkDocs 2.0 pre-releases<a class="headerlink" href="#p-user-guide-migrating--coming-from-mkdocs-20-pre-releases" title="Permanent link"></a></h2>
 <p>The upstream MkDocs 2.0 pre-releases (<code>pip install --pre mkdocs</code>) are a
 rewrite. As of 2.0.dev6 they don't read <code>mkdocs.yml</code>, refuse to run when one
@@ -961,6 +972,312 @@ pip<span class="w"> </span>install<span class="w"> </span>--force-reinstall<span
 <p>Your site needs no changes, unless you started using features that upstream
 MkDocs doesn't have, such as the <a href="../user-guide/configuration/#llmstxt"><code>llms_txt</code></a>
 plugin or a list of files in <a href="../user-guide/configuration/#configuration-inheritance"><code>INHERIT</code></a>.</p></section>
+      <section class="sumi-print-section sumi-prose" id="p-user-guide-migrating-from-properdocs"><h1 id="p-user-guide-migrating-from-properdocs--migrating-from-properdocs">Migrating from ProperDocs<a class="headerlink" href="#p-user-guide-migrating-from-properdocs--migrating-from-properdocs" title="Permanent link"></a></h1>
+<p>Move a ProperDocs site to MkDocs NG, with the docs of the <code>holidays</code> library
+as a worked example.</p>
+<hr />
+<p><a href="https://properdocs.org/" rel="external">ProperDocs</a> and MkDocs NG are both forks of MkDocs 1.6.1. ProperDocs renamed
+the package, the command, the configuration file and the theme packages to
+<code>properdocs</code>. MkDocs NG kept the original names: the <code>mkdocs</code> command,
+<code>mkdocs.yml</code>, <code>import mkdocs</code> and the built-in themes. Moving from ProperDocs
+to MkDocs NG mostly means undoing those renames. Your Markdown, navigation and
+plugins stay as they are.</p>
+<p>Facts on this page were checked on 2026-12-21. If something here is wrong or
+out of date, please <a href="https://github.com/mkdocs-ng/mkdocs/issues" rel="external">open an issue</a>.</p>
+<h2 id="p-user-guide-migrating-from-properdocs--side-by-side">Side by side<a class="headerlink" href="#p-user-guide-migrating-from-properdocs--side-by-side" title="Permanent link"></a></h2>
+<div class="sumi-table">
+<table>
+<thead>
+<tr>
+<th>&nbsp;</th>
+<th>ProperDocs</th>
+<th>MkDocs NG</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PyPI package</td>
+<td><code>properdocs</code></td>
+<td><code>mkdocs-ng</code></td>
+</tr>
+<tr>
+<td>Command</td>
+<td><code>properdocs</code></td>
+<td><code>mkdocs</code></td>
+</tr>
+<tr>
+<td>Configuration file</td>
+<td><code>properdocs.yml</code>, falls back to <code>mkdocs.yml</code></td>
+<td><code>mkdocs.yml</code></td>
+</tr>
+<tr>
+<td><code>mkdocs</code> and <code>readthedocs</code> themes</td>
+<td>Separate packages: <code>properdocs-theme-mkdocs</code>, <code>properdocs-theme-readthedocs</code></td>
+<td>Included</td>
+</tr>
+<tr>
+<td>Plugins</td>
+<td><code>mkdocs.plugins</code> and <code>properdocs.plugins</code> entry points</td>
+<td><code>mkdocs.plugins</code> entry points</td>
+</tr>
+<tr>
+<td>Python</td>
+<td>3.9 or newer</td>
+<td>3.10 to 3.15</td>
+</tr>
+<tr>
+<td>Releases</td>
+<td>3 (1.6.5 to 1.6.7), all in March 2026</td>
+<td>12 since April 2026, the latest 1.12.0 (2026-12-11)</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>ProperDocs' latest release is 1.6.7, from 2026-03-20. The latest commit on
+its main branch is from 2026-10-23. Its three most recent pull requests
+(<a href="https://github.com/properdocs/properdocs/pull/84" rel="external">#84</a>, <a href="https://github.com/properdocs/properdocs/pull/86" rel="external">#86</a>, <a href="https://github.com/properdocs/properdocs/pull/87" rel="external">#87</a>), opened between 2026-10-22 and 2026-11-28, have not been
+merged. Some of its open pull requests have counterparts in MkDocs NG:</p>
+<div class="sumi-table">
+<table>
+<thead>
+<tr>
+<th>ProperDocs pull request</th>
+<th>In MkDocs NG</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/properdocs/properdocs/pull/46" rel="external">#46</a> Strip <code>#:~:text=</code> when validating anchor links</td>
+<td>1.11.0: links with a <a href="https://developer.mozilla.org/en-US/docs/Web/URI/Reference/Fragment/Text_fragments" rel="external">text fragment</a> are not reported as missing anchors</td>
+</tr>
+<tr>
+<td><a href="https://github.com/properdocs/properdocs/pull/59" rel="external">#59</a> Expose a <code>page.content_title</code> attribute</td>
+<td>1.8.0: <code>page.content_title</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/properdocs/properdocs/pull/60" rel="external">#60</a> Allow docs to be in the root directory</td>
+<td>1.11.0: <a href="../user-guide/configuration/#docs_dir"><code>docs_dir: .</code></a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/properdocs/properdocs/pull/86" rel="external">#86</a> Custom build steps for Read the Docs</td>
+<td>Not needed: Read the Docs' built-in MkDocs build runs MkDocs NG, see <a href="#p-user-guide-migrating-from-properdocs--read-the-docs">below</a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/properdocs/properdocs/pull/87" rel="external">#87</a> Allow tables to opt out of Bootstrap styling</td>
+<td>1.12.1: the <code>no-bootstrap-table</code> class</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="p-user-guide-migrating-from-properdocs--switch">Switch<a class="headerlink" href="#p-user-guide-migrating-from-properdocs--switch" title="Permanent link"></a></h2>
+<ol>
+<li>
+<p><strong>Swap the packages.</strong> In your requirements, replace <code>properdocs</code>,
+    <code>properdocs-theme-mkdocs</code> and <code>properdocs-theme-readthedocs</code> with
+    <code>mkdocs-ng</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="gd">-properdocs&gt;=1.6.6,&lt;2</span>
+<span class="gd">-properdocs-theme-readthedocs&gt;=1.6.5,&lt;2</span>
+<span class="gi">+mkdocs-ng&gt;=1.12,&lt;2</span>
+</code></pre></div>
+<p>Some plugins, such as <code>mkdocs-gen-files</code>, <code>mkdocs-literate-nav</code> and
+<code>mkdocs-redirects</code>, depend on both <code>properdocs</code> and <code>mkdocs</code>, so both may
+stay installed. That is fine: the <code>mkdocs</code> command runs MkDocs NG, and
+<a href="../user-guide/versioned-docs/">mike</a> builds with MkDocs NG too. Check it:</p>
+<div class="highlight"><pre><span></span><code><span class="gp">$ </span>mkdocs<span class="w"> </span>--version
+<span class="go">mkdocs, version 1.12.0 from /path/to/site-packages/mkdocs_ng/mkdocs (Python 3.13)</span>
+</code></pre></div>
+</li>
+<li>
+<p><strong>Rename the configuration file</strong> from <code>properdocs.yml</code> to <code>mkdocs.yml</code>.
+    If you keep the old name, pass it with <code>-f</code>, for example
+    <code>mkdocs build -f properdocs.yml</code>; MkDocs NG reads it the same way.</p>
+</li>
+<li>
+<p><strong>Replace the <code>properdocs</code> command with <code>mkdocs</code></strong> in your scripts,
+    Makefile, CI workflows and <code>.readthedocs.yaml</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="gd">-properdocs build -f .properdocs.yml</span>
+<span class="gi">+mkdocs build</span>
+</code></pre></div>
+</li>
+<li>
+<p><strong>Change <code>properdocs</code> names in your own code,</strong> if you have any:</p>
+<ul>
+<li>Hooks and local plugins: <code>from properdocs...</code> becomes
+    <code>from mkdocs...</code>. Plugins installed from PyPI need no change: those
+    that support ProperDocs also register under <code>mkdocs.plugins</code>, which
+    MkDocs NG reads.</li>
+<li>Theme overrides (<code>custom_dir</code>): the <code>properdocs_version</code> template
+    variable becomes <code>mkdocs_version</code>.</li>
+<li>Custom CSS or JavaScript for the built-in themes: element ids and
+    variables are named as in MkDocs 1.6.1, for example
+    <code>mkdocs-search-query</code>, <code>mkdocs_search_modal</code> and <code>mkdocs_page_name</code>
+    instead of <code>properdocs-search-query</code>, <code>properdocs_search_modal</code> and
+    <code>properdocs_page_name</code>.</li>
+</ul>
+</li>
+<li>
+<p><strong>Build with <code>--strict</code></strong>, so that anything that changed shows up as an
+    error:</p>
+<div class="highlight"><pre><span></span><code>mkdocs<span class="w"> </span>build<span class="w"> </span>--strict
+</code></pre></div>
+</li>
+</ol>
+<p>To try MkDocs NG before you change anything, run it once with uv in a
+throwaway environment, as described in
+<a href="../user-guide/migrating/#try-it-first">Switching to MkDocs NG</a>, and add
+<code>-f properdocs.yml</code> if that is your configuration file's name.</p>
+<h3 id="p-user-guide-migrating-from-properdocs--what-changes-in-the-built-site">What changes in the built site<a class="headerlink" href="#p-user-guide-migrating-from-properdocs--what-changes-in-the-built-site" title="Permanent link"></a></h3>
+<p>Your pages build from the same Markdown with the same plugins, so their
+content is the same. These differences come from MkDocs NG itself:</p>
+<ul>
+<li>The built-in themes serve highlight.js from your site instead of a CDN.</li>
+<li>Links to other sites get <a href="../user-guide/writing-your-docs/#external-links"><code>rel="external"</code></a>.</li>
+<li>The footer of the <code>readthedocs</code> theme says "Built with MkDocs" and links
+    to MkDocs NG.</li>
+<li>Element ids and JavaScript variables in the built-in themes are named
+    <code>mkdocs…</code>, as in step 4.</li>
+</ul>
+<p><a href="../user-guide/migrating/#what-changes">Switching to MkDocs NG</a> lists the other
+differences from MkDocs 1.6.1, such as the Python 3.10 minimum.</p>
+<h2 id="p-user-guide-migrating-from-properdocs--read-the-docs">Read the Docs<a class="headerlink" href="#p-user-guide-migrating-from-properdocs--read-the-docs" title="Permanent link"></a></h2>
+<p>Read the Docs' built-in MkDocs build (the <code>mkdocs:</code> key in
+<code>.readthedocs.yaml</code>) runs the <code>mkdocs</code> command. Set <code>configuration</code> to your
+renamed file:</p>
+<div class="highlight"><pre><span></span><code><span class="w"> </span>mkdocs:
+<span class="gd">-  configuration: .properdocs.yml</span>
+<span class="gi">+  configuration: mkdocs.yml</span>
+</code></pre></div>
+<p>With MkDocs NG installed, that command is MkDocs NG. With ProperDocs it is
+not ProperDocs, because the <code>properdocs</code> package has no <code>mkdocs</code> command: the
+build runs MkDocs 1.6.1 if Read the Docs or one of your plugins installed it.
+The <a href="#p-user-guide-migrating-from-properdocs--on-read-the-docs">holidays build logs</a> below show this.</p>
+<h2 id="p-user-guide-migrating-from-properdocs--example-the-holidays-library">Example: the holidays library<a class="headerlink" href="#p-user-guide-migrating-from-properdocs--example-the-holidays-library" title="Permanent link"></a></h2>
+<p><a href="https://github.com/vacanza/holidays" rel="external">holidays</a> is a Python library for country and market holidays. Its
+<a href="https://holidays.readthedocs.io/" rel="external">documentation</a> is about 300 pages, built with the
+<code>readthedocs</code> theme, <code>mkdocstrings</code>, <code>mkdocs-gen-files</code>,
+<code>mkdocs-literate-nav</code> and <code>markdown-include</code>, and hosted on Read the Docs.
+It moved from ProperDocs to MkDocs NG in <a href="https://github.com/vacanza/holidays/pull/4537" rel="external">pull request #4537</a>,
+merged on 2026-12-13.</p>
+<h3 id="p-user-guide-migrating-from-properdocs--what-the-pull-request-changed">What the pull request changed<a class="headerlink" href="#p-user-guide-migrating-from-properdocs--what-the-pull-request-changed" title="Permanent link"></a></h3>
+<p>8 files, 44 lines added and 44 removed, 51 of them in <code>uv.lock</code>:</p>
+<div class="sumi-table">
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pyproject.toml</code></td>
+<td><code>properdocs</code> and <code>properdocs-theme-readthedocs</code> replaced with <code>mkdocs-ng&gt;=1.12,&lt;2</code></td>
+</tr>
+<tr>
+<td><code>.properdocs.yml</code></td>
+<td>Renamed to <code>mkdocs.yml</code></td>
+</tr>
+<tr>
+<td><code>Makefile</code>, <code>make.cmd</code></td>
+<td><code>properdocs build -f .properdocs.yml</code> changed to <code>mkdocs build</code>, and the same for <code>serve</code></td>
+</tr>
+<tr>
+<td><code>.readthedocs.yaml</code></td>
+<td><code>configuration: .properdocs.yml</code> changed to <code>mkdocs.yml</code></td>
+</tr>
+<tr>
+<td><code>CONTRIBUTING.md</code>, a docs script</td>
+<td>The name ProperDocs changed to MkDocs NG</td>
+</tr>
+<tr>
+<td><code>uv.lock</code></td>
+<td><code>mkdocs-ng</code> added; <code>properdocs-theme-readthedocs</code> and <code>babel</code> removed</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The same pull request also made three changes that the switch doesn't need:
+a <code>$schema</code> comment for editor completion, a fix to <code>site_description</code>, and
+<code>min_search_length: 2</code> for the search plugin, so that two-letter country codes
+such as <code>US</code> are found.</p>
+<h3 id="p-user-guide-migrating-from-properdocs--why-they-switched">Why they switched<a class="headerlink" href="#p-user-guide-migrating-from-properdocs--why-they-switched" title="Permanent link"></a></h3>
+<p>In the words of the pull request:</p>
+<blockquote>
+<ul>
+<li><strong>Active maintenance:</strong> ProperDocs has not released since <code>1.6.7</code> (March
+    2026), whereas MkDocs NG is actively maintained with ongoing Python 3.15,
+    security, and performance updates.</li>
+<li><strong>Drop-in ecosystem compatibility:</strong> Restores standard <code>mkdocs</code> CLI and
+    <code>mkdocs.yml</code> conventions, drops separate <code>properdocs-theme-readthedocs</code>
+    (and transitive <code>babel</code>) dependencies by using the built-in <code>readthedocs</code>
+    theme, and bundles <code>highlight.js</code> offline.</li>
+</ul>
+</blockquote>
+<h3 id="p-user-guide-migrating-from-properdocs--build-time">Build time<a class="headerlink" href="#p-user-guide-migrating-from-properdocs--build-time" title="Permanent link"></a></h3>
+<p>The pull request reports <code>make doc</code> times, 3 runs each after a warm-up, with
+CPython 3.15.0b4:</p>
+<div class="sumi-table">
+<table>
+<thead>
+<tr>
+<th>Environment</th>
+<th>ProperDocs 1.6.7</th>
+<th>MkDocs NG 1.12.0</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>WSL</td>
+<td>10.7 s</td>
+<td>9.7 s</td>
+</tr>
+<tr>
+<td>Windows</td>
+<td>11.1 s</td>
+<td>10.7 s</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>On a 4-core Linux machine with Python 3.13, we measured both at 14.5 s, the
+mean of 3 runs after a warm-up, building the commit before the switch. Most
+of that time is spent in <code>mkdocstrings</code>.</p>
+<h3 id="p-user-guide-migrating-from-properdocs--the-built-site">The built site<a class="headerlink" href="#p-user-guide-migrating-from-properdocs--the-built-site" title="Permanent link"></a></h3>
+<p>We built the commit before the switch with ProperDocs 1.6.7 and with MkDocs
+NG 1.12.0, from the same configuration file, and compared the output. Both
+have the same 306 pages and the same 4,939 search index entries, and the
+pages' content is the same. The differences are those listed in
+<a href="#p-user-guide-migrating-from-properdocs--what-changes-in-the-built-site">What changes in the built site</a>.</p>
+<h3 id="p-user-guide-migrating-from-properdocs--on-read-the-docs">On Read the Docs<a class="headerlink" href="#p-user-guide-migrating-from-properdocs--on-read-the-docs" title="Permanent link"></a></h3>
+<p>Before the switch, the Read the Docs <a href="https://app.readthedocs.org/projects/holidays/builds/36602510/" rel="external">build log</a> (2026-12-12)
+shows the command <code>uv run --no-sync mkdocs build --config-file .properdocs.yml</code>
+and the warning that <code>mkdocs-gen-files</code> and <code>mkdocs-literate-nav</code> print
+when they run under MkDocs rather than ProperDocs: the published site was
+built by MkDocs 1.6.1, which <code>mkdocstrings</code>, <code>mkdocs-gen-files</code> and
+<code>mkdocs-literate-nav</code> install. After
+the switch, the same command with <code>mkdocs.yml</code> runs MkDocs NG, and the
+<a href="https://app.readthedocs.org/projects/holidays/builds/36832123/" rel="external">build log</a> shows no warning.</p>
+<h2 id="p-user-guide-migrating-from-properdocs--switching-back">Switching back<a class="headerlink" href="#p-user-guide-migrating-from-properdocs--switching-back" title="Permanent link"></a></h2>
+<p>To go back, reverse the steps: install <code>properdocs</code> and the theme package
+your site uses, rename <code>mkdocs.yml</code> to <code>properdocs.yml</code> or keep it (ProperDocs
+reads <code>mkdocs.yml</code> too), and run <code>properdocs</code> instead of <code>mkdocs</code>. Your site
+needs no other changes, unless you started using features that ProperDocs
+doesn't have, such as the <a href="../user-guide/configuration/#llmstxt"><code>llms_txt</code></a> plugin or
+<a href="../user-guide/multi-language-sites/">multi-language sites</a>.</p>
+<h2 id="p-user-guide-migrating-from-properdocs--sources">Sources<a class="headerlink" href="#p-user-guide-migrating-from-properdocs--sources" title="Permanent link"></a></h2>
+<ul>
+<li>ProperDocs: <a href="https://pypi.org/project/properdocs/#history" rel="external">release history</a>,
+    <a href="https://github.com/properdocs/properdocs/commits/master/" rel="external">commits</a>,
+    <a href="https://github.com/properdocs/properdocs/pulls" rel="external">pull requests</a>,
+    <a href="https://properdocs.org/about/release-notes/" rel="external">release notes</a> and the
+    source code of 1.6.7.</li>
+<li>MkDocs NG: <a href="https://pypi.org/project/mkdocs-ng/#history" rel="external">release history</a>
+    and <a href="../about/release-notes/">release notes</a>.</li>
+<li>holidays: <a href="https://github.com/vacanza/holidays/pull/4537" rel="external">pull request #4537</a> and its commit
+    <a href="https://github.com/vacanza/holidays/commit/00f6e96b99c09ad4b80f004bce0ccec8442f64b2" rel="external"><code>00f6e96</code></a>,
+    and the Read the Docs build logs <a href="https://app.readthedocs.org/projects/holidays/builds/36602510/" rel="external">before</a> and
+    <a href="https://app.readthedocs.org/projects/holidays/builds/36832123/" rel="external">after</a> the switch.</li>
+</ul></section>
       <section class="sumi-print-section sumi-prose" id="p-user-guide-material-end-of-life"><h1 id="p-user-guide-material-end-of-life--material-for-mkdocs-end-of-life">Material for MkDocs End of Life<a class="headerlink" href="#p-user-guide-material-end-of-life--material-for-mkdocs-end-of-life" title="Permanent link"></a></h1>
 <p>Which theme to use when Material for MkDocs stops being maintained.</p>
 <hr />
@@ -10790,6 +11107,7 @@ without checking every plugin first:</p>
 <h3 id="p-about-release-notes--documentation">Documentation<a class="headerlink" href="#p-about-release-notes--documentation" title="Permanent link"></a></h3>
 <ul>
 <li><a href="../user-guide/deploying-your-docs/#read-the-docs">Deploying your docs</a>: Read the Docs' built-in MkDocs build runs MkDocs NG with no custom build steps. <a href="https://github.com/mkdocs-ng/mkdocs/issues/225" rel="external">#225</a></li>
+<li>New page <a href="../user-guide/migrating-from-properdocs/">Migrating from ProperDocs</a>: the steps to move a ProperDocs site to MkDocs NG, with the docs of the <code>holidays</code> library as an example. <a href="https://github.com/mkdocs-ng/mkdocs/issues/227" rel="external">#227</a></li>
 </ul>
 <h2 id="p-about-release-notes--version-1120-2026-12-11">Version 1.12.0 (2026-12-11)<a class="headerlink" href="#p-about-release-notes--version-1120-2026-12-11" title="Permanent link"></a></h2>
 <p>Faster builds and docs that AI agents can read: <code>mkdocs build</code> converts Markdown in parallel, and every page has a Markdown version with the Python API reference included.</p>
@@ -13679,7 +13997,9 @@ it also reads <code>mkdocs.yml</code>. Several plugins, including <code>mkdocs-r
 <code>mkdocs-gen-files</code>, <code>mkdocs-literate-nav</code>, <code>mkdocs-section-index</code> and
 <code>mkdocs-rss-plugin</code>, now depend on ProperDocs and print a warning suggesting
 it when run by the <code>mkdocs</code> command. They keep working with MkDocs NG, which
-turns that warning off.</p>
+turns that warning off.
+<a href="../user-guide/migrating-from-properdocs/">Migrating from ProperDocs</a>
+shows how to move a ProperDocs site to MkDocs NG.</p>
 <h2 id="p-about-comparison--zensical">Zensical<a class="headerlink" href="#p-about-comparison--zensical" title="Permanent link"></a></h2>
 <p>Zensical is a new static site generator from the team behind Material for
 MkDocs, which is in maintenance mode with critical fixes through 2027-05-05.
@@ -14122,6 +14442,7 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.</p></section>
     <div class="sumi-footer-col"><div class="sumi-footer-head">Switching</div>
       <ul>
         <li><a href="../user-guide/migrating/">From MkDocs 1.x</a></li>
+        <li><a href="../user-guide/migrating-from-properdocs/">From ProperDocs</a></li>
         <li><a href="../user-guide/material-end-of-life/">Material end of life</a></li>
         <li><a href="../user-guide/is-mkdocs-still-maintained/">Is MkDocs still maintained?</a></li>
         <li><a href="../about/comparison/">Alternatives compared</a></li>

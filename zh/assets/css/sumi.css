@@ -989,6 +989,12 @@ code.doc-symbol.doc-symbol-type_parameter::after { content: "tparam"; }
   border-radius: var(--sumi-radius); background: var(--sumi-bg-soft);
 }
 .sumi-gallery a { display: block; }
+/* Phones: screenshots in a two-column gallery are too small to read, so those
+   take one column and the rest two. The inline --cols from `cols` loses to !important. */
+@media (max-width: 600px) {
+  .sumi-prose ul.sumi-gallery { --cols: 2 !important; }
+  .sumi-prose ul.sumi-gallery:is([style*="--cols:1"], [style*="--cols:2"]) { --cols: 1 !important; }
+}
 
 .sumi-chart, .sumi-markmap { position: relative; margin: 1.6em 0; text-align: center; }
 .sumi-chart-canvas, .sumi-markmap-svg, .sumi-markmap-outline {
@@ -1537,6 +1543,7 @@ a.sumi-feature:hover .sumi-feature-more .sumi-icon { transform: translateX(3px);
 .sumi-land-postlist a:hover .sumi-land-post-title { color: var(--sumi-accent); }
 .sumi-land-post-meta { display: flex; align-items: center; gap: 10px; color: var(--sumi-fg-3); font: 400 13px var(--sumi-font-mono); }
 .sumi-land-post-title { font-size: 17px; font-weight: 650; transition: color .15s; }
+.sumi-land-post-excerpt { color: var(--sumi-fg-2); font-size: 15px; line-height: 1.6; }
 .sumi-land-md { max-width: var(--sumi-content-w); }
 .sumi-land-after { margin-top: 32px; }
 .sumi-land--dark {
@@ -1555,7 +1562,33 @@ a.sumi-feature:hover .sumi-feature-more .sumi-icon { transform: translateX(3px);
 .sumi-blog { max-width: 52rem; margin: 0 auto; }
 .sumi-blog-head { margin-bottom: 26px; }
 .sumi-blog-head h1 { margin-bottom: .3em; }
+.sumi-blog-feed { display: flex; flex-wrap: wrap; gap: 6px 18px; }
 .sumi-blog-feed a { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; text-decoration: none; }
+.sumi-blog-feed .sumi-icon { width: 15px; height: 15px; }
+.sumi-blog-head .sumi-blog-eyebrow { margin: 0 0 .4em; font-size: 14px; }
+.sumi-blog-eyebrow a { color: var(--sumi-fg-3); text-decoration: none; }
+.sumi-blog-eyebrow a:hover { color: var(--sumi-accent); }
+.sumi-blog-author { display: flex; align-items: center; gap: 18px; }
+.sumi-blog-author img { flex: none; width: 64px; height: 64px; margin: 0; border-radius: 50%; border: 0; }
+.sumi-blog-author h1 { margin: 0 0 .15em; }
+.sumi-blog-author p { margin: 0; color: var(--sumi-fg-2); }
+.sumi-blog-pager { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 32px; }
+.sumi-blog-pager-count { color: var(--sumi-fg-3); font-size: 14px; font-variant-numeric: tabular-nums; }
+.sumi-tag-cloud { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.sumi-archive-year { margin-bottom: 36px; }
+.sumi-archive-year h2 { display: flex; align-items: baseline; gap: 10px; margin: 0 0 10px; font-size: 1.35rem; letter-spacing: -0.02em; }
+.sumi-archive-year h2 a { color: var(--sumi-fg); text-decoration: none; }
+.sumi-archive-year h2 a:hover { color: var(--sumi-accent); }
+.sumi-archive-year h2 span { color: var(--sumi-fg-3); font-size: 14px; font-weight: 500; }
+.sumi-archive-list { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--sumi-line); }
+.sumi-archive-list li { display: flex; gap: 20px; padding: 11px 2px; border-bottom: 1px solid var(--sumi-line); }
+.sumi-archive-list time { flex: none; min-width: 7.5em; color: var(--sumi-fg-3); font-size: 14px; font-variant-numeric: tabular-nums; line-height: 1.6; }
+.sumi-archive-list a { color: var(--sumi-fg); font-weight: 550; text-decoration: none; }
+.sumi-archive-list a:hover { color: var(--sumi-accent); }
+@media (max-width: 600px) {
+  .sumi-archive-list li { flex-direction: column; gap: 2px; }
+  .sumi-blog-pager-count { display: none; }
+}
 .sumi-tag-filter { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
 .sumi-tag {
   display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 11px; border: 1px solid var(--sumi-line-2); border-radius: 999px;

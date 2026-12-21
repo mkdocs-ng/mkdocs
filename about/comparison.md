@@ -85,6 +85,8 @@ it also reads `mkdocs.yml`. Several plugins, including `mkdocs-redirects`,
 `mkdocs-rss-plugin`, now depend on ProperDocs and print a warning suggesting
 it when run by the `mkdocs` command. They keep working with MkDocs NG, which
 turns that warning off.
+[Migrating from ProperDocs](../user-guide/migrating-from-properdocs.md)
+shows how to move a ProperDocs site to MkDocs NG.
 
 ## Zensical
 

@@ -37,6 +37,14 @@
   </script><style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style><script type="speculationrules">{"prefetch": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/*\\.(zip|gz|tgz|xz|pdf|epub|whl|tar|dmg|exe|msi|apk|mp4|webm|mp3|png|jpe?g|gif|svg|webp|avif|json|xml|txt|md)"}}, {"not": {"selector_matches": "[download], [target], [rel~=nofollow], [data-no-prefetch]"}}]}, "eagerness": "moderate"}]}</script>
   <link rel="preload" href="../assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../assets/css/sumi.css"><style>:root{--sumi-accent:#0061fe}[data-theme="dark"]{--sumi-accent:#0061fe}</style><link rel="stylesheet" href="../css/extra.css">
+<script>
+  if (window.name !== 'sumi-pane' && !/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) {
+    var s = document.createElement('script'); s.defer = true;
+    s.setAttribute('data-cf-beacon', JSON.stringify({ token: "51ef30e581694b68b5a0b86aa1560383", spa: false }));
+    s.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+    document.head.appendChild(s);
+  }
+</script>
 </head>
 <body>
   <a class="sumi-skip" href="#content">跳到正文</a><header class="sumi-header">
@@ -54,8 +62,8 @@
       <div class="sumi-menu sumi-lang-menu">
         <button class="sumi-icon-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="语言" title="语言"><svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg></button>
         <ul class="sumi-menu-list" role="menu">
-          <li role="none"><a role="menuitem" href="../../user-guide/material-end-of-life/" hreflang="en" data-lang-link>English</a></li>
-          <li role="none"><a role="menuitem" href="../user-guide/material-end-of-life/" hreflang="zh" data-lang-link aria-current="true">简体中文</a></li>
+          <li role="none"><a role="menuitem" href="../../user-guide/migrating-from-properdocs/" hreflang="en" data-lang-link>English</a></li>
+          <li role="none"><a role="menuitem" href="../user-guide/migrating-from-properdocs/" hreflang="zh" data-lang-link aria-current="true">简体中文</a></li>
         </ul>
       </div>
       <button class="sumi-icon-btn sumi-theme-btn" type="button" data-sumi-theme aria-label="切换深色模式" title="切换深色模式"><svg class="sumi-icon sumi-when-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg><svg class="sumi-icon sumi-when-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg></button>
@@ -79,6 +87,7 @@
           <li><a href="#p-user-guide-choosing-a-docs-tool">如何选择文档工具</a></li>
           <li><a href="#p-user-guide-is-mkdocs-still-maintained">MkDocs 还在维护吗？</a></li>
           <li><a href="#p-user-guide-material-end-of-life">Material for MkDocs 停止维护</a></li>
+          <li><a href="#p-user-guide-migrating-from-properdocs">从 ProperDocs 迁移</a></li>
           <li><a href="#p-about-comparison">MkDocs 替代方案对比</a></li>
         </ol>
       </nav>
@@ -475,6 +484,239 @@ pip<span class="w"> </span>install<span class="w"> </span>--force-reinstall<span
 <li>MkDocs NG Material：<a href="https://material.mkdocs-ng.org/" rel="external">文档</a>和 <a href="https://pypi.org/project/mkdocs-ng-material/" rel="external">PyPI 页面</a>。</li>
 <li><a href="../about/comparison/">MkDocs 替代方案对比</a>比较了各个构建工具。</li>
 </ul></section>
+      <section class="sumi-print-section sumi-prose" id="p-user-guide-migrating-from-properdocs"><h1 id="p-user-guide-migrating-from-properdocs--migrating-from-properdocs">从 ProperDocs 迁移<a class="headerlink" href="#p-user-guide-migrating-from-properdocs--migrating-from-properdocs" title="Permanent link"></a></h1>
+<p>把 ProperDocs 站点迁到 MkDocs NG，以 <code>holidays</code> 库的文档为例。</p>
+<hr />
+<p><a href="https://properdocs.org/" rel="external">ProperDocs</a> 和 MkDocs NG 都是 MkDocs 1.6.1 的分支。ProperDocs 把包名、命令、配置文件和主题包都改名为 <code>properdocs</code>；MkDocs NG 保留了原来的名字：<code>mkdocs</code> 命令、<code>mkdocs.yml</code>、<code>import mkdocs</code> 和内置主题。所以从 ProperDocs 迁到 MkDocs NG，主要就是把这些改名改回来。Markdown、导航和插件都不用动。</p>
+<p>本页内容于 2026-12-21 核对。如有错误或过时之处，欢迎<a href="https://github.com/mkdocs-ng/mkdocs/issues" rel="external">提交 issue</a>。</p>
+<h2 id="p-user-guide-migrating-from-properdocs--side-by-side">对比<a class="headerlink" href="#p-user-guide-migrating-from-properdocs--side-by-side" title="Permanent link"></a></h2>
+<div class="sumi-table">
+<table>
+<thead>
+<tr>
+<th>&nbsp;</th>
+<th>ProperDocs</th>
+<th>MkDocs NG</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PyPI 包名</td>
+<td><code>properdocs</code></td>
+<td><code>mkdocs-ng</code></td>
+</tr>
+<tr>
+<td>命令</td>
+<td><code>properdocs</code></td>
+<td><code>mkdocs</code></td>
+</tr>
+<tr>
+<td>配置文件</td>
+<td><code>properdocs.yml</code>，找不到时读 <code>mkdocs.yml</code></td>
+<td><code>mkdocs.yml</code></td>
+</tr>
+<tr>
+<td><code>mkdocs</code> 和 <code>readthedocs</code> 主题</td>
+<td>单独的包：<code>properdocs-theme-mkdocs</code>、<code>properdocs-theme-readthedocs</code></td>
+<td>内置</td>
+</tr>
+<tr>
+<td>插件</td>
+<td>读取 <code>mkdocs.plugins</code> 和 <code>properdocs.plugins</code> 两种 entry point</td>
+<td>读取 <code>mkdocs.plugins</code> entry point</td>
+</tr>
+<tr>
+<td>Python</td>
+<td>3.9 及以上</td>
+<td>3.10 至 3.15</td>
+</tr>
+<tr>
+<td>发布</td>
+<td>3 个（1.6.5 至 1.6.7），都在 2026 年 3 月</td>
+<td>自 2026 年 4 月以来 12 个，最新为 1.12.0 (2026-12-11)</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>ProperDocs 的最新版本是 2026-03-20 的 1.6.7。它主分支上最近的一次提交是 2026-10-23。最近的三个 pull request（<a href="https://github.com/properdocs/properdocs/pull/84" rel="external">#84</a>、<a href="https://github.com/properdocs/properdocs/pull/86" rel="external">#86</a>、<a href="https://github.com/properdocs/properdocs/pull/87" rel="external">#87</a>）在 2026-10-22 到 2026-11-28 之间提交，都还没有合并。其中一些未合并的 pull request，在 MkDocs NG 里有对应的改动：</p>
+<div class="sumi-table">
+<table>
+<thead>
+<tr>
+<th>ProperDocs 的 pull request</th>
+<th>MkDocs NG</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/properdocs/properdocs/pull/46" rel="external">#46</a> 校验锚点链接时去掉 <code>#:~:text=</code></td>
+<td>1.11.0：带 <a href="https://developer.mozilla.org/zh-CN/docs/Web/URI/Reference/Fragment/Text_fragments" rel="external">text fragment</a> 的链接不再报告为锚点缺失</td>
+</tr>
+<tr>
+<td><a href="https://github.com/properdocs/properdocs/pull/59" rel="external">#59</a> 提供 <code>page.content_title</code> 属性</td>
+<td>1.8.0：<code>page.content_title</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/properdocs/properdocs/pull/60" rel="external">#60</a> 允许文档放在项目根目录</td>
+<td>1.11.0：<a href="https://mkdocs-ng.org/user-guide/configuration/#docs_dir" rel="external"><code>docs_dir: .</code></a>（英文）</td>
+</tr>
+<tr>
+<td><a href="https://github.com/properdocs/properdocs/pull/86" rel="external">#86</a> 为 Read the Docs 写自定义构建步骤</td>
+<td>不需要：Read the Docs 内置的 MkDocs 构建会运行 MkDocs NG，见<a href="#p-user-guide-migrating-from-properdocs--read-the-docs">下文</a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/properdocs/properdocs/pull/87" rel="external">#87</a> 允许表格不用 Bootstrap 样式</td>
+<td>1.12.1：<code>no-bootstrap-table</code> class</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="p-user-guide-migrating-from-properdocs--switch">切换<a class="headerlink" href="#p-user-guide-migrating-from-properdocs--switch" title="Permanent link"></a></h2>
+<ol>
+<li>
+<p><strong>换包。</strong> 在依赖列表里，把 <code>properdocs</code>、<code>properdocs-theme-mkdocs</code> 和 <code>properdocs-theme-readthedocs</code> 换成 <code>mkdocs-ng</code>：</p>
+<div class="highlight"><pre><span></span><code><span class="gd">-properdocs&gt;=1.6.6,&lt;2</span>
+<span class="gd">-properdocs-theme-readthedocs&gt;=1.6.5,&lt;2</span>
+<span class="gi">+mkdocs-ng&gt;=1.12,&lt;2</span>
+</code></pre></div>
+<p><code>mkdocs-gen-files</code>、<code>mkdocs-literate-nav</code>、<code>mkdocs-redirects</code> 等插件同时依赖 <code>properdocs</code> 和 <code>mkdocs</code>，所以这两个包可能还会留在环境里。这没有关系：<code>mkdocs</code> 命令运行的是 MkDocs NG，<a href="https://mkdocs-ng.org/user-guide/versioned-docs/" rel="external">mike</a>（英文）也会用 MkDocs NG 构建。检查一下：</p>
+<div class="highlight"><pre><span></span><code><span class="gp">$ </span>mkdocs<span class="w"> </span>--version
+<span class="go">mkdocs, version 1.12.0 from /path/to/site-packages/mkdocs_ng/mkdocs (Python 3.13)</span>
+</code></pre></div>
+</li>
+<li>
+<p><strong>把配置文件</strong> <code>properdocs.yml</code> <strong>改名为</strong> <code>mkdocs.yml</code>。如果想保留原来的名字，用 <code>-f</code> 指定，例如 <code>mkdocs build -f properdocs.yml</code>，MkDocs NG 照样能读。</p>
+</li>
+<li>
+<p><strong>把脚本、Makefile、CI 工作流和 <code>.readthedocs.yaml</code> 里的 <code>properdocs</code> 命令换成 <code>mkdocs</code></strong>：</p>
+<div class="highlight"><pre><span></span><code><span class="gd">-properdocs build -f .properdocs.yml</span>
+<span class="gi">+mkdocs build</span>
+</code></pre></div>
+</li>
+<li>
+<p><strong>改掉你自己代码里的 <code>properdocs</code> 名字</strong>（如果有的话）：</p>
+<ul>
+<li>hooks 和本地插件：<code>from properdocs...</code> 改成 <code>from mkdocs...</code>。从 PyPI 安装的插件不用改：支持 ProperDocs 的插件同时注册在 <code>mkdocs.plugins</code> 下，MkDocs NG 读的就是它。</li>
+<li>主题覆盖（<code>custom_dir</code>）：模板变量 <code>properdocs_version</code> 改成 <code>mkdocs_version</code>。</li>
+<li>针对内置主题写的 CSS 或 JavaScript：元素 id 和变量名与 MkDocs 1.6.1 相同，例如 <code>mkdocs-search-query</code>、<code>mkdocs_search_modal</code> 和 <code>mkdocs_page_name</code>，而不是 <code>properdocs-search-query</code>、<code>properdocs_search_modal</code> 和 <code>properdocs_page_name</code>。</li>
+</ul>
+</li>
+<li>
+<p><strong>用 <code>--strict</code> 构建</strong>，有变化的地方都会作为错误显示出来：</p>
+<div class="highlight"><pre><span></span><code>mkdocs<span class="w"> </span>build<span class="w"> </span>--strict
+</code></pre></div>
+</li>
+</ol>
+<p>想在改动任何东西之前先试一下 MkDocs NG，可以用 uv 在临时环境里跑一次，做法见 <a href="https://mkdocs-ng.org/user-guide/migrating/#try-it-first" rel="external">Switching to MkDocs NG</a>（英文）；如果配置文件叫 <code>properdocs.yml</code>，加上 <code>-f properdocs.yml</code>。</p>
+<h3 id="p-user-guide-migrating-from-properdocs--what-changes-in-the-built-site">构建出的站点有什么不同<a class="headerlink" href="#p-user-guide-migrating-from-properdocs--what-changes-in-the-built-site" title="Permanent link"></a></h3>
+<p>页面用同样的 Markdown 和同样的插件构建，内容相同。下面这些差别来自 MkDocs NG 本身：</p>
+<ul>
+<li>内置主题从你的站点加载 highlight.js，而不是从 CDN。</li>
+<li>指向其他网站的链接会带上 <a href="https://mkdocs-ng.org/user-guide/writing-your-docs/#external-links" rel="external"><code>rel="external"</code></a>（英文）。</li>
+<li><code>readthedocs</code> 主题的页脚写的是 “Built with MkDocs”，链接到 MkDocs NG。</li>
+<li>内置主题的元素 id 和 JavaScript 变量以 <code>mkdocs</code> 开头，见第 4 步。</li>
+</ul>
+<p>与 MkDocs 1.6.1 的其他差别，例如最低要求 Python 3.10，见 <a href="https://mkdocs-ng.org/user-guide/migrating/#what-changes" rel="external">Switching to MkDocs NG</a>（英文）。</p>
+<h2 id="p-user-guide-migrating-from-properdocs--read-the-docs">Read the Docs<a class="headerlink" href="#p-user-guide-migrating-from-properdocs--read-the-docs" title="Permanent link"></a></h2>
+<p>Read the Docs 内置的 MkDocs 构建（<code>.readthedocs.yaml</code> 里的 <code>mkdocs:</code>）运行的是 <code>mkdocs</code> 命令。把 <code>configuration</code> 改成改名后的文件：</p>
+<div class="highlight"><pre><span></span><code><span class="w"> </span>mkdocs:
+<span class="gd">-  configuration: .properdocs.yml</span>
+<span class="gi">+  configuration: mkdocs.yml</span>
+</code></pre></div>
+<p>装了 MkDocs NG，这个命令就是 MkDocs NG。用 ProperDocs 时，它并不是 ProperDocs，因为 <code>properdocs</code> 包没有 <code>mkdocs</code> 命令：如果 Read the Docs 或某个插件装了 MkDocs 1.6.1，构建用的就是 MkDocs 1.6.1。下面 <a href="#p-user-guide-migrating-from-properdocs--on-read-the-docs">holidays 的构建日志</a>就是这种情况。</p>
+<h2 id="p-user-guide-migrating-from-properdocs--example-the-holidays-library">案例：holidays 库<a class="headerlink" href="#p-user-guide-migrating-from-properdocs--example-the-holidays-library" title="Permanent link"></a></h2>
+<p><a href="https://github.com/vacanza/holidays" rel="external">holidays</a> 是一个提供各国家和市场节假日的 Python 库。它的<a href="https://holidays.readthedocs.io/" rel="external">文档</a>大约 300 页，使用 <code>readthedocs</code> 主题、<code>mkdocstrings</code>、<code>mkdocs-gen-files</code>、<code>mkdocs-literate-nav</code> 和 <code>markdown-include</code>，托管在 Read the Docs 上。它在 2026-12-13 合并的 <a href="https://github.com/vacanza/holidays/pull/4537" rel="external">pull request #4537</a> 里从 ProperDocs 迁到了 MkDocs NG。</p>
+<h3 id="p-user-guide-migrating-from-properdocs--what-the-pull-request-changed">这个 pull request 改了什么<a class="headerlink" href="#p-user-guide-migrating-from-properdocs--what-the-pull-request-changed" title="Permanent link"></a></h3>
+<p>8 个文件，新增 44 行、删除 44 行，其中 51 行在 <code>uv.lock</code> 里：</p>
+<div class="sumi-table">
+<table>
+<thead>
+<tr>
+<th>文件</th>
+<th>改动</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pyproject.toml</code></td>
+<td><code>properdocs</code> 和 <code>properdocs-theme-readthedocs</code> 换成 <code>mkdocs-ng&gt;=1.12,&lt;2</code></td>
+</tr>
+<tr>
+<td><code>.properdocs.yml</code></td>
+<td>改名为 <code>mkdocs.yml</code></td>
+</tr>
+<tr>
+<td><code>Makefile</code>、<code>make.cmd</code></td>
+<td><code>properdocs build -f .properdocs.yml</code> 改成 <code>mkdocs build</code>，<code>serve</code> 同理</td>
+</tr>
+<tr>
+<td><code>.readthedocs.yaml</code></td>
+<td><code>configuration: .properdocs.yml</code> 改成 <code>mkdocs.yml</code></td>
+</tr>
+<tr>
+<td><code>CONTRIBUTING.md</code>、一个文档脚本</td>
+<td>名字 ProperDocs 改成 MkDocs NG</td>
+</tr>
+<tr>
+<td><code>uv.lock</code></td>
+<td>加入 <code>mkdocs-ng</code>；去掉 <code>properdocs-theme-readthedocs</code> 和 <code>babel</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>这个 pull request 还顺带做了三处切换本身不需要的改动：一行给编辑器补全用的 <code>$schema</code> 注释，修正 <code>site_description</code>，以及给搜索插件设置 <code>min_search_length: 2</code>，让 <code>US</code> 这样的两字母国家代码也能搜到。</p>
+<h3 id="p-user-guide-migrating-from-properdocs--why-they-switched">他们为什么切换<a class="headerlink" href="#p-user-guide-migrating-from-properdocs--why-they-switched" title="Permanent link"></a></h3>
+<p>pull request 里的原话：</p>
+<blockquote>
+<ul>
+<li><strong>Active maintenance:</strong> ProperDocs has not released since <code>1.6.7</code> (March
+    2026), whereas MkDocs NG is actively maintained with ongoing Python 3.15,
+    security, and performance updates.</li>
+<li><strong>Drop-in ecosystem compatibility:</strong> Restores standard <code>mkdocs</code> CLI and
+    <code>mkdocs.yml</code> conventions, drops separate <code>properdocs-theme-readthedocs</code>
+    (and transitive <code>babel</code>) dependencies by using the built-in <code>readthedocs</code>
+    theme, and bundles <code>highlight.js</code> offline.</li>
+</ul>
+</blockquote>
+<p>大意是：ProperDocs 自 1.6.7（2026 年 3 月）以来没有新版本，而 MkDocs NG 持续维护，有 Python 3.15、安全和性能方面的更新；切换后恢复了标准的 <code>mkdocs</code> 命令和 <code>mkdocs.yml</code>，用内置的 <code>readthedocs</code> 主题去掉了 <code>properdocs-theme-readthedocs</code>（以及间接依赖的 <code>babel</code>），highlight.js 也随站点离线提供。</p>
+<h3 id="p-user-guide-migrating-from-properdocs--build-time">构建时间<a class="headerlink" href="#p-user-guide-migrating-from-properdocs--build-time" title="Permanent link"></a></h3>
+<p>pull request 里报告的 <code>make doc</code> 时间，预热一次后各跑 3 次，CPython 3.15.0b4：</p>
+<div class="sumi-table">
+<table>
+<thead>
+<tr>
+<th>环境</th>
+<th>ProperDocs 1.6.7</th>
+<th>MkDocs NG 1.12.0</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>WSL</td>
+<td>10.7 秒</td>
+<td>9.7 秒</td>
+</tr>
+<tr>
+<td>Windows</td>
+<td>11.1 秒</td>
+<td>10.7 秒</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>我们在一台 4 核 Linux 机器上用 Python 3.13 构建切换前的提交，预热一次后各跑 3 次取平均，两者都是 14.5 秒。大部分时间花在 <code>mkdocstrings</code> 上。</p>
+<h3 id="p-user-guide-migrating-from-properdocs--the-built-site">构建出的站点<a class="headerlink" href="#p-user-guide-migrating-from-properdocs--the-built-site" title="Permanent link"></a></h3>
+<p>我们把切换前的提交分别用 ProperDocs 1.6.7 和 MkDocs NG 1.12.0、用同一个配置文件构建，再比较输出。两边都是 306 个页面、4,939 条搜索索引，页面内容相同。差别就是<a href="#p-user-guide-migrating-from-properdocs--what-changes-in-the-built-site">构建出的站点有什么不同</a>里列出的那几项。</p>
+<h3 id="p-user-guide-migrating-from-properdocs--on-read-the-docs">在 Read the Docs 上<a class="headerlink" href="#p-user-guide-migrating-from-properdocs--on-read-the-docs" title="Permanent link"></a></h3>
+<p>切换前，Read the Docs 的<a href="https://app.readthedocs.org/projects/holidays/builds/36602510/" rel="external">构建日志</a>（2026-12-12）显示运行的命令是 <code>uv run --no-sync mkdocs build --config-file .properdocs.yml</code>，并且出现了 <code>mkdocs-gen-files</code> 和 <code>mkdocs-literate-nav</code> 在 MkDocs（而不是 ProperDocs）下运行时打印的警告：发布出去的站点其实是由 MkDocs 1.6.1 构建的，它是 <code>mkdocstrings</code>、<code>mkdocs-gen-files</code> 和 <code>mkdocs-literate-nav</code> 装进来的。切换后，同一条命令配上 <code>mkdocs.yml</code> 运行的是 MkDocs NG，<a href="https://app.readthedocs.org/projects/holidays/builds/36832123/" rel="external">构建日志</a>里也没有了这条警告。</p>
+<h2 id="p-user-guide-migrating-from-properdocs--switching-back">切换回去<a class="headerlink" href="#p-user-guide-migrating-from-properdocs--switching-back" title="Permanent link"></a></h2>
+<p>要切回去，把步骤反过来做：安装 <code>properdocs</code> 和站点用到的主题包，把 <code>mkdocs.yml</code> 改回 <code>properdocs.yml</code> 或者保持不变（ProperDocs 也读 <code>mkdocs.yml</code>），然后用 <code>properdocs</code> 命令代替 <code>mkdocs</code>。站点不需要别的改动，除非你开始用了 ProperDocs 没有的功能，例如 <a href="https://mkdocs-ng.org/user-guide/configuration/#llmstxt" rel="external"><code>llms_txt</code></a>（英文）插件或<a href="https://mkdocs-ng.org/user-guide/multi-language-sites/" rel="external">多语言站点</a>（英文）。</p>
+<h2 id="p-user-guide-migrating-from-properdocs--sources">来源<a class="headerlink" href="#p-user-guide-migrating-from-properdocs--sources" title="Permanent link"></a></h2>
+<ul>
+<li>ProperDocs：<a href="https://pypi.org/project/properdocs/#history" rel="external">发布历史</a>、<a href="https://github.com/properdocs/properdocs/commits/master/" rel="external">提交记录</a>、<a href="https://github.com/properdocs/properdocs/pulls" rel="external">pull request</a>、<a href="https://properdocs.org/about/release-notes/" rel="external">发布说明</a>，以及 1.6.7 的源代码。</li>
+<li>MkDocs NG：<a href="https://pypi.org/project/mkdocs-ng/#history" rel="external">发布历史</a>和<a href="https://mkdocs-ng.org/about/release-notes/" rel="external">发布说明</a>（英文）。</li>
+<li>holidays：<a href="https://github.com/vacanza/holidays/pull/4537" rel="external">pull request #4537</a> 和它的提交 <a href="https://github.com/vacanza/holidays/commit/00f6e96b99c09ad4b80f004bce0ccec8442f64b2" rel="external"><code>00f6e96</code></a>，以及切换<a href="https://app.readthedocs.org/projects/holidays/builds/36602510/" rel="external">前</a>和切换<a href="https://app.readthedocs.org/projects/holidays/builds/36832123/" rel="external">后</a>的 Read the Docs 构建日志。</li>
+</ul></section>
       <section class="sumi-print-section sumi-prose" id="p-about-comparison"><h1 id="p-about-comparison--mkdocs-alternatives-compared">MkDocs 替代方案对比<a class="headerlink" href="#p-about-comparison--mkdocs-alternatives-compared" title="Permanent link"></a></h1>
 <p>MkDocs NG、ProperDocs、Zensical 和上游 MkDocs 的并排比较。</p>
 <hr />
@@ -594,6 +836,7 @@ pip<span class="w"> </span>install<span class="w"> </span>--force-reinstall<span
 <p>ProperDocs 是 MkDocs 1.6 的分支，有自己的包名、命令和配置文件名。它能加载为
 MkDocs 编写的插件和主题，所以现有站点改用 <code>properdocs</code> 命令就能迁过去；它也会读取 <code>mkdocs.yml</code>。包括 <code>mkdocs-redirects</code>、<code>mkdocs-gen-files</code>、<code>mkdocs-literate-nav</code>、
 <code>mkdocs-section-index</code> 和 <code>mkdocs-rss-plugin</code> 在内的几个插件现在依赖 ProperDocs，用 <code>mkdocs</code> 命令运行时会打印一条建议改用它的警告。这些插件在 MkDocs NG 上照常工作，MkDocs NG 会关掉这条警告。</p>
+<p>把 ProperDocs 站点迁到 MkDocs NG 的步骤见<a href="../user-guide/migrating-from-properdocs/">从 ProperDocs 迁移</a>。</p>
 <h2 id="p-about-comparison--zensical">Zensical<a class="headerlink" href="#p-about-comparison--zensical" title="Permanent link"></a></h2>
 <p>Zensical 是 Material for MkDocs 背后的团队开发的新静态站点生成器；Material for
 MkDocs 已进入维护模式，关键修复持续到 2027-05-05。Zensical 读取现有的 <code>mkdocs.yml</code>，支持 Material for MkDocs 的配置。它不运行 MkDocs 插件：它原生重新实现了 35 个常用插件，其余插件的配置会被忽略。<code>gh-deploy</code>、<code>get-deps</code> 和 <code>hooks</code> 不受支持，模板使用 MiniJinja 而不是 Jinja。如果你的站点用 Material for MkDocs，并且只用它支持的插件，它很合适。</p>
@@ -820,6 +1063,7 @@ HTML。MkDocs 1.6.1 和 ProperDocs 会重新构建整个站点。</p>
       <ul>
         <li><a href="../user-guide/is-mkdocs-still-maintained/">MkDocs 还在维护吗？</a></li>
         <li><a href="../user-guide/material-end-of-life/">Material 停止维护</a></li>
+        <li><a href="../user-guide/migrating-from-properdocs/">从 ProperDocs 迁移</a></li>
         <li><a href="../about/comparison/">替代方案对比</a></li>
       </ul>
     </div>
@@ -893,7 +1137,7 @@ HTML。MkDocs 1.6.1 和 ProperDocs 会重新构建整个站点。</p>
       next: null,
       edit: null,
       nav: [],
-      alternate: [{"lang": "en", "link": "../user-guide/material-end-of-life/", "name": "English"}, {"lang": "zh", "link": "user-guide/material-end-of-life/", "name": "\u7b80\u4f53\u4e2d\u6587"}],
+      alternate: [{"lang": "en", "link": "../user-guide/migrating-from-properdocs/", "name": "English"}, {"lang": "zh", "link": "user-guide/migrating-from-properdocs/", "name": "\u7b80\u4f53\u4e2d\u6587"}],
       suggest: [],
       translations: [],
       t: {}

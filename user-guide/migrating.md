@@ -213,7 +213,8 @@ which reads `properdocs.yml` and falls back to `mkdocs.yml`. To switch, install
 MkDocs NG, rename `properdocs.yml` to `mkdocs.yml` if you have one, and run
 `mkdocs` instead of `properdocs`. Plugins that moved to ProperDocs, such as
 `mkdocs-redirects` and `mkdocs-gen-files`, keep working with MkDocs NG and are
-part of its compatibility tests.
+part of its compatibility tests. [Migrating from ProperDocs] has the full
+steps, with the docs of the `holidays` library as an example.
 
 ## Coming from MkDocs 2.0 pre-releases
 
@@ -250,3 +251,4 @@ plugin or a list of files in [`INHERIT`](configuration.md#configuration-inherita
 [sumi-migrate]: https://sumi.mkdocs-ng.org/docs/start/migrate/
 [ng-material]: https://material.mkdocs-ng.org/
 [Material for MkDocs End of Life]: material-end-of-life.md
+[Migrating from ProperDocs]: migrating-from-properdocs.md

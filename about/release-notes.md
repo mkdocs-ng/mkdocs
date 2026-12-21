@@ -53,6 +53,7 @@ Who maintains MkDocs NG and what happens if they step away is described in
 ### Documentation
 
 * [Deploying your docs](../user-guide/deploying-your-docs.md#read-the-docs): Read the Docs' built-in MkDocs build runs MkDocs NG with no custom build steps. [#225](https://github.com/mkdocs-ng/mkdocs/issues/225)
+* New page [Migrating from ProperDocs](../user-guide/migrating-from-properdocs.md): the steps to move a ProperDocs site to MkDocs NG, with the docs of the `holidays` library as an example. [#227](https://github.com/mkdocs-ng/mkdocs/issues/227)
 
 ## Version 1.12.0 (2026-12-11)
 

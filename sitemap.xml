@@ -126,6 +126,11 @@
     </url>
     
     <url>
+         <loc>https://mkdocs-ng.org/user-guide/migrating-from-properdocs/</loc>
+         <lastmod>2026-12-21</lastmod>
+    </url>
+    
+    <url>
          <loc>https://mkdocs-ng.org/user-guide/migrating/</loc>
          <lastmod>2026-12-21</lastmod>
     </url>

@@ -43,6 +43,9 @@
 }
 [data-style="paper"] .sumi-prose { font-family: var(--sumi-font-serif); font-size: 18px; line-height: 1.72; font-feature-settings: "kern", "onum", "pnum"; }
 [data-style="paper"] .sumi-prose :is(h1, h2, h3, h4, h5, h6) { font-family: var(--sumi-font-serif); font-weight: 600; letter-spacing: -0.006em; }
+/* The blog's lists set their titles in the serif too, like the posts they lead to. */
+[data-style="paper"] :is(.sumi-post-title, .sumi-land-post-title, .sumi-archive-list a, .sumi-archive-year h2) { font-family: var(--sumi-font-serif); font-weight: 600; letter-spacing: -0.006em; }
+[data-style="paper"] :is(.sumi-post-excerpt, .sumi-land-post-excerpt) { font-family: var(--sumi-font-serif); font-size: 16.5px; }
 [data-style="paper"] .sumi-prose h1 { font-size: 2.5rem; font-weight: 600; letter-spacing: -0.014em; line-height: 1.16; }
 [data-style="paper"] .sumi-prose h2 { margin-top: 2.2em; font-size: 1.6rem; }
 [data-style="paper"] .sumi-prose h3 { font-size: 1.28rem; }

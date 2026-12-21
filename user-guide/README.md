@@ -13,6 +13,7 @@ bar at the top of the page to move through the documentation in order.
 - [Choosing a Documentation Tool](choosing-a-docs-tool.md)
 - [Is MkDocs Still Maintained?](is-mkdocs-still-maintained.md)
 - [Switching to MkDocs NG](migrating.md)
+- [Migrating from ProperDocs](migrating-from-properdocs.md)
 - [Material for MkDocs End of Life](material-end-of-life.md)
 - [Writing Your Docs](writing-your-docs.md)
 - [Choosing Your Theme](choosing-your-theme.md)
