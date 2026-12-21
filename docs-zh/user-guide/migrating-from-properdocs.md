@@ -22,7 +22,7 @@ PyPI 包名 | `properdocs` | `mkdocs-ng`
 `mkdocs` 和 `readthedocs` 主题 | 单独的包：`properdocs-theme-mkdocs`、`properdocs-theme-readthedocs` | 内置
 插件 | 读取 `mkdocs.plugins` 和 `properdocs.plugins` 两种 entry point | 读取 `mkdocs.plugins` entry point
 Python | 3.9 及以上 | 3.10 至 3.15
-发布 | 3 个（1.6.5 至 1.6.7），都在 2026 年 3 月 | 自 2026 年 4 月以来 <!-- release-count --> 个，最新一个发布于 <!-- latest-release-date -->
+发布 | 3 个（1.6.5 至 1.6.7），都在 2026 年 3 月 | 自 2026 年 4 月以来 <!-- release-count --> 个，最新为 <!-- latest-release -->
 
 ProperDocs 的最新版本是 2026-03-20 的 1.6.7。它主分支上最近的一次提交是 2026-10-23。最近的三个 pull request（[#84]、[#86]、[#87]）在 2026-10-22 到 2026-11-28 之间提交，都还没有合并。其中一些未合并的 pull request，在 MkDocs NG 里有对应的改动：
 
@@ -120,13 +120,13 @@ Read the Docs 内置的 MkDocs 构建（`.readthedocs.yaml` 里的 `mkdocs:`）�
 
 pull request 里的原话：
 
-> - **Active maintenance:** ProperDocs has not released since `1.6.7` (March
->   2026), whereas MkDocs NG is actively maintained with ongoing Python 3.15,
->   security, and performance updates.
-> - **Drop-in ecosystem compatibility:** Restores standard `mkdocs` CLI and
->   `mkdocs.yml` conventions, drops separate `properdocs-theme-readthedocs`
->   (and transitive `babel`) dependencies by using the built-in `readthedocs`
->   theme, and bundles `highlight.js` offline.
+> *   **Active maintenance:** ProperDocs has not released since `1.6.7` (March
+>     2026), whereas MkDocs NG is actively maintained with ongoing Python 3.15,
+>     security, and performance updates.
+> *   **Drop-in ecosystem compatibility:** Restores standard `mkdocs` CLI and
+>     `mkdocs.yml` conventions, drops separate `properdocs-theme-readthedocs`
+>     (and transitive `babel`) dependencies by using the built-in `readthedocs`
+>     theme, and bundles `highlight.js` offline.
 
 大意是：ProperDocs 自 1.6.7（2026 年 3 月）以来没有新版本，而 MkDocs NG 持续维护，有 Python 3.15、安全和性能方面的更新；切换后恢复了标准的 `mkdocs` 命令和 `mkdocs.yml`，用内置的 `readthedocs` 主题去掉了 `properdocs-theme-readthedocs`（以及间接依赖的 `babel`），highlight.js 也随站点离线提供。
 

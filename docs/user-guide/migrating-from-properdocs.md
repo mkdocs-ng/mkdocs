@@ -29,13 +29,12 @@ Configuration file | `properdocs.yml`, falls back to `mkdocs.yml` | `mkdocs.yml`
 `mkdocs` and `readthedocs` themes | Separate packages: `properdocs-theme-mkdocs`, `properdocs-theme-readthedocs` | Included
 Plugins | `mkdocs.plugins` and `properdocs.plugins` entry points | `mkdocs.plugins` entry points
 Python | 3.9 or newer | 3.10 to 3.15
-Releases | 3 (1.6.5 to 1.6.7), all in March 2026 | <!-- release-count --> since April 2026, the latest on <!-- latest-release-date -->
+Releases | 3 (1.6.5 to 1.6.7), all in March 2026 | <!-- release-count --> since April 2026, the latest <!-- latest-release -->
 
 ProperDocs' latest release is 1.6.7, from 2026-03-20. The latest commit on
 its main branch is from 2026-10-23. Its three most recent pull requests
 ([#84], [#86], [#87]), opened between 2026-10-22 and 2026-11-28, have not been
-merged. Some of its open pull requests
-have counterparts in MkDocs NG:
+merged. Some of its open pull requests have counterparts in MkDocs NG:
 
 ProperDocs pull request | In MkDocs NG
 --- | ---
@@ -168,13 +167,13 @@ such as `US` are found.
 
 In the words of the pull request:
 
-> - **Active maintenance:** ProperDocs has not released since `1.6.7` (March
->   2026), whereas MkDocs NG is actively maintained with ongoing Python 3.15,
->   security, and performance updates.
-> - **Drop-in ecosystem compatibility:** Restores standard `mkdocs` CLI and
->   `mkdocs.yml` conventions, drops separate `properdocs-theme-readthedocs`
->   (and transitive `babel`) dependencies by using the built-in `readthedocs`
->   theme, and bundles `highlight.js` offline.
+> *   **Active maintenance:** ProperDocs has not released since `1.6.7` (March
+>     2026), whereas MkDocs NG is actively maintained with ongoing Python 3.15,
+>     security, and performance updates.
+> *   **Drop-in ecosystem compatibility:** Restores standard `mkdocs` CLI and
+>     `mkdocs.yml` conventions, drops separate `properdocs-theme-readthedocs`
+>     (and transitive `babel`) dependencies by using the built-in `readthedocs`
+>     theme, and bundles `highlight.js` offline.
 
 ### Build time
 
@@ -203,8 +202,9 @@ pages' content is the same. The differences are those listed in
 Before the switch, the Read the Docs [build log][rtd-before] (2026-12-12)
 shows the command `uv run --no-sync mkdocs build --config-file .properdocs.yml`
 and the warning that `mkdocs-gen-files` and `mkdocs-literate-nav` print
-when they run under MkDocs rather than ProperDocs: the published site was built by MkDocs 1.6.1, which
-`mkdocstrings`, `mkdocs-gen-files` and `mkdocs-literate-nav` install. After
+when they run under MkDocs rather than ProperDocs: the published site was
+built by MkDocs 1.6.1, which `mkdocstrings`, `mkdocs-gen-files` and
+`mkdocs-literate-nav` install. After
 the switch, the same command with `mkdocs.yml` runs MkDocs NG, and the
 [build log][rtd-after] shows no warning.
 
