@@ -104,6 +104,13 @@ languages:
             - {text: Governance, link: "https://mkdocs-ng.org/about/governance/"}
             - {text: License, link: "https://mkdocs-ng.org/about/license/"}
 
+extra:
+  # Cloudflare Web Analytics: cookie-free visitor counts, one token for all
+  # mkdocs-ng.org sites (the token is public, it ships in every page).
+  analytics:
+    provider: cloudflare
+    token: 51ef30e581694b68b5a0b86aa1560383
+
 extra_css:
   - css/extra.css
 
