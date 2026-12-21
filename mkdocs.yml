@@ -26,6 +26,7 @@ theme:
     - title: Switching
       links:
         - {text: From MkDocs 1.x, link: user-guide/migrating/}
+        - {text: From ProperDocs, link: user-guide/migrating-from-properdocs/}
         - {text: Material end of life, link: user-guide/material-end-of-life/}
         - {text: "Is MkDocs still maintained?", link: user-guide/is-mkdocs-still-maintained/}
         - {text: Alternatives compared, link: about/comparison/}
@@ -79,6 +80,7 @@ languages:
       - 如何选择文档工具: user-guide/choosing-a-docs-tool.md
       - MkDocs 还在维护吗？: user-guide/is-mkdocs-still-maintained.md
       - Material for MkDocs 停止维护: user-guide/material-end-of-life.md
+      - 从 ProperDocs 迁移: user-guide/migrating-from-properdocs.md
       - MkDocs 替代方案对比: about/comparison.md
     theme:
       footer_links:
@@ -91,6 +93,7 @@ languages:
           links:
             - {text: MkDocs 还在维护吗？, link: user-guide/is-mkdocs-still-maintained/}
             - {text: Material 停止维护, link: user-guide/material-end-of-life/}
+            - {text: 从 ProperDocs 迁移, link: user-guide/migrating-from-properdocs/}
             - {text: 替代方案对比, link: about/comparison/}
         - title: 生态
           links:
