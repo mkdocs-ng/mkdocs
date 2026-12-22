@@ -58,6 +58,7 @@ A security fix for `mkdocs serve`, which also starts faster on large sites.
 ### Performance
 
 * `mkdocs serve` converts the Markdown of its first build in several processes, as `mkdocs build` does, and keeps the results for the rebuilds. A 3,000-page site is ready in 22 s instead of 40 s on 4 cores. `-j 1` turns it off. #231
+* `mkdocs serve` reuses the HTML of unchanged pages on multi-language sites too: it rendered every page again on each rebuild. #231
 
 ## Version 1.12.1 (2026-12-22)
 

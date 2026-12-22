@@ -285,6 +285,17 @@ def _stable(value: Any) -> Any:
         return ("config", [(k, _stable(v)) for k, v in value.items()])
     if isinstance(value, (datetime.date, datetime.time)):
         return ("datetime", value.isoformat())
+    if dataclasses.is_dataclass(value) and not isinstance(value, type):
+        # Such as a language of a multi-language site.
+        return (
+            "dataclass",
+            type(value).__module__,
+            type(value).__qualname__,
+            [
+                (f.name, _stable(getattr(value, f.name)))
+                for f in dataclasses.fields(value)
+            ],
+        )
     if type(value).__name__ == "Locale" and type(value).__module__ in (
         "babel.core",
         "mkdocs.utils.babel_stub",
