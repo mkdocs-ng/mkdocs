@@ -13,7 +13,7 @@ MkDocs NG、ProperDocs、Zensical 和上游 MkDocs 的并排比较。
 &nbsp; | MkDocs NG | MkDocs 1.6 | MkDocs 2.0 预发布版 | ProperDocs | Zensical
 --- | --- | --- | --- | --- | ---
 是什么 | 持续维护的 MkDocs 1.x 分支 | 上游最后一个 1.x 版本 | 上游的重写 | MkDocs 1.6 的分支 | Material for MkDocs 团队开发的新生成器
-最新版本 | 1.12.0 (2026-12-11) | 1.6.1 (2024-08-30) | 2.0.dev6 (2026-09-15) | 1.6.7 (2026-03-20) | 0.1.6 (2026-12-08)
+最新版本 | 1.12.1 (2026-12-22) | 1.6.1 (2024-08-30) | 2.0.dev6 (2026-09-15) | 1.6.7 (2026-03-20) | 0.1.6 (2026-12-08)
 PyPI 包 | `mkdocs-ng` | `mkdocs` | `mkdocs`（`--pre`） | `properdocs` | `zensical`
 命令 | `mkdocs` | `mkdocs` | `mkdocs` | `properdocs` | `zensical`
 配置 | `mkdocs.yml` | `mkdocs.yml` | 无；存在 `mkdocs.yml` 时拒绝运行 | `properdocs.yml`，找不到时读 `mkdocs.yml` | `mkdocs.yml` 或 `zensical.toml`

@@ -21,7 +21,7 @@ Docusaurus | Node.js、React | Markdown 和 MDX | 无 | Docusaurus 插件 | 插�
 Starlight | Node.js、Astro | Markdown、MDX 和 Markdoc | 无 | Starlight 插件 | 插件
 VitePress | Node.js、Vue | Markdown | 无 | Vite 插件 | 插件
 
-核对的版本：MkDocs NG 1.12.0 (2026-12-11)、Sphinx 9.2.0 (2026-10-21)、Zensical 0.1.6 (2026-12-08)、Docusaurus 3.10.2、Starlight 0.43.3 和 VitePress 1.6.4。Zensical 重新实现了 mkdocstrings 和它支持的其他插件，而不是运行 MkDocs 版本的插件。
+核对的版本：MkDocs NG 1.12.1 (2026-12-22)、Sphinx 9.2.0 (2026-10-21)、Zensical 0.1.6 (2026-12-08)、Docusaurus 3.10.2、Starlight 0.43.3 和 VitePress 1.6.4。Zensical 重新实现了 mkdocstrings 和它支持的其他插件，而不是运行 MkDocs 版本的插件。
 
 ## 我该用哪一个？ {#which-one-should-i-use}
 
@@ -50,7 +50,7 @@ VitePress | Node.js、Vue | Markdown | 无 | Vite 插件 | 插件
     Markdown 副本，mkdocstrings 生成的 API 页面也会一并转换；见
     [Docs for AI Agents](https://mkdocs-ng.org/user-guide/docs-for-ai-agents/)（英文）。
 *   **只用 Python。** CI 里不需要 Node.js 工具链，构建包和构建文档用同一个环境。
-*   **持续维护。** 自 2026 年 4 月以来发布了 12 个版本，MkDocs NG 1.x
+*   **持续维护。** 自 2026 年 4 月以来发布了 13 个版本，MkDocs NG 1.x
     会持续得到 bug、安全和兼容性修复；见
     [Versioning and support](https://mkdocs-ng.org/about/release-notes/#versioning-and-support)（英文）。
 

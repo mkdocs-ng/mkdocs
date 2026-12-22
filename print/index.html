@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Write Markdown. Ship docs. The maintained MkDocs that keeps your plugins working."><meta name="author" content="MkDocs NG Team">
   <link rel="icon" href="../img/favicon.svg">
-  <meta name="generator" content="mkdocs-1.12.0, sumi">
+  <meta name="generator" content="mkdocs-1.12.1, sumi">
   <meta name="theme-color" content="#f8f7f4"><title>Printable edition · MkDocs NG</title>
   <script>
     (function () {
@@ -84,7 +84,7 @@
         <div class="sumi-print-actions"><button class="sumi-btn sumi-btn--primary" type="button" data-sumi-print><svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg>Print</button></div>
         <h1>MkDocs NG</h1>
         <p class="sumi-print-lead">Write Markdown. Ship docs. The maintained MkDocs that keeps your plugins working.</p>
-        <p class="sumi-print-date">December 21, 2026</p>
+        <p class="sumi-print-date">December 22, 2026</p>
       </header>
       <nav class="sumi-print-toc">
         <h2>Contents</h2>
@@ -540,7 +540,7 @@ here is wrong or out of date, please <a href="https://github.com/mkdocs-ng/mkdoc
 </tbody>
 </table>
 </div>
-<p>Versions checked: MkDocs NG 1.12.0 (2026-12-11), Sphinx 9.2.0
+<p>Versions checked: MkDocs NG 1.12.1 (2026-12-22), Sphinx 9.2.0
 (2026-10-21), Zensical 0.1.6 (2026-12-08), Docusaurus 3.10.2, Starlight
 0.43.3 and VitePress 1.6.4. Zensical reimplements mkdocstrings and its
 other supported plugins instead of running the MkDocs ones.</p>
@@ -584,7 +584,7 @@ other supported plugins instead of running the MkDocs ones.</p>
     pages converted too; see <a href="../user-guide/docs-for-ai-agents/">Docs for AI Agents</a>.</li>
 <li><strong>Python only.</strong> No Node.js toolchain in CI, and the same environment
     builds your package and your docs.</li>
-<li><strong>Maintained.</strong> 12 releases since April 2026, and
+<li><strong>Maintained.</strong> 13 releases since April 2026, and
     MkDocs NG 1.x keeps getting bug, security and compatibility fixes; see
     <a href="../about/release-notes/#versioning-and-support">Versioning and support</a>.</li>
 </ul>
@@ -710,7 +710,7 @@ after that date.</p>
 <td><a href="#p-user-guide-is-mkdocs-still-maintained--what-is-mkdocs-ng">MkDocs NG</a></td>
 <td>Maintained fork of MkDocs 1.x, same <code>mkdocs</code> command</td>
 <td>Yes</td>
-<td>1.12.0 (2026-12-11)</td>
+<td>1.12.1 (2026-12-22)</td>
 </tr>
 <tr>
 <td><a href="https://properdocs.org/" rel="external">ProperDocs</a></td>
@@ -747,8 +747,8 @@ the plugin and theme APIs, so switching is a package change:</p>
     included, with no extra theme package to install.</li>
 <li><strong>Your plugins keep working.</strong> Every change is tested by building sites
     with around 30 popular plugins, themes and Markdown extensions.</li>
-<li><strong>Regular releases.</strong> 12 releases since April 2026,
-    the latest on 2026-12-11; see the
+<li><strong>Regular releases.</strong> 13 releases since April 2026,
+    the latest on 2026-12-22; see the
     <a href="../about/release-notes/">release notes</a>.</li>
 <li><strong>Long-term maintenance.</strong> MkDocs NG 1.x keeps getting bug, security
     and compatibility fixes, with no end date planned; see
@@ -1028,7 +1028,7 @@ out of date, please <a href="https://github.com/mkdocs-ng/mkdocs/issues" rel="ex
 <tr>
 <td>Releases</td>
 <td>3 (1.6.5 to 1.6.7), all in March 2026</td>
-<td>12 since April 2026, the latest 1.12.0 (2026-12-11)</td>
+<td>13 since April 2026, the latest 1.12.1 (2026-12-22)</td>
 </tr>
 </tbody>
 </table>
@@ -1077,14 +1077,14 @@ merged. Some of its open pull requests have counterparts in MkDocs NG:</p>
     <code>mkdocs-ng</code>:</p>
 <div class="highlight"><pre><span></span><code><span class="gd">-properdocs&gt;=1.6.6,&lt;2</span>
 <span class="gd">-properdocs-theme-readthedocs&gt;=1.6.5,&lt;2</span>
-<span class="gi">+mkdocs-ng&gt;=1.12,&lt;2</span>
+<span class="gi">+mkdocs-ng&gt;=1.12.1,&lt;2</span>
 </code></pre></div>
 <p>Some plugins, such as <code>mkdocs-gen-files</code>, <code>mkdocs-literate-nav</code> and
 <code>mkdocs-redirects</code>, depend on both <code>properdocs</code> and <code>mkdocs</code>, so both may
 stay installed. That is fine: the <code>mkdocs</code> command runs MkDocs NG, and
 <a href="../user-guide/versioned-docs/">mike</a> builds with MkDocs NG too. Check it:</p>
 <div class="highlight"><pre><span></span><code><span class="gp">$ </span>mkdocs<span class="w"> </span>--version
-<span class="go">mkdocs, version 1.12.0 from /path/to/site-packages/mkdocs_ng/mkdocs (Python 3.13)</span>
+<span class="go">mkdocs, version 1.12.1 from /path/to/site-packages/mkdocs_ng/mkdocs (Python 3.13)</span>
 </code></pre></div>
 </li>
 <li>
@@ -1171,7 +1171,7 @@ merged on 2026-12-13.</p>
 <tbody>
 <tr>
 <td><code>pyproject.toml</code></td>
-<td><code>properdocs</code> and <code>properdocs-theme-readthedocs</code> replaced with <code>mkdocs-ng&gt;=1.12,&lt;2</code></td>
+<td><code>properdocs</code> and <code>properdocs-theme-readthedocs</code> replaced with <code>mkdocs-ng&gt;=1.12.1,&lt;2</code></td>
 </tr>
 <tr>
 <td><code>.properdocs.yml</code></td>
@@ -11072,7 +11072,7 @@ default if it has one.</p>
 </code></pre></div>
 <p>You can determine your currently installed version using <code>mkdocs --version</code>:</p>
 <div class="highlight"><pre><span></span><code><span class="gp">$ </span>mkdocs<span class="w"> </span>--version
-<span class="go">mkdocs, version 1.12.0 from /path/to/mkdocs (Python 3.12)</span>
+<span class="go">mkdocs, version 1.12.1 from /path/to/mkdocs (Python 3.12)</span>
 </code></pre></div>
 <h2 id="p-about-release-notes--versioning-and-support">Versioning and support<a class="headerlink" href="#p-about-release-notes--versioning-and-support" title="Permanent link"></a></h2>
 <p>From version 1.10 on, MkDocs NG follows these rules, so that you can upgrade
@@ -11098,7 +11098,8 @@ without checking every plugin first:</p>
 </ul>
 <p>Who maintains MkDocs NG and what happens if they step away is described in
 <a href="../about/governance/">Governance</a>.</p>
-<h2 id="p-about-release-notes--version-1121-2026-xx-xx">Version 1.12.1 (2026-xx-xx)<a class="headerlink" href="#p-about-release-notes--version-1121-2026-xx-xx" title="Permanent link"></a></h2>
+<h2 id="p-about-release-notes--version-1121-2026-12-22">Version 1.12.1 (2026-12-22)<a class="headerlink" href="#p-about-release-notes--version-1121-2026-12-22" title="Permanent link"></a></h2>
+<p>A fix release for the built-in themes: the <code>readthedocs</code> sidebar shows every top-level heading of a page, and <code>mkdocs</code> theme tables can opt out of Bootstrap styling.</p>
 <h3 id="p-about-release-notes--fixed">Fixed<a class="headerlink" href="#p-about-release-notes--fixed" title="Permanent link"></a></h3>
 <ul>
 <li>On a page with several top-level headings, the <code>readthedocs</code> theme's sidebar lists all of them with their sections, not only the sections under the first one. A page with one title heading looks the same as before. <a href="https://github.com/mkdocs-ng/mkdocs/issues/225" rel="external">#225</a></li>
@@ -13886,7 +13887,7 @@ If something here is wrong or out of date, please
 </tr>
 <tr>
 <td>Latest release</td>
-<td>1.12.0 (2026-12-11)</td>
+<td>1.12.1 (2026-12-22)</td>
 <td>1.6.1 (2024-08-30)</td>
 <td>2.0.dev6 (2026-09-15)</td>
 <td>1.6.7 (2026-03-20)</td>

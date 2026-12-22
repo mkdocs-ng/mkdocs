@@ -58,7 +58,7 @@ For an existing MkDocs site, these are the ways forward:
 
 Project | What it is | Runs MkDocs plugins | Latest release
 --- | --- | --- | ---
-[MkDocs NG](#what-is-mkdocs-ng) | Maintained fork of MkDocs 1.x, same `mkdocs` command | Yes | 1.12.0 (2026-12-11)
+[MkDocs NG](#what-is-mkdocs-ng) | Maintained fork of MkDocs 1.x, same `mkdocs` command | Yes | 1.12.1 (2026-12-22)
 [ProperDocs] | Fork of MkDocs 1.6, with its own `properdocs` command | Yes | 1.6.7 (2026-03-20)
 [Zensical] | New generator from the team behind Material for MkDocs | No; reimplements 35 popular plugins | 0.1.6 (2026-12-08)
 MkDocs 1.6.1 | The last upstream 1.x release | Yes | 1.6.1 (2024-08-30)
@@ -81,8 +81,8 @@ pip install mkdocs-ng
     included, with no extra theme package to install.
 *   **Your plugins keep working.** Every change is tested by building sites
     with around 30 popular plugins, themes and Markdown extensions.
-*   **Regular releases.** 12 releases since April 2026,
-    the latest on 2026-12-11; see the
+*   **Regular releases.** 13 releases since April 2026,
+    the latest on 2026-12-22; see the
     [release notes](../about/release-notes.md).
 *   **Long-term maintenance.** MkDocs NG 1.x keeps getting bug, security
     and compatibility fixes, with no end date planned; see

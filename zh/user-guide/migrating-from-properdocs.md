@@ -18,7 +18,7 @@ PyPI 包名 | `properdocs` | `mkdocs-ng`
 `mkdocs` 和 `readthedocs` 主题 | 单独的包：`properdocs-theme-mkdocs`、`properdocs-theme-readthedocs` | 内置
 插件 | 读取 `mkdocs.plugins` 和 `properdocs.plugins` 两种 entry point | 读取 `mkdocs.plugins` entry point
 Python | 3.9 及以上 | 3.10 至 3.15
-发布 | 3 个（1.6.5 至 1.6.7），都在 2026 年 3 月 | 自 2026 年 4 月以来 12 个，最新为 1.12.0 (2026-12-11)
+发布 | 3 个（1.6.5 至 1.6.7），都在 2026 年 3 月 | 自 2026 年 4 月以来 13 个，最新为 1.12.1 (2026-12-22)
 
 ProperDocs 的最新版本是 2026-03-20 的 1.6.7。它主分支上最近的一次提交是 2026-10-23。最近的三个 pull request（[#84]、[#86]、[#87]）在 2026-10-22 到 2026-11-28 之间提交，都还没有合并。其中一些未合并的 pull request，在 MkDocs NG 里有对应的改动：
 

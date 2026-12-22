@@ -42,7 +42,7 @@ MkDocs NG Material 会在那之后继续维护 `material` 主题。
 
 项目 | 是什么 | 能运行 MkDocs 插件 | 最新版本
 --- | --- | --- | ---
-[MkDocs NG](#what-is-mkdocs-ng) | 持续维护的 MkDocs 1.x 分支，仍用 `mkdocs` 命令 | 能 | 1.12.0 (2026-12-11)
+[MkDocs NG](#what-is-mkdocs-ng) | 持续维护的 MkDocs 1.x 分支，仍用 `mkdocs` 命令 | 能 | 1.12.1 (2026-12-22)
 [ProperDocs] | MkDocs 1.6 的分支，使用自己的 `properdocs` 命令 | 能 | 1.6.7 (2026-03-20)
 [Zensical] | Material for MkDocs 团队开发的新生成器 | 不能；重新实现了 35 个常用插件 | 0.1.6 (2026-12-08)
 MkDocs 1.6.1 | 上游最后一个 1.x 版本 | 能 | 1.6.1 (2024-08-30)
@@ -61,7 +61,7 @@ pip install mkdocs-ng
 *   **直接替换 1.6.1。** MkDocs NG 1.7 及以后的版本延续 1.6.1 这条线，内置的
     `mkdocs` 和 `readthedocs` 主题也都包含在内，不用另装主题包。
 *   **插件照常可用。** 每次改动都会用约 30 个常用插件、主题和 Markdown 扩展实际构建站点来测试。
-*   **定期发布。** 自 2026 年 4 月以来发布了 12 个版本，最新一个发布于 2026-12-11，见[发布说明](https://mkdocs-ng.org/about/release-notes/)（英文）。
+*   **定期发布。** 自 2026 年 4 月以来发布了 13 个版本，最新一个发布于 2026-12-22，见[发布说明](https://mkdocs-ng.org/about/release-notes/)（英文）。
 *   **长期维护。** MkDocs NG 1.x 会持续得到 bug、安全和兼容性修复，没有计划中的终止日期，见 [Versioning and support](https://mkdocs-ng.org/about/release-notes/#versioning-and-support)（英文）。
 *   **支持新版 Python。** 支持 Python 3.10 至 3.15。
 *   **公开的治理方式。** 谁在维护、如何做决定、维护者离开时怎么办，都写在

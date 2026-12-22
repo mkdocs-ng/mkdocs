@@ -26,7 +26,7 @@ Docusaurus | Node.js, React | Markdown, MDX | No | Docusaurus plugins | Plugin
 Starlight | Node.js, Astro | Markdown, MDX, Markdoc | No | Starlight plugins | Plugin
 VitePress | Node.js, Vue | Markdown | No | Vite plugins | Plugin
 
-Versions checked: MkDocs NG 1.12.0 (2026-12-11), Sphinx 9.2.0
+Versions checked: MkDocs NG 1.12.1 (2026-12-22), Sphinx 9.2.0
 (2026-10-21), Zensical 0.1.6 (2026-12-08), Docusaurus 3.10.2, Starlight
 0.43.3 and VitePress 1.6.4. Zensical reimplements mkdocstrings and its
 other supported plugins instead of running the MkDocs ones.
@@ -71,7 +71,7 @@ other supported plugins instead of running the MkDocs ones.
     pages converted too; see [Docs for AI Agents](docs-for-ai-agents.md).
 *   **Python only.** No Node.js toolchain in CI, and the same environment
     builds your package and your docs.
-*   **Maintained.** 12 releases since April 2026, and
+*   **Maintained.** 13 releases since April 2026, and
     MkDocs NG 1.x keeps getting bug, security and compatibility fixes; see
     [Versioning and support](../about/release-notes.md#versioning-and-support).
 

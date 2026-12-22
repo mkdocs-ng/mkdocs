@@ -25,7 +25,7 @@ Configuration file | `properdocs.yml`, falls back to `mkdocs.yml` | `mkdocs.yml`
 `mkdocs` and `readthedocs` themes | Separate packages: `properdocs-theme-mkdocs`, `properdocs-theme-readthedocs` | Included
 Plugins | `mkdocs.plugins` and `properdocs.plugins` entry points | `mkdocs.plugins` entry points
 Python | 3.9 or newer | 3.10 to 3.15
-Releases | 3 (1.6.5 to 1.6.7), all in March 2026 | 12 since April 2026, the latest 1.12.0 (2026-12-11)
+Releases | 3 (1.6.5 to 1.6.7), all in March 2026 | 13 since April 2026, the latest 1.12.1 (2026-12-22)
 
 ProperDocs' latest release is 1.6.7, from 2026-03-20. The latest commit on
 its main branch is from 2026-10-23. Its three most recent pull requests
@@ -49,7 +49,7 @@ ProperDocs pull request | In MkDocs NG
     ```diff
     -properdocs>=1.6.6,<2
     -properdocs-theme-readthedocs>=1.6.5,<2
-    +mkdocs-ng>=1.12,<2
+    +mkdocs-ng>=1.12.1,<2
     ```
 
     Some plugins, such as `mkdocs-gen-files`, `mkdocs-literate-nav` and
@@ -59,7 +59,7 @@ ProperDocs pull request | In MkDocs NG
 
     ```console
     $ mkdocs --version
-    mkdocs, version 1.12.0 from /path/to/site-packages/mkdocs_ng/mkdocs (Python 3.13)
+    mkdocs, version 1.12.1 from /path/to/site-packages/mkdocs_ng/mkdocs (Python 3.13)
     ```
 
 2.  **Rename the configuration file** from `properdocs.yml` to `mkdocs.yml`.
@@ -147,7 +147,7 @@ merged on 2026-12-13.
 
 File | Change
 --- | ---
-`pyproject.toml` | `properdocs` and `properdocs-theme-readthedocs` replaced with `mkdocs-ng>=1.12,<2`
+`pyproject.toml` | `properdocs` and `properdocs-theme-readthedocs` replaced with `mkdocs-ng>=1.12.1,<2`
 `.properdocs.yml` | Renamed to `mkdocs.yml`
 `Makefile`, `make.cmd` | `properdocs build -f .properdocs.yml` changed to `mkdocs build`, and the same for `serve`
 `.readthedocs.yaml` | `configuration: .properdocs.yml` changed to `mkdocs.yml`

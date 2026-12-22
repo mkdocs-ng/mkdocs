@@ -121,7 +121,7 @@ Docusaurus | Node.js、React | Markdown 和 MDX | 无 | Docusaurus 插件 | 插�
 Starlight | Node.js、Astro | Markdown、MDX 和 Markdoc | 无 | Starlight 插件 | 插件
 VitePress | Node.js、Vue | Markdown | 无 | Vite 插件 | 插件
 
-核对的版本：MkDocs NG 1.12.0 (2026-12-11)、Sphinx 9.2.0 (2026-10-21)、Zensical 0.1.6 (2026-12-08)、Docusaurus 3.10.2、Starlight 0.43.3 和 VitePress 1.6.4。Zensical 重新实现了 mkdocstrings 和它支持的其他插件，而不是运行 MkDocs 版本的插件。
+核对的版本：MkDocs NG 1.12.1 (2026-12-22)、Sphinx 9.2.0 (2026-10-21)、Zensical 0.1.6 (2026-12-08)、Docusaurus 3.10.2、Starlight 0.43.3 和 VitePress 1.6.4。Zensical 重新实现了 mkdocstrings 和它支持的其他插件，而不是运行 MkDocs 版本的插件。
 
 ## 我该用哪一个？ {#which-one-should-i-use}
 
@@ -150,7 +150,7 @@ VitePress | Node.js、Vue | Markdown | 无 | Vite 插件 | 插件
     Markdown 副本，mkdocstrings 生成的 API 页面也会一并转换；见
     [Docs for AI Agents](https://mkdocs-ng.org/user-guide/docs-for-ai-agents/)（英文）。
 *   **只用 Python。** CI 里不需要 Node.js 工具链，构建包和构建文档用同一个环境。
-*   **持续维护。** 自 2026 年 4 月以来发布了 12 个版本，MkDocs NG 1.x
+*   **持续维护。** 自 2026 年 4 月以来发布了 13 个版本，MkDocs NG 1.x
     会持续得到 bug、安全和兼容性修复；见
     [Versioning and support](https://mkdocs-ng.org/about/release-notes/#versioning-and-support)（英文）。
 
@@ -266,7 +266,7 @@ MkDocs NG Material 会在那之后继续维护 `material` 主题。
 
 项目 | 是什么 | 能运行 MkDocs 插件 | 最新版本
 --- | --- | --- | ---
-[MkDocs NG](#what-is-mkdocs-ng) | 持续维护的 MkDocs 1.x 分支，仍用 `mkdocs` 命令 | 能 | 1.12.0 (2026-12-11)
+[MkDocs NG](#what-is-mkdocs-ng) | 持续维护的 MkDocs 1.x 分支，仍用 `mkdocs` 命令 | 能 | 1.12.1 (2026-12-22)
 [ProperDocs] | MkDocs 1.6 的分支，使用自己的 `properdocs` 命令 | 能 | 1.6.7 (2026-03-20)
 [Zensical] | Material for MkDocs 团队开发的新生成器 | 不能；重新实现了 35 个常用插件 | 0.1.6 (2026-12-08)
 MkDocs 1.6.1 | 上游最后一个 1.x 版本 | 能 | 1.6.1 (2024-08-30)
@@ -285,7 +285,7 @@ pip install mkdocs-ng
 *   **直接替换 1.6.1。** MkDocs NG 1.7 及以后的版本延续 1.6.1 这条线，内置的
     `mkdocs` 和 `readthedocs` 主题也都包含在内，不用另装主题包。
 *   **插件照常可用。** 每次改动都会用约 30 个常用插件、主题和 Markdown 扩展实际构建站点来测试。
-*   **定期发布。** 自 2026 年 4 月以来发布了 12 个版本，最新一个发布于 2026-12-11，见[发布说明](https://mkdocs-ng.org/about/release-notes/)（英文）。
+*   **定期发布。** 自 2026 年 4 月以来发布了 13 个版本，最新一个发布于 2026-12-22，见[发布说明](https://mkdocs-ng.org/about/release-notes/)（英文）。
 *   **长期维护。** MkDocs NG 1.x 会持续得到 bug、安全和兼容性修复，没有计划中的终止日期，见 [Versioning and support](https://mkdocs-ng.org/about/release-notes/#versioning-and-support)（英文）。
 *   **支持新版 Python。** 支持 Python 3.10 至 3.15。
 *   **公开的治理方式。** 谁在维护、如何做决定、维护者离开时怎么办，都写在
@@ -466,7 +466,7 @@ PyPI 包名 | `properdocs` | `mkdocs-ng`
 `mkdocs` 和 `readthedocs` 主题 | 单独的包：`properdocs-theme-mkdocs`、`properdocs-theme-readthedocs` | 内置
 插件 | 读取 `mkdocs.plugins` 和 `properdocs.plugins` 两种 entry point | 读取 `mkdocs.plugins` entry point
 Python | 3.9 及以上 | 3.10 至 3.15
-发布 | 3 个（1.6.5 至 1.6.7），都在 2026 年 3 月 | 自 2026 年 4 月以来 12 个，最新为 1.12.0 (2026-12-11)
+发布 | 3 个（1.6.5 至 1.6.7），都在 2026 年 3 月 | 自 2026 年 4 月以来 13 个，最新为 1.12.1 (2026-12-22)
 
 ProperDocs 的最新版本是 2026-03-20 的 1.6.7。它主分支上最近的一次提交是 2026-10-23。最近的三个 pull request（[#84]、[#86]、[#87]）在 2026-10-22 到 2026-11-28 之间提交，都还没有合并。其中一些未合并的 pull request，在 MkDocs NG 里有对应的改动：
 
@@ -633,7 +633,7 @@ MkDocs NG、ProperDocs、Zensical 和上游 MkDocs 的并排比较。
 &nbsp; | MkDocs NG | MkDocs 1.6 | MkDocs 2.0 预发布版 | ProperDocs | Zensical
 --- | --- | --- | --- | --- | ---
 是什么 | 持续维护的 MkDocs 1.x 分支 | 上游最后一个 1.x 版本 | 上游的重写 | MkDocs 1.6 的分支 | Material for MkDocs 团队开发的新生成器
-最新版本 | 1.12.0 (2026-12-11) | 1.6.1 (2024-08-30) | 2.0.dev6 (2026-09-15) | 1.6.7 (2026-03-20) | 0.1.6 (2026-12-08)
+最新版本 | 1.12.1 (2026-12-22) | 1.6.1 (2024-08-30) | 2.0.dev6 (2026-09-15) | 1.6.7 (2026-03-20) | 0.1.6 (2026-12-08)
 PyPI 包 | `mkdocs-ng` | `mkdocs` | `mkdocs`（`--pre`） | `properdocs` | `zensical`
 命令 | `mkdocs` | `mkdocs` | `mkdocs` | `properdocs` | `zensical`
 配置 | `mkdocs.yml` | `mkdocs.yml` | 无；存在 `mkdocs.yml` 时拒绝运行 | `properdocs.yml`，找不到时读 `mkdocs.yml` | `mkdocs.yml` 或 `zensical.toml`

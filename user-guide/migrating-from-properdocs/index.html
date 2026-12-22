@@ -7,7 +7,7 @@
   <link rel="alternate" hreflang="x-default" href="https://mkdocs-ng.org/user-guide/migrating-from-properdocs/">
   <link rel="alternate" hreflang="zh" href="https://mkdocs-ng.org/zh/user-guide/migrating-from-properdocs/"><link rel="alternate" type="text/markdown" href="../migrating-from-properdocs.md" title="Markdown"><link rel="alternate" type="text/plain" href="../../llms.txt" title="llms.txt">
   <link rel="icon" href="../../img/favicon.svg">
-  <meta name="generator" content="mkdocs-1.12.0, sumi">
+  <meta name="generator" content="mkdocs-1.12.1, sumi">
   <meta name="theme-color" content="#f8f7f4">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Migrating from ProperDocs"><meta property="og:description" content="Move a ProperDocs site to MkDocs NG: swap the package, rename properdocs.yml to mkdocs.yml and run mkdocs. With the docs of the holidays library as a worked example.">
@@ -15,7 +15,7 @@
   <meta property="og:locale" content="en_US"><meta property="og:url" content="https://mkdocs-ng.org/user-guide/migrating-from-properdocs/"><meta property="og:image" content="https://mkdocs-ng.org/img/social.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Migrating from ProperDocs"><meta name="twitter:description" content="Move a ProperDocs site to MkDocs NG: swap the package, rename properdocs.yml to mkdocs.yml and run mkdocs. With the docs of the holidays library as a worked example.">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://mkdocs-ng.org/#website","url":"https://mkdocs-ng.org/","name":"MkDocs NG","description":"Write Markdown. Ship docs. The maintained MkDocs that keeps your plugins working."},{"@type":"TechArticle","@id":"https://mkdocs-ng.org/user-guide/migrating-from-properdocs/#article","headline":"Migrating from ProperDocs","url":"https://mkdocs-ng.org/user-guide/migrating-from-properdocs/","inLanguage":"en","isPartOf":{"@id":"https://mkdocs-ng.org/#website"},"mainEntityOfPage":"https://mkdocs-ng.org/user-guide/migrating-from-properdocs/","description":"Move a ProperDocs site to MkDocs NG: swap the package, rename properdocs.yml to mkdocs.yml and run mkdocs. With the docs of the holidays library as a worked example.","image":"https://mkdocs-ng.org/img/social.png","dateModified":"2026-12-21","author":{"@type":"Person","name":"MkDocs NG Team"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MkDocs NG","item":"https://mkdocs-ng.org/"},{"@type":"ListItem","position":2,"name":"User Guide","item":"https://mkdocs-ng.org/user-guide/"},{"@type":"ListItem","position":3,"name":"Migrating from ProperDocs","item":"https://mkdocs-ng.org/user-guide/migrating-from-properdocs/"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://mkdocs-ng.org/#website","url":"https://mkdocs-ng.org/","name":"MkDocs NG","description":"Write Markdown. Ship docs. The maintained MkDocs that keeps your plugins working."},{"@type":"TechArticle","@id":"https://mkdocs-ng.org/user-guide/migrating-from-properdocs/#article","headline":"Migrating from ProperDocs","url":"https://mkdocs-ng.org/user-guide/migrating-from-properdocs/","inLanguage":"en","isPartOf":{"@id":"https://mkdocs-ng.org/#website"},"mainEntityOfPage":"https://mkdocs-ng.org/user-guide/migrating-from-properdocs/","description":"Move a ProperDocs site to MkDocs NG: swap the package, rename properdocs.yml to mkdocs.yml and run mkdocs. With the docs of the holidays library as a worked example.","image":"https://mkdocs-ng.org/img/social.png","dateModified":"2026-12-22","author":{"@type":"Person","name":"MkDocs NG Team"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MkDocs NG","item":"https://mkdocs-ng.org/"},{"@type":"ListItem","position":2,"name":"User Guide","item":"https://mkdocs-ng.org/user-guide/"},{"@type":"ListItem","position":3,"name":"Migrating from ProperDocs","item":"https://mkdocs-ng.org/user-guide/migrating-from-properdocs/"}]}]}</script>
   <title>Migrating from ProperDocs · MkDocs NG</title>
   <script>
     (function () {
@@ -235,7 +235,7 @@ out of date, please <a href="https://github.com/mkdocs-ng/mkdocs/issues" rel="ex
 <tr>
 <td>Releases</td>
 <td>3 (1.6.5 to 1.6.7), all in March 2026</td>
-<td>12 since April 2026, the latest 1.12.0 (2026-12-11)</td>
+<td>13 since April 2026, the latest 1.12.1 (2026-12-22)</td>
 </tr>
 </tbody>
 </table>
@@ -284,14 +284,14 @@ merged. Some of its open pull requests have counterparts in MkDocs NG:</p>
     <code>mkdocs-ng</code>:</p>
 <div class="highlight"><pre><span></span><code><span class="gd">-properdocs&gt;=1.6.6,&lt;2</span>
 <span class="gd">-properdocs-theme-readthedocs&gt;=1.6.5,&lt;2</span>
-<span class="gi">+mkdocs-ng&gt;=1.12,&lt;2</span>
+<span class="gi">+mkdocs-ng&gt;=1.12.1,&lt;2</span>
 </code></pre></div>
 <p>Some plugins, such as <code>mkdocs-gen-files</code>, <code>mkdocs-literate-nav</code> and
 <code>mkdocs-redirects</code>, depend on both <code>properdocs</code> and <code>mkdocs</code>, so both may
 stay installed. That is fine: the <code>mkdocs</code> command runs MkDocs NG, and
 <a href="../versioned-docs/">mike</a> builds with MkDocs NG too. Check it:</p>
 <div class="highlight"><pre><span></span><code><span class="gp">$ </span>mkdocs<span class="w"> </span>--version
-<span class="go">mkdocs, version 1.12.0 from /path/to/site-packages/mkdocs_ng/mkdocs (Python 3.13)</span>
+<span class="go">mkdocs, version 1.12.1 from /path/to/site-packages/mkdocs_ng/mkdocs (Python 3.13)</span>
 </code></pre></div>
 </li>
 <li>
@@ -378,7 +378,7 @@ merged on 2026-12-13.</p>
 <tbody>
 <tr>
 <td><code>pyproject.toml</code></td>
-<td><code>properdocs</code> and <code>properdocs-theme-readthedocs</code> replaced with <code>mkdocs-ng&gt;=1.12,&lt;2</code></td>
+<td><code>properdocs</code> and <code>properdocs-theme-readthedocs</code> replaced with <code>mkdocs-ng&gt;=1.12.1,&lt;2</code></td>
 </tr>
 <tr>
 <td><code>.properdocs.yml</code></td>
@@ -487,7 +487,7 @@ doesn't have, such as the <a href="../configuration/#llmstxt"><code>llms_txt</co
 </ul>
         </div>
 <footer class="sumi-article-footer">
-  <div class="sumi-meta-row"><span class="sumi-meta"><svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>Last updated <time datetime="2026-12-21T23:24:41+02:00">December 21, 2026</time></span><a class="sumi-meta sumi-edit" href="https://github.com/mkdocs-ng/mkdocs/blob/main/docs/user-guide/migrating-from-properdocs.md" rel="noopener"><svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z"/></svg>Edit this page</a>
+  <div class="sumi-meta-row"><span class="sumi-meta"><svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>Last updated <time datetime="2026-12-22T07:16:57+02:00">December 22, 2026</time></span><a class="sumi-meta sumi-edit" href="https://github.com/mkdocs-ng/mkdocs/blob/main/docs/user-guide/migrating-from-properdocs.md" rel="noopener"><svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z"/></svg>Edit this page</a>
   </div>
   <nav class="sumi-pager" aria-label="Previous / Next">
     <a class="sumi-pager-prev" href="../migrating/" rel="prev"><span class="sumi-pager-label"><svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>Previous</span><span class="sumi-pager-title">Switching to MkDocs NG</span></a>
