@@ -363,7 +363,7 @@ class LiveReloadServer(socketserver.ThreadingMixIn, wsgiref.simple_server.WSGISe
         except ValueError:
             pass
         return any(
-            name == allowed or name.endswith(allowed)
+            name == allowed[1:] or name.endswith(allowed)
             if allowed.startswith(".")
             else name == allowed
             for allowed in self.allowed_hosts

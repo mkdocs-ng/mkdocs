@@ -121,6 +121,7 @@ class BuildTests(unittest.TestCase):
             "my-space-8000.app.github.dev",
             "docs.lan:8000",
             "preview.example.com",
+            "example.com:8000",
         ]
         with testing_server(
             site_dir, allowed_hosts=["docs.lan", ".example.com"]
@@ -132,6 +133,12 @@ class BuildTests(unittest.TestCase):
                     )
                     self.assertEqual(headers["_status"], "200 OK")
                     self.assertEqual(output, "div { color: red; }")
+            # ".example.com" is the name and its subdomains, not any name ending so.
+            with self.assertLogs("mkdocs.livereload", level="WARNING"):
+                headers, _ = do_request(
+                    server, "GET /test.css", "\r\nHost: notexample.com"
+                )
+            self.assertEqual(headers["_status"], "403 Forbidden")
 
     @tempdir({"test.css": "div { color: red; }"})
     def test_host_of_dev_addr_is_allowed(self, site_dir):
