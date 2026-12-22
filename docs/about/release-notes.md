@@ -53,11 +53,11 @@ A security fix for `mkdocs serve`, which also starts faster on large sites.
 
 ### Security
 
-* `mkdocs serve` only answers requests for `localhost`, IP addresses, the host of `dev_addr` and the names you allow, and refuses others with `403 Forbidden`. Before, a web page could point its own name at your computer and read the preview of docs you haven't published (DNS rebinding). Add the name of a proxy or container in front of the server with the new `dev_allowed_hosts` option or `mkdocs serve --allowed-host`. Listening on every interface (`-a 0.0.0.0:8000`) answers every name, as before. #NNN
+* `mkdocs serve` only answers requests for `localhost`, IP addresses, the host of `dev_addr` and the names you allow, and refuses others with `403 Forbidden`. Before, a web page could point its own name at your computer and read the preview of docs you haven't published (DNS rebinding). Add the name of a proxy or container in front of the server with the new `dev_allowed_hosts` option or `mkdocs serve --allowed-host`. Listening on every interface (`-a 0.0.0.0:8000`) answers every name, as before. #231
 
 ### Performance
 
-* `mkdocs serve` converts the Markdown of its first build in several processes, as `mkdocs build` does, and keeps the results for the rebuilds. A 3,000-page site is ready in 22 s instead of 40 s on 4 cores. `-j 1` turns it off. #NNN
+* `mkdocs serve` converts the Markdown of its first build in several processes, as `mkdocs build` does, and keeps the results for the rebuilds. A 3,000-page site is ready in 22 s instead of 40 s on 4 cores. `-j 1` turns it off. #231
 
 ## Version 1.12.1 (2026-12-22)
 
