@@ -106,7 +106,9 @@ always takes precedence, so leave the upstream package installed. See
 [Switching to MkDocs NG][migrating] for what behaves differently from upstream
 MkDocs.
 
-Sites built with MkDocs NG include the docs of
+Sites built with MkDocs NG include the docs of the
+[holidays](https://holidays.readthedocs.io/) Python library,
+[SD.Next](https://vladmandic.github.io/sdnext-docs/),
 [cstk](https://jotjunior.github.io/cstk/),
 [Convolver](https://jrp2014.github.io/convolver/),
 [SlopeCraft](https://slopecraft.rtfd.io/) and the
