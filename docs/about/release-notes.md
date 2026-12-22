@@ -47,7 +47,9 @@ without checking every plugin first:
 Who maintains MkDocs NG and what happens if they step away is described in
 [Governance](governance.md).
 
-## Version 1.12.1 (2026-xx-xx)
+## Version 1.12.1 (2026-12-22)
+
+A fix release for the built-in themes: the `readthedocs` sidebar shows every top-level heading of a page, and `mkdocs` theme tables can opt out of Bootstrap styling.
 
 ### Fixed
 

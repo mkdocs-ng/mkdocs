@@ -1,12 +1,16 @@
 from __future__ import annotations
 
 import os
+import posixpath
 import re
 import sys
 from pathlib import Path
 
 RELEASE_NOTES_PATH = Path("docs/about/release-notes.md")
-CANONICAL_URL = "https://mkdocs-ng.org/about/release-notes/"
+SITE_URL = "https://mkdocs-ng.org/"
+CANONICAL_URL = f"{SITE_URL}about/release-notes/"
+# Relative links to other docs pages, such as `](../user-guide/x.md#y)`.
+DOC_LINK_RE = re.compile(r"\]\((?P<path>[^)\s:#]+\.md)(?P<anchor>#[^)\s]*)?\)")
 VERSION_RE = re.compile(
     r"^## Version (?P<version>\S+) \((?P<date>[^)]+)\)\s*$", re.MULTILINE
 )
@@ -23,6 +27,29 @@ def extract_latest_release_section(text: str) -> tuple[str, str]:
     section = text[current.start() : end].strip()
     section = re.sub(r"\n+---\s*$", "", section)
     return version, section
+
+
+def absolute_doc_links(section: str) -> str:
+    """Point relative docs links at the site, so they work on GitHub too."""
+    base = posixpath.dirname(RELEASE_NOTES_PATH.relative_to("docs").as_posix())
+
+    def replace(match: re.Match[str]) -> str:
+        path = posixpath.normpath(posixpath.join(base, match.group("path")))
+        path = path.removesuffix(".md")
+        if path == "index":
+            path = ""
+        elif path.endswith("/index"):
+            path = path[: -len("index")]
+        else:
+            path += "/"
+        return f"]({SITE_URL}{path}{match.group('anchor') or ''})"
+
+    # Leave inline code, such as `[link](../dir2/bar.md)`, as it is.
+    parts = re.split(r"(`[^`\n]*`)", section)
+    return "".join(
+        part if part.startswith("`") else DOC_LINK_RE.sub(replace, part)
+        for part in parts
+    )
 
 
 def release_tag_for_version(version: str) -> str:
@@ -54,6 +81,7 @@ def write_github_output(version: str, body: str) -> None:
 def main() -> None:
     text = RELEASE_NOTES_PATH.read_text(encoding="utf-8")
     version, section = extract_latest_release_section(text)
+    section = absolute_doc_links(section)
     body = f"{section}\n\n---\nCanonical release notes: {CANONICAL_URL}"
     write_github_output(version, body)
 
