@@ -290,7 +290,9 @@ pip install mkdocs-ng
 *   **支持新版 Python。** 支持 Python 3.10 至 3.15。
 *   **公开的治理方式。** 谁在维护、如何做决定、维护者离开时怎么办，都写在
     [Governance](https://mkdocs-ng.org/about/governance/)（英文）里。
-*   **项目之外也在用。** 用它构建的站点包括
+*   **项目之外也在用。** 用它构建的站点包括 Python 库
+    [holidays](https://holidays.readthedocs.io/)、
+    [SD.Next](https://vladmandic.github.io/sdnext-docs/)、
     [cstk](https://jotjunior.github.io/cstk/)、
     [Convolver](https://jrp2014.github.io/convolver/)、
     [SlopeCraft](https://slopecraft.rtfd.io/) 的文档，以及 CircleCI API 的

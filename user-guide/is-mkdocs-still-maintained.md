@@ -92,6 +92,8 @@ pip install mkdocs-ng
     happens if a maintainer steps away is written down in
     [Governance](../about/governance.md).
 *   **In use outside the project.** Sites built with it include the docs of
+    the [holidays](https://holidays.readthedocs.io/) Python library,
+    [SD.Next](https://vladmandic.github.io/sdnext-docs/),
     [cstk](https://jotjunior.github.io/cstk/),
     [Convolver](https://jrp2014.github.io/convolver/),
     [SlopeCraft](https://slopecraft.rtfd.io/) and the
