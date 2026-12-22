@@ -21,6 +21,7 @@ class ServeTests(unittest.TestCase):
             config_file_path=None,
             _inherited_config_files=(),
             dev_addr=("127.0.0.1", 8000),
+            dev_allowed_hosts=[],
             docs_dir=str(Path(temp_dir, "docs")),
             plugins=mock.Mock(),
             site_url=None,
@@ -86,6 +87,7 @@ class ServeTests(unittest.TestCase):
                 str(Path(temp_dir, "config", "plugins.yml")),
             ],
             dev_addr=("127.0.0.1", 8000),
+            dev_allowed_hosts=[],
             docs_dir=str(Path(temp_dir, "docs")),
             plugins=mock.Mock(),
             site_url=None,
@@ -123,6 +125,7 @@ class ServeTests(unittest.TestCase):
             config_file_path=None,
             _inherited_config_files=(),
             dev_addr=("127.0.0.1", 8000),
+            dev_allowed_hosts=[],
             docs_dir=str(Path(temp_dir, "docs")),
             plugins=mock.Mock(),
             site_url=None,
@@ -207,6 +210,45 @@ class ServeTests(unittest.TestCase):
         self.assertIsInstance(seen[0], render_cache.RenderCache)
         self.assertIs(seen[0], seen[1])
         self.assertIsNone(render_cache.active)
+
+    @tempdir()
+    def test_only_the_first_build_uses_processes(self, temp_dir):
+        from mkdocs.structure import prerender
+
+        server = mock.Mock()
+        seen = []
+
+        def fake_build(*args, **kwargs):
+            seen.append(prerender.jobs)
+
+        with contextlib.ExitStack() as stack:
+            stack.enter_context(
+                mock.patch(
+                    "mkdocs.commands.serve.load_config",
+                    side_effect=[
+                        self.make_config(temp_dir),
+                        self.make_config(temp_dir),
+                    ],
+                )
+            )
+            stack.enter_context(
+                mock.patch("mkdocs.commands.serve.build", side_effect=fake_build)
+            )
+            mock_server_cls = stack.enter_context(
+                mock.patch(
+                    "mkdocs.commands.serve.LiveReloadServer", return_value=server
+                )
+            )
+            server.serve.side_effect = lambda **kwargs: (
+                mock_server_cls.call_args.kwargs["builder"]()
+            )
+            serve.serve(jobs=0, allowed_hosts=["docs.lan"])
+
+        self.assertEqual(seen, [0, None])
+        self.assertIsNone(prerender.jobs)
+        self.assertEqual(
+            mock_server_cls.call_args.kwargs["allowed_hosts"], ["docs.lan"]
+        )
 
     @tempdir()
     def test_clean_build_type_uses_no_caches(self, temp_dir):

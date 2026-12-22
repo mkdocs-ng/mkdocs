@@ -535,6 +535,10 @@ class RenderCache:
         self._memo_used = {}
         self._build_key = None
 
+    def is_empty(self) -> bool:
+        """Whether no page has been converted yet, as before the first build."""
+        return not self._entries
+
     def _context(self, config: MkDocsConfig) -> str | None:
         """What every page's conversion depends on in this build, or None if unsafe."""
         if self._build_key is not None and self._build_key[0] == id(config):
@@ -674,6 +678,15 @@ class RenderCache:
 
         entry = self._entries.get(key)
         if entry is None or not entry.still_valid(files):
+            from mkdocs.structure import prerender
+
+            # The first build of `mkdocs serve` may have converted it in a worker.
+            if prerender.active is not None and (
+                entry := prerender.active.entry(page, config, files)
+            ):
+                self._entries[key] = entry
+                apply_entry(page, entry, files)
+                return
             entry = self._entries[key] = record_conversion(page, files, convert)
             # Already logged and set by the conversion itself.
             return

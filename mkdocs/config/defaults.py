@@ -116,6 +116,11 @@ class MkDocsConfig(base.Config):
     dev_addr = c.IpAddress(default="127.0.0.1:8000")
     """The address on which to serve the live reloading docs server."""
 
+    dev_allowed_hosts = c.ListOfItems(c.Type(str), default=[])
+    """More host names that `mkdocs serve` answers requests for, such as the name
+    of a proxy in front of it. A name that starts with a dot also allows its
+    subdomains, and `*` allows any name."""
+
     use_directory_urls = c.Type(bool, default=True)
     """If `True`, use `<page_name>/index.html` style files with hyperlinks to
     the directory. If `False`, use `<page_name>.html style file with

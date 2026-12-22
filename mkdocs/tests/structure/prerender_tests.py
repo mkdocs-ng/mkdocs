@@ -116,6 +116,38 @@ class PrerenderTests(unittest.TestCase):
         self.assertEqual(used, [True] * (PAGES + 1))
 
     @tempdir(files=_docs())
+    def test_first_serve_build_fills_the_cache(self, docs_dir):
+        from mkdocs.structure import render_cache
+
+        cfg = {"markdown_extensions": ["toc", "admonition", "attr_list"]}
+        plain, plain_logs = self._build(docs_dir, None, **cfg)
+        cache = render_cache.RenderCache()
+        used: list[bool] = []
+        original = prerender.Prerender.entry
+
+        def entry(self, page, config, files):
+            result = original(self, page, config, files)
+            used.append(result is not None)
+            return result
+
+        with (
+            mock.patch.object(render_cache, "active", cache),
+            mock.patch.object(prerender.Prerender, "entry", entry),
+        ):
+            cache.start_build()
+            first, first_logs = self._build(docs_dir, 2, **cfg)
+            self.assertEqual(used, [True] * (PAGES + 1))
+            self.assertFalse(cache.is_empty())
+            # A rebuild takes every page from the cache, without workers.
+            used.clear()
+            cache.start_build()
+            second, _ = self._build(docs_dir, 2, **cfg)
+            self.assertEqual(used, [])
+        self.assertEqual(first, plain)
+        self.assertEqual(second, plain)
+        self.assertEqual(first_logs, plain_logs)
+
+    @tempdir(files=_docs())
     def test_same_site_readthedocs_no_directory_urls(self, docs_dir):
         self._assert_same(
             docs_dir,

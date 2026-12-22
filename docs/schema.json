@@ -167,6 +167,13 @@
       "default": "127.0.0.1:8000",
       "markdownDescription": "The address on which to serve the live reloading docs server.\n\n[Documentation](https://mkdocs-ng.org/user-guide/configuration/#dev_addr)"
     },
+    "dev_allowed_hosts": {
+      "description": "More host names that `mkdocs serve` answers requests for, such as the name of a proxy in front of it. A name that starts with a dot also allows its subdomains, and `*` allows any name.",
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
     "use_directory_urls": {
       "description": "If `True`, use `<page_name>/index.html` style files with hyperlinks to the directory. If `False`, use `<page_name>.html style file with hyperlinks to the file. True generates nicer URLs, but False is useful if browsing the output on a filesystem.",
       "type": "boolean",

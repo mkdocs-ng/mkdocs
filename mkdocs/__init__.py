@@ -115,6 +115,8 @@ def serve(
     theme: str | None = None,
     use_directory_urls: bool | None = None,
     language: str | Sequence[str] | None = None,
+    allowed_hosts: Sequence[str] = (),
+    jobs: int | None = None,
     **kwargs: Any,
 ) -> None:
     """
@@ -147,6 +149,12 @@ def serve(
             Overrides the `use_directory_urls` value from the config file.
         language: For a multi-language site, serve only this language (a code
             from `languages`), or only these languages. All by default.
+        allowed_hosts: More host names to answer requests for, besides
+            `localhost`, IP addresses, the host of `dev_addr` and the names in
+            `dev_allowed_hosts`. `"*"` allows any name.
+        jobs: How many processes may convert the Markdown pages of the first
+            build, as in `build`. `None` (the default) converts them in this
+            process.
         **kwargs: Any other configuration option to override the values from
             the config file, for example `site_name`, `nav` or `plugins`.
     """
@@ -167,6 +175,8 @@ def serve(
         theme=theme,
         use_directory_urls=use_directory_urls,
         **({"language": language} if language else {}),
+        allowed_hosts=list(allowed_hosts),
+        jobs=jobs,
         **kwargs,
     )
 

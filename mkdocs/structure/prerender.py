@@ -14,9 +14,10 @@ the worker's result, and the worker's log messages are logged as if the page had
 been converted here. Otherwise the page is converted here, as before. The built
 site is the same either way.
 
-Only `mkdocs build` on the command line uses workers, as starting a process may
-import the `__main__` module again, which a script that calls `mkdocs.build()`
-may not expect.
+Only `mkdocs build` and the first build of `mkdocs serve` on the command line
+use workers, as starting a process may import the `__main__` module again,
+which a script that calls `mkdocs.build()` may not expect. In `mkdocs serve`,
+the pages converted by workers also fill the cache of the rebuilds.
 """
 
 from __future__ import annotations
@@ -42,7 +43,7 @@ log = logging.getLogger(__name__)
 jobs: int | None = None
 """
 How many processes may convert pages: `None` for none (the default), `0` for
-one per CPU. Set by `mkdocs build` on the command line.
+one per CPU. Set by `mkdocs build` and `mkdocs serve` on the command line.
 """
 
 MIN_PAGES = 64
@@ -292,11 +293,21 @@ class Prerender:
 
     def render(self, page: Page, config: MkDocsConfig, files: Files) -> bool:
         """Give `page` the result of its conversion by a worker, if it can use it."""
-        if self.context is None or page.markdown is None:
+        entry = self.entry(page, config, files)
+        if entry is None:
             return False
+        render_cache.apply_entry(page, entry, files)
+        return True
+
+    def entry(
+        self, page: Page, config: MkDocsConfig, files: Files
+    ) -> render_cache._Entry | None:
+        """The result of converting `page` in a worker, if the page can use it."""
+        if self.context is None or page.markdown is None:
+            return None
         result = self._result(page.file.src_uri)
         if result is None:
-            return False
+            return None
         key, entry, text = result
         # Plugins may change the config during the build, as well as the page.
         if (
@@ -313,12 +324,11 @@ class Prerender:
                     "Converting the other pages one by one: their Markdown changed."
                 )
                 self.close()
-            return False
+            return None
         self.hits += 1
-        render_cache.apply_entry(page, entry, files)
         if text is not None:
             search_texts[entry.content] = text
-        return True
+        return entry
 
     def close(self) -> None:
         self.context = None

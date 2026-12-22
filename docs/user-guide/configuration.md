@@ -840,7 +840,32 @@ host the site: see [site_url](#site_url).
 
 **default**: `'127.0.0.1:8000'`
 
-See also: [site_url](#site_url).
+See also: [site_url](#site_url), [dev_allowed_hosts](#dev_allowed_hosts).
+
+### dev_allowed_hosts
+
+More host names that `mkdocs serve` answers requests for. By default it answers
+requests for `localhost` (and names that end in `.localhost`), for any IP
+address, for the host of [dev_addr](#dev_addr) and for the port forwarding of
+GitHub Codespaces and Gitpod. It refuses other names with a `403 Forbidden`
+error, so that a web page on another site can't read your preview by pointing
+its own name at your computer (DNS rebinding).
+
+Add a name here when you open the preview through it, for example the name of
+a reverse proxy or of a container:
+
+```yaml
+dev_allowed_hosts:
+  - docs.lan
+  - .example.com  # example.com and all its subdomains
+```
+
+A name that starts with a dot also allows its subdomains, and `'*'` allows any
+name. When `dev_addr` listens on every interface, such as `0.0.0.0:8000`,
+`mkdocs serve` answers every name. The `--allowed-host` option of
+`mkdocs serve` adds names for one run.
+
+**default**: `[]`
 
 ## Formatting options
 

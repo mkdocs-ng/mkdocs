@@ -33,16 +33,17 @@ class FakeRequest:
 
 
 @contextlib.contextmanager
-def testing_server(root, builder=lambda: None, mount_path="/"):
+def testing_server(root, builder=lambda: None, mount_path="/", **kwargs):
     """Create the server and start most of its parts, but don't listen on a socket."""
+    kwargs.setdefault("host", "localhost")
     with mock.patch("socket.socket"):
         server = LiveReloadServer(
             builder,
-            host="localhost",
             port=0,
             root=root,
             mount_path=mount_path,
             polling_interval=0.2,
+            **kwargs,
         )
         server.server_name = "localhost"
         server.server_port = 0
@@ -80,6 +81,78 @@ class BuildTests(unittest.TestCase):
             self.assertEqual(output, "div { color: red; }")
             self.assertEqual(headers["_status"], "200 OK")
             self.assertEqual(headers.get("content-length"), str(len(output)))
+
+    @tempdir({"test.css": "div { color: red; }"})
+    def test_refuses_other_host_names(self, site_dir):
+        # A page from another site whose name points at 127.0.0.1 can't read it.
+        with testing_server(site_dir) as server:
+            for host in (
+                "attacker.example",
+                "attacker2.example:8000",
+                "localhost.evil",
+            ):
+                with self.subTest(host=host):
+                    with self.assertLogs("mkdocs.livereload", level="WARNING") as cm:
+                        headers, output = do_request(
+                            server, "GET /test.css", f"\r\nHost: {host}"
+                        )
+                    self.assertEqual(headers["_status"], "403 Forbidden")
+                    name = host.partition(":")[0]
+                    self.assertIn(f"--allowed-host {name}", output)
+                    self.assertNotIn("color", output)
+                    self.assertTrue(any("Refused requests" in o for o in cm.output))
+            # Every path, and logged once for each name.
+            with self.assertNoLogs("mkdocs.livereload", level="WARNING"):
+                for path in ("GET /livereload/0/0", "GET /", "GET /test.css"):
+                    headers, _ = do_request(server, path, "\r\nHost: attacker.example")
+                    self.assertEqual(headers["_status"], "403 Forbidden")
+
+    @tempdir({"test.css": "div { color: red; }"})
+    def test_answers_local_names_and_addresses(self, site_dir):
+        hosts = [
+            "",
+            "localhost",
+            "localhost:8000",
+            "LOCALHOST.",
+            "docs.localhost:8000",
+            "127.0.0.1:8000",
+            "[::1]:8000",
+            "192.168.1.20:8000",
+            "my-space-8000.app.github.dev",
+            "docs.lan:8000",
+            "preview.example.com",
+        ]
+        with testing_server(
+            site_dir, allowed_hosts=["docs.lan", ".example.com"]
+        ) as server:
+            for host in hosts:
+                with self.subTest(host=host):
+                    headers, output = do_request(
+                        server, "GET /test.css", f"\r\nHost: {host}" if host else ""
+                    )
+                    self.assertEqual(headers["_status"], "200 OK")
+                    self.assertEqual(output, "div { color: red; }")
+
+    @tempdir({"test.css": "div { color: red; }"})
+    def test_host_of_dev_addr_is_allowed(self, site_dir):
+        with testing_server(site_dir, host="docs.internal") as server:
+            headers, _ = do_request(
+                server, "GET /test.css", "\r\nHost: docs.internal:8000"
+            )
+            self.assertEqual(headers["_status"], "200 OK")
+            with self.assertLogs("mkdocs.livereload", level="WARNING"):
+                headers, _ = do_request(
+                    server, "GET /test.css", "\r\nHost: other.internal"
+                )
+            self.assertEqual(headers["_status"], "403 Forbidden")
+
+    @tempdir({"test.css": "div { color: red; }"})
+    def test_every_host_name_when_listening_everywhere_or_star(self, site_dir):
+        for kwargs in ({"host": "0.0.0.0"}, {"host": "::"}, {"allowed_hosts": ["*"]}):
+            with self.subTest(**kwargs), testing_server(site_dir, **kwargs) as server:
+                self.assertIsNone(server.allowed_hosts)
+                headers, _ = do_request(server, "GET /test.css", "\r\nHost: docs.lan")
+                self.assertEqual(headers["_status"], "200 OK")
 
     @tempdir({"docs/foo.docs": "docs1", "mkdocs.yml": "yml1"})
     @tempdir({"foo.site": "original"})
