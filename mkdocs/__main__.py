@@ -115,6 +115,10 @@ config_help = "Provide a specific MkDocs config. This can be a file name, or '-'
 dev_addr_help = (
     "IP address and port to serve documentation locally (default: localhost:8000)"
 )
+allowed_host_help = (
+    "Also answer requests for this host name, such as the name of a proxy in front "
+    "of the server. Can be given more than once; '*' allows any name."
+)
 serve_open_help = "Open the website in a Web browser after the initial build finishes."
 strict_help = (
     "Enable strict mode. This will cause MkDocs to abort the build on any warnings."
@@ -126,6 +130,11 @@ jobs_help = (
     "How many processes convert the Markdown pages: 0 for one per CPU, up to 8 "
     "(the default), 1 for this process only. Only used when every Markdown "
     "extension is known to be safe for it; the built site is the same either way."
+)
+serve_jobs_help = (
+    "How many processes convert the Markdown pages of the first build: 0 for one "
+    "per CPU, up to 8 (the default), 1 for this process only. Like 'mkdocs build "
+    "--jobs', the site is the same either way."
 )
 language_help = (
     "Build only this language of a multi-language site (the code from 'languages'). "
@@ -305,6 +314,21 @@ def cli():
     "-L", "--language", "language", multiple=True, metavar="<CODE>", help=language_help
 )
 @click.option("--watch-theme", help=watch_theme_help, is_flag=True)
+@click.option(
+    "-j",
+    "--jobs",
+    type=click.IntRange(min=0),
+    default=0,
+    show_default=True,
+    help=serve_jobs_help,
+)
+@click.option(
+    "--allowed-host",
+    "allowed_hosts",
+    multiple=True,
+    metavar="<HOST>",
+    help=allowed_host_help,
+)
 @click.option(
     "-w",
     "--watch",

@@ -89,6 +89,8 @@ class ServeTests(unittest.TestCase):
             strict=True,
             theme="readthedocs",
             use_directory_urls=False,
+            allowed_hosts=("docs.lan",),
+            jobs=2,
             site_name="My Docs",
         )
 
@@ -103,6 +105,8 @@ class ServeTests(unittest.TestCase):
             strict=True,
             theme="readthedocs",
             use_directory_urls=False,
+            allowed_hosts=["docs.lan"],
+            jobs=2,
             site_name="My Docs",
         )
 
@@ -121,6 +125,8 @@ class ServeTests(unittest.TestCase):
             strict=None,
             theme=None,
             use_directory_urls=None,
+            allowed_hosts=[],
+            jobs=None,
         )
 
 

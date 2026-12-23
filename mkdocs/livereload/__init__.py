@@ -96,6 +96,46 @@ def _serve_url(host: str, port: int, path: str) -> str:
     return f"http://{host}:{port}{_normalize_mount_path(path)}"
 
 
+# Addresses that listen on every network interface.
+_WILDCARD_HOSTS = frozenset(["", "0.0.0.0", "::"])
+
+# The port forwarding of cloud development environments, whose names nobody
+# else can point at 127.0.0.1.
+_FORWARDING_DOMAINS = (".app.github.dev", ".githubpreview.dev", ".gitpod.io")
+
+
+def _host_name(host_header: str) -> str:
+    """The host name of a `Host` header, in lower case and without the port."""
+    host = host_header.strip().lower()
+    if host.startswith("["):  # [::1]:8000
+        end = host.find("]")
+        return host[1:end] if end > 0 else host
+    if host.count(":") == 1:
+        host = host.partition(":")[0]
+    return host.rstrip(".")
+
+
+def _allowed_hosts(host: str, extra: Iterable[str]) -> frozenset[str] | None:
+    """
+    The host names that the server answers requests for, besides IP addresses
+    and `localhost`; or None to answer every request.
+
+    A web page can't read the responses of another server, unless its own host
+    name is made to point at that server: a page from `attacker.example` that
+    then points that name at 127.0.0.1 can read the preview of unpublished docs
+    (DNS rebinding). Checking the `Host` header stops it.
+    """
+    names = {_host_name(name) if name != "*" else name for name in extra}
+    names.discard("")
+    if "*" in names or host in _WILDCARD_HOSTS:
+        # Listening on every interface: other machines reach the server by
+        # names it can't know.
+        return None
+    names.add(_host_name(host))
+    names.update(_FORWARDING_DOMAINS)
+    return frozenset(names)
+
+
 class LiveReloadServer(socketserver.ThreadingMixIn, wsgiref.simple_server.WSGIServer):
     daemon_threads = True
     poll_response_timeout = 60
@@ -109,6 +149,7 @@ class LiveReloadServer(socketserver.ThreadingMixIn, wsgiref.simple_server.WSGISe
         mount_path: str = "/",
         polling_interval: float = 0.5,
         shutdown_delay: float = 0.25,
+        allowed_hosts: Iterable[str] = (),
     ) -> None:
         self.builder = builder
         try:
@@ -121,6 +162,8 @@ class LiveReloadServer(socketserver.ThreadingMixIn, wsgiref.simple_server.WSGISe
         self._bound = False
         self.mount_path = _normalize_mount_path(mount_path)
         self.url = _serve_url(host, port, mount_path)
+        # Host names to answer requests for, or None for all, see `_allowed_hosts`.
+        self.allowed_hosts = _allowed_hosts(host, allowed_hosts)
         self.build_delay = 0.1
         self.shutdown_delay = shutdown_delay
         # To allow custom error pages.
@@ -308,7 +351,53 @@ class LiveReloadServer(socketserver.ThreadingMixIn, wsgiref.simple_server.WSGISe
             self.serve_thread.join()
             self.observer.join()
 
+    def _host_allowed(self, host_header: str | None) -> bool:
+        if self.allowed_hosts is None or not host_header:
+            return True
+        name = _host_name(host_header)
+        if name == "localhost" or name.endswith(".localhost"):
+            return True
+        try:
+            ipaddress.ip_address(name.partition("%")[0])
+            return True  # An address can't be pointed elsewhere.
+        except ValueError:
+            pass
+        return any(
+            name == allowed[1:] or name.endswith(allowed)
+            if allowed.startswith(".")
+            else name == allowed
+            for allowed in self.allowed_hosts
+        )
+
+    @classmethod
+    @functools.lru_cache  # Once for each host name.
+    def _log_refused_host(cls, name: str) -> None:
+        log.warning(
+            f"Refused requests for the host '{name}'. If you open the site "
+            f"through that name, run 'mkdocs serve --allowed-host {name}' or add "
+            "it to 'dev_allowed_hosts' in mkdocs.yml."
+        )
+
     def serve_request(self, environ, start_response) -> Iterable[bytes]:
+        host_header = environ.get("HTTP_HOST")
+        if not self._host_allowed(host_header):
+            name = _host_name(host_header or "")
+            self._log_refused_host(name)
+            body = (
+                f"403 Forbidden: 'mkdocs serve' doesn't answer requests for the "
+                f"host '{name}', which could be a web page reading your preview. "
+                f"If you opened the site through that name, run 'mkdocs serve "
+                f"--allowed-host {name}' or add it to 'dev_allowed_hosts' in "
+                "mkdocs.yml.\n"
+            ).encode()
+            start_response(
+                "403 Forbidden",
+                [
+                    ("Content-Type", "text/plain; charset=utf-8"),
+                    ("Content-Length", str(len(body))),
+                ],
+            )
+            return [body]
         try:
             result = self._serve_request(environ, start_response)
         except Exception:
@@ -494,7 +583,8 @@ class LiveReloadServer(socketserver.ThreadingMixIn, wsgiref.simple_server.WSGISe
 
 class _Handler(wsgiref.simple_server.WSGIRequestHandler):
     def log_request(self, code="-", size="-"):
-        level = logging.DEBUG if str(code) == "200" else logging.WARNING
+        # A refused host name is logged once by the server, not for every request.
+        level = logging.DEBUG if str(code) in ("200", "403") else logging.WARNING
         log.log(level, f'"{self.requestline}" code {code}')
 
     def log_message(self, format, *args):

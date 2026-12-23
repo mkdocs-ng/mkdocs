@@ -90,6 +90,10 @@ mkdocs.serve(
 )
 ```
 
+Like `mkdocs build`, `mkdocs serve` converts the pages of its first build in
+several processes; `mkdocs.serve()` does so only when you pass `jobs`, and then
+needs the same `if __name__ == "__main__":` guard as `mkdocs.build()`.
+
 ## Behavior notes
 
 *   Errors and warnings are reported through the standard Python `logging`

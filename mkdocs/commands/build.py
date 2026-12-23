@@ -467,7 +467,12 @@ def _build(
         # Convert the pages' Markdown in other processes ahead of the build, when
         # the result is sure to be the same.
         workers = 0
-        if not dirty and render_cache.active is None and prerender.active is None:
+        if (
+            not dirty
+            and prerender.active is None
+            # The first build of `mkdocs serve`; later ones mostly reuse pages.
+            and (render_cache.active is None or render_cache.active.is_empty())
+        ):
             workers = prerender.worker_count(len(doc_pages))
         if workers:
             prerender.active = prerender.Prerender(config, files, doc_pages, workers)

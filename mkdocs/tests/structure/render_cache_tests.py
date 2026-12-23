@@ -314,15 +314,18 @@ class PageCacheTests(unittest.TestCase):
 
     def build(self, **cfg):
         """One serve rebuild; returns the source files of the pages that were rendered."""
-        from mkdocs.commands.build import build
-
-        self.cache.start_build()
         config = load_site_config(
             config_file_path=os.path.join(self.tdir, "mkdocs.yml"),
             docs_dir=os.path.join(self.tdir, "docs"),
             site_dir=os.path.join(self.tdir, "site"),
             **cfg,
         )
+        return self.build_with(config)
+
+    def build_with(self, config):
+        from mkdocs.commands.build import build
+
+        self.cache.start_build()
         rendered = []
         real_render = jinja2.Template.render
 
@@ -352,6 +355,31 @@ class PageCacheTests(unittest.TestCase):
             self.write("docs/other.md", "# Other\n\nNew text")
             self.assertEqual(self.build(), ["other.md"])
             self.assertEqual(self.read("index.html"), before)
+            self.assertIn("New text", self.read("other/index.html"))
+
+        self.run_in_tempdir(test)
+
+    def test_multi_language_site_reuses_pages(self):
+        from mkdocs.config import load_config
+
+        def build():
+            return self.build_with(
+                load_config(
+                    os.path.join(self.tdir, "mkdocs.yml"),
+                    site_dir=os.path.join(self.tdir, "site"),
+                )
+            )
+
+        def test():
+            self.write(
+                "mkdocs.yml",
+                "site_name: Test\nlanguages:\n  en: English\n  zh: 简体中文\n",
+            )
+            self.write("docs/other.zh.md", "# 其他\n\n文字")
+            self.assertEqual(build(), ["index.md", "index.md", "other.md", "other.md"])
+            self.write("docs/other.md", "# Other\n\nNew text")
+            # Only the English page: the Chinese one has its own translation.
+            self.assertEqual(build(), ["other.md"])
             self.assertIn("New text", self.read("other/index.html"))
 
         self.run_in_tempdir(test)

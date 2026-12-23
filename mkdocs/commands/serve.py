@@ -13,7 +13,7 @@ from mkdocs import _select_languages
 from mkdocs.commands.build import build
 from mkdocs.config import load_config
 from mkdocs.livereload import LiveReloadServer, _serve_url
-from mkdocs.structure import render_cache
+from mkdocs.structure import prerender, render_cache
 from mkdocs.utils import output
 
 if TYPE_CHECKING:
@@ -51,6 +51,8 @@ def serve(
     *,
     open_in_browser: bool = False,
     language: str | Sequence[str] | None = None,
+    allowed_hosts: Sequence[str] = (),
+    jobs: int | None = None,
     **kwargs,
 ) -> None:
     """
@@ -96,7 +98,12 @@ def serve(
         build(config, serve_url=None if is_clean else serve_url, dirty=is_dirty)
 
     server = LiveReloadServer(
-        builder=builder, host=host, port=port, root=site_dir, mount_path=mount_path
+        builder=builder,
+        host=host,
+        port=port,
+        root=site_dir,
+        mount_path=mount_path,
+        allowed_hosts=[*config.dev_allowed_hosts, *allowed_hosts],
     )
 
     def error_handler(code) -> bytes | None:
@@ -138,8 +145,14 @@ def serve(
                     "the site directory on a web server."
                 )
 
-            # Perform the initial build
-            builder(config)
+            # Perform the initial build. Only it converts pages in other
+            # processes: the rebuilds mostly reuse them, and run while the
+            # server's threads do, which doesn't mix with starting processes.
+            previous_jobs, prerender.jobs = prerender.jobs, jobs
+            try:
+                builder(config)
+            finally:
+                prerender.jobs = previous_jobs
 
             if livereload:
                 # Watch the documentation files, the config files and the theme files.

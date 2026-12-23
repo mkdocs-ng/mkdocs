@@ -74,6 +74,8 @@ class CLITests(unittest.TestCase):
             use_directory_urls=None,
             watch_theme=False,
             watch=[],
+            allowed_hosts=[],
+            jobs=0,
         )
 
     @mock.patch("mkdocs.commands.serve.serve", autospec=True)
@@ -107,6 +109,8 @@ class CLITests(unittest.TestCase):
             use_directory_urls=None,
             watch_theme=False,
             watch=[],
+            allowed_hosts=[],
+            jobs=0,
         )
 
     @mock.patch("mkdocs.commands.serve.serve", autospec=True)
@@ -127,6 +131,8 @@ class CLITests(unittest.TestCase):
             use_directory_urls=None,
             watch_theme=False,
             watch=[],
+            allowed_hosts=[],
+            jobs=0,
         )
 
     @mock.patch("mkdocs.commands.serve.serve", autospec=True)
@@ -147,6 +153,8 @@ class CLITests(unittest.TestCase):
             use_directory_urls=None,
             watch_theme=False,
             watch=[],
+            allowed_hosts=[],
+            jobs=0,
         )
 
     @mock.patch("mkdocs.commands.serve.serve", autospec=True)
@@ -167,6 +175,8 @@ class CLITests(unittest.TestCase):
             use_directory_urls=True,
             watch_theme=False,
             watch=[],
+            allowed_hosts=[],
+            jobs=0,
         )
 
     @mock.patch("mkdocs.commands.serve.serve", autospec=True)
@@ -187,6 +197,8 @@ class CLITests(unittest.TestCase):
             use_directory_urls=False,
             watch_theme=False,
             watch=[],
+            allowed_hosts=[],
+            jobs=0,
         )
 
     @mock.patch("mkdocs.commands.serve.serve", autospec=True)
@@ -207,6 +219,8 @@ class CLITests(unittest.TestCase):
             use_directory_urls=None,
             watch_theme=False,
             watch=[],
+            allowed_hosts=[],
+            jobs=0,
         )
 
     @mock.patch("mkdocs.commands.serve.serve", autospec=True)
@@ -227,6 +241,8 @@ class CLITests(unittest.TestCase):
             use_directory_urls=None,
             watch_theme=False,
             watch=[],
+            allowed_hosts=[],
+            jobs=0,
         )
 
     @mock.patch("mkdocs.commands.serve.serve", autospec=True)
@@ -247,7 +263,22 @@ class CLITests(unittest.TestCase):
             use_directory_urls=None,
             watch_theme=False,
             watch=[],
+            allowed_hosts=[],
+            jobs=0,
         )
+
+    @mock.patch("mkdocs.commands.serve.serve", autospec=True)
+    def test_serve_jobs_and_allowed_hosts(self, mock_serve):
+        result = self.runner.invoke(
+            cli.cli,
+            ["serve", "-j", "1", "--allowed-host", "docs.lan", "--allowed-host", "*"],
+            catch_exceptions=False,
+        )
+
+        self.assertEqual(result.exit_code, 0)
+        kwargs = mock_serve.call_args.kwargs
+        self.assertEqual(kwargs["jobs"], 1)
+        self.assertEqual(kwargs["allowed_hosts"], ["docs.lan", "*"])
 
     @mock.patch("mkdocs.commands.serve.serve", autospec=True)
     def test_serve_watch_theme(self, mock_serve):
@@ -267,6 +298,8 @@ class CLITests(unittest.TestCase):
             use_directory_urls=None,
             watch_theme=True,
             watch=[],
+            allowed_hosts=[],
+            jobs=0,
         )
 
     @mock.patch("mkdocs.config.load_config", autospec=True)
