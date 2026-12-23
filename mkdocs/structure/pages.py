@@ -697,8 +697,10 @@ class _RelativePathTreeprocessor(markdown.treeprocessors.Treeprocessor):
 _URL_TAGS = frozenset(
     "a area audio embed iframe img link script source track video".split()
 )
+# An attribute name can't contain `<`: otherwise each unclosed `<a ` that follows
+# is read as an attribute, and a block of them takes quadratic time.
 _START_TAG_RE = re.compile(
-    r"""<(?P<tag>[a-zA-Z][^\s/>]*)(?:\s+[^\s"'>/=]+(?:\s*=\s*(?:"[^"]*"|'[^']*'|[^\s"'=<>`]+))?)*\s*/?>"""
+    r"""<(?P<tag>[a-zA-Z][^\s/>]*)(?:\s+[^\s"'>/=<]+(?:\s*=\s*(?:"[^"]*"|'[^']*'|[^\s"'=<>`]+))?)*\s*/?>"""
 )
 _URL_ATTR_RE = re.compile(
     r"""(?P<before>\s(?:href|src)\s*=\s*)(?:"(?P<dq>[^"]*)"|'(?P<sq>[^']*)')""",

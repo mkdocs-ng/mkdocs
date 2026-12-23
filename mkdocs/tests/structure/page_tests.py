@@ -1163,6 +1163,21 @@ class RelativePathExtensionTests(unittest.TestCase):
         self.assertNotIn('"image.png"', result)
         self.assertEqual(fix_tag.call_count, 60)  # One `<p>` and one `<img>` each.
 
+    def test_raw_html_start_tag_unclosed_tags_linear(self):
+        import time
+
+        from mkdocs.structure import pages
+
+        # Took about 10 seconds when an attribute name could contain `<`.
+        html = "<a " * 8000
+        start = time.perf_counter()
+        self.assertEqual(pages._START_TAG_RE.findall(html), [])
+        self.assertLess(time.perf_counter() - start, 1)
+        self.assertEqual(
+            [m.group() for m in pages._START_TAG_RE.finditer('<a <img src="x.png">')],
+            ['<img src="x.png">'],
+        )
+
     def test_raw_html_links_postprocessor_new_blocks_only(self):
         import markdown
 
