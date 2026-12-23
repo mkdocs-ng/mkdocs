@@ -11168,9 +11168,13 @@ without checking every plugin first:</p>
 <li><code>mkdocs serve</code> converts the Markdown of its first build in several processes, as <code>mkdocs build</code> does, and keeps the results for the rebuilds. A 3,000-page site is ready in 22 s instead of 40 s on 4 cores. <code>-j 1</code> turns it off. <a href="https://github.com/mkdocs-ng/mkdocs/issues/231" rel="external">#231</a></li>
 <li><code>mkdocs serve</code> reuses the HTML of unchanged pages on multi-language sites too: it rendered every page again on each rebuild. <a href="https://github.com/mkdocs-ng/mkdocs/issues/231" rel="external">#231</a></li>
 </ul>
+<h3 id="p-about-release-notes--fixed">Fixed<a class="headerlink" href="#p-about-release-notes--fixed" title="Permanent link"></a></h3>
+<ul>
+<li>A raw HTML block with many unclosed tags, such as <code>&lt;a &lt;a &lt;a …</code>, no longer slows the build down: 24 KB of them took about 10 seconds, and longer blocks took minutes. <a href="https://github.com/mkdocs-ng/mkdocs/issues/234" rel="external">#234</a></li>
+</ul>
 <h2 id="p-about-release-notes--version-1121-2026-12-22">Version 1.12.1 (2026-12-22)<a class="headerlink" href="#p-about-release-notes--version-1121-2026-12-22" title="Permanent link"></a></h2>
 <p>A fix release for the built-in themes: the <code>readthedocs</code> sidebar shows every top-level heading of a page, and <code>mkdocs</code> theme tables can opt out of Bootstrap styling.</p>
-<h3 id="p-about-release-notes--fixed">Fixed<a class="headerlink" href="#p-about-release-notes--fixed" title="Permanent link"></a></h3>
+<h3 id="p-about-release-notes--fixed_1">Fixed<a class="headerlink" href="#p-about-release-notes--fixed_1" title="Permanent link"></a></h3>
 <ul>
 <li>On a page with several top-level headings, the <code>readthedocs</code> theme's sidebar lists all of them with their sections, not only the sections under the first one. A page with one title heading looks the same as before. <a href="https://github.com/mkdocs-ng/mkdocs/issues/225" rel="external">#225</a></li>
 <li>The <code>mkdocs</code> theme leaves tables marked with the <code>no-bootstrap-table</code> class, or inside an element marked with it, without its Bootstrap table styling. <a href="https://github.com/mkdocs-ng/mkdocs/issues/225" rel="external">#225</a></li>
@@ -11189,7 +11193,7 @@ without checking every plugin first:</p>
 <li>The <code>mkdocs</code> and <code>readthedocs</code> themes have a <code>copy_markdown</code> option that shows a <strong>Copy as Markdown</strong> link. <a href="https://github.com/mkdocs-ng/mkdocs/issues/207" rel="external">#207</a></li>
 <li>New guide: <a href="../user-guide/docs-for-ai-agents/">Docs for AI Agents</a>, including content negotiation on Cloudflare. <a href="https://github.com/mkdocs-ng/mkdocs/issues/207" rel="external">#207</a></li>
 </ul>
-<h3 id="p-about-release-notes--fixed_1">Fixed<a class="headerlink" href="#p-about-release-notes--fixed_1" title="Permanent link"></a></h3>
+<h3 id="p-about-release-notes--fixed_2">Fixed<a class="headerlink" href="#p-about-release-notes--fixed_2" title="Permanent link"></a></h3>
 <ul>
 <li>A malformed URL such as <code>//[x</code> (a bracket left open) no longer crashes the build with a <code>ValueError</code> traceback. In <code>site_url</code>, <code>repo_url</code>, <code>edit_uri</code> and <code>edit_uri_template</code> it is a configuration error; in <code>extra_css</code>, <code>extra_javascript</code> and <code>nav</code> it logs a warning and is left unchanged, as links in Markdown already were. <a href="https://github.com/mkdocs-ng/mkdocs/issues/203" rel="external">#203</a></li>
 </ul>
@@ -11201,7 +11205,7 @@ without checking every plugin first:</p>
 </ul>
 <h2 id="p-about-release-notes--version-1114-2026-11-29">Version 1.11.4 (2026-11-29)<a class="headerlink" href="#p-about-release-notes--version-1114-2026-11-29" title="Permanent link"></a></h2>
 <p>A compatibility fix: a site written for Material for MkDocs keeps building when it switches to another theme without Material installed.</p>
-<h3 id="p-about-release-notes--fixed_2">Fixed<a class="headerlink" href="#p-about-release-notes--fixed_2" title="Permanent link"></a></h3>
+<h3 id="p-about-release-notes--fixed_3">Fixed<a class="headerlink" href="#p-about-release-notes--fixed_3" title="Permanent link"></a></h3>
 <ul>
 <li>A site written for Material for MkDocs no longer stops at its <code>mkdocs.yml</code> when it moves to another theme and Material isn't installed: <code>!!python/name:material.extensions.emoji.*</code> is read as <code>pymdownx.emoji</code>, <code>material.extensions.*</code> Markdown extensions are skipped, and <code>material/search</code> is the built-in search. Each logs one INFO line. <a href="https://github.com/mkdocs-ng/mkdocs/issues/196" rel="external">#196</a></li>
 <li>A theme can stand in for Material's plugins by registering <code>&lt;theme&gt;/&lt;plugin&gt;</code>: with that theme, <code>material/&lt;plugin&gt;</code> loads it, as <code>&lt;plugin&gt;</code> already did. Write <code>/material/&lt;plugin&gt;</code> for Material's own. <a href="https://github.com/mkdocs-ng/mkdocs/issues/196" rel="external">#196</a></li>
@@ -11223,7 +11227,7 @@ without checking every plugin first:</p>
 <ul>
 <li><code>mkdocs serve</code> on an address such as <code>0.0.0.0</code> now says that its pages link to the dev server instead of <code>site_url</code>, and that <code>mkdocs build</code> is the way to publish. <a href="https://github.com/mkdocs-ng/mkdocs/issues/169" rel="external">#169</a></li>
 </ul>
-<h3 id="p-about-release-notes--fixed_3">Fixed<a class="headerlink" href="#p-about-release-notes--fixed_3" title="Permanent link"></a></h3>
+<h3 id="p-about-release-notes--fixed_4">Fixed<a class="headerlink" href="#p-about-release-notes--fixed_4" title="Permanent link"></a></h3>
 <ul>
 <li>Relative <code>src</code> and <code>href</code> URLs in raw HTML, such as an <code>&lt;img&gt;</code> in a <code>&lt;figure&gt;</code>, now work with <code>use_directory_urls</code>: they are adjusted like Markdown links. URLs that already work from the built page are kept. <a href="https://github.com/mkdocs-ng/mkdocs/issues/170" rel="external">#170</a></li>
 <li><code>page.is_homepage</code> is now <code>True</code> for the home page when <code>nav</code> puts it inside a section. <a href="https://github.com/mkdocs-ng/mkdocs/issues/170" rel="external">#170</a></li>
@@ -11244,7 +11248,7 @@ without checking every plugin first:</p>
 <li>On Windows, <code>mkdocs serve</code> no longer serves files from outside the site, such as <code>/C:/Windows/win.ini</code> or paths with <code>..\</code>. Other systems weren't affected. <a href="https://github.com/mkdocs-ng/mkdocs/issues/160" rel="external">#160</a></li>
 <li><code>mkdocs serve</code> no longer redirects a request such as <code>/%2F%2Fexample.com/..%2Fabout</code> to another site. <a href="https://github.com/mkdocs-ng/mkdocs/issues/160" rel="external">#160</a> <a href="https://github.com/mkdocs-ng/mkdocs/issues/161" rel="external">#161</a></li>
 </ul>
-<h3 id="p-about-release-notes--fixed_4">Fixed<a class="headerlink" href="#p-about-release-notes--fixed_4" title="Permanent link"></a></h3>
+<h3 id="p-about-release-notes--fixed_5">Fixed<a class="headerlink" href="#p-about-release-notes--fixed_5" title="Permanent link"></a></h3>
 <ul>
 <li>Fix <code>mkdocs serve</code> stopping with "unmarshallable object" when the theme or a plugin puts a <code>str</code> or <code>int</code> subclass (such as Jinja's <code>Markup</code>) into the page context. This broke the Sumi theme in 1.11.0. <a href="https://github.com/mkdocs-ng/mkdocs/issues/159" rel="external">#159</a></li>
 <li><code>mkdocs serve</code> answers a path with a null byte with "404 Not Found" instead of an error. <a href="https://github.com/mkdocs-ng/mkdocs/issues/160" rel="external">#160</a></li>
@@ -11262,7 +11266,7 @@ without checking every plugin first:</p>
 <ul>
 <li><code>mkdocs serve --clean</code> turns off all reuse between rebuilds, so every rebuild works like <code>mkdocs build</code>. Use it to check a page that looks out of date. <a href="https://github.com/mkdocs-ng/mkdocs/issues/156" rel="external">#156</a></li>
 </ul>
-<h3 id="p-about-release-notes--fixed_5">Fixed<a class="headerlink" href="#p-about-release-notes--fixed_5" title="Permanent link"></a></h3>
+<h3 id="p-about-release-notes--fixed_6">Fixed<a class="headerlink" href="#p-about-release-notes--fixed_6" title="Permanent link"></a></h3>
 <ul>
 <li>Fix <code>mkdocs serve</code> answering 404 for the default language's pages on a <a href="../user-guide/multi-language-sites/">multi-language site</a>. <a href="https://github.com/mkdocs-ng/mkdocs/issues/153" rel="external">#153</a></li>
 <li>With Material for MkDocs, each language of a multi-language site now gets its own <code>theme.language</code> instead of English everywhere. <a href="https://github.com/mkdocs-ng/mkdocs/issues/153" rel="external">#153</a></li>
@@ -11294,7 +11298,7 @@ without checking every plugin first:</p>
 <li><code>docs_dir: .</code> builds the project root, with <code>README.md</code> as the home page. See <a href="../user-guide/configuration/#docs_dir"><code>docs_dir</code></a>. <a href="https://github.com/mkdocs-ng/mkdocs/issues/143" rel="external">#143</a></li>
 <li>Plugins can get the page's Jinja environment in <a href="../dev-guide/plugins/#on_page_context"><code>on_page_context</code></a> by accepting an <code>env</code> parameter. <a href="https://github.com/mkdocs-ng/mkdocs/issues/143" rel="external">#143</a></li>
 </ul>
-<h3 id="p-about-release-notes--fixed_6">Fixed<a class="headerlink" href="#p-about-release-notes--fixed_6" title="Permanent link"></a></h3>
+<h3 id="p-about-release-notes--fixed_7">Fixed<a class="headerlink" href="#p-about-release-notes--fixed_7" title="Permanent link"></a></h3>
 <ul>
 <li>Themes without gettext catalogs, such as Sumi and Material, no longer log "No translations could be found for the locale" (which failed <code>--strict</code> builds). <a href="https://github.com/mkdocs-ng/mkdocs/issues/146" rel="external">#146</a></li>
 <li>Fix the <code>url</code> template filter for a path above the site root that repeats part of the current page's path, such as <code>../guide/</code> on <code>guide/</code>. <a href="https://github.com/mkdocs-ng/mkdocs/issues/146" rel="external">#146</a></li>
@@ -11338,7 +11342,7 @@ without checking every plugin first:</p>
 <li><strong><code>nav</code> can link to a section of a page</strong>, such as <code>about.md#license</code>. <a href="https://github.com/mkdocs-ng/mkdocs/issues/104" rel="external">#104</a></li>
 <li><strong>Python 3.15</strong> is supported. <a href="https://github.com/mkdocs-ng/mkdocs/issues/99" rel="external">#99</a></li>
 </ul>
-<h3 id="p-about-release-notes--fixed_7">Fixed<a class="headerlink" href="#p-about-release-notes--fixed_7" title="Permanent link"></a></h3>
+<h3 id="p-about-release-notes--fixed_8">Fixed<a class="headerlink" href="#p-about-release-notes--fixed_8" title="Permanent link"></a></h3>
 <ul>
 <li><code>--quiet</code> no longer disables <code>strict</code> mode, so <code>mkdocs build --quiet --strict</code> fails on warnings again. <a href="https://github.com/mkdocs-ng/mkdocs/issues/101" rel="external">#101</a></li>
 <li>Deprecated config options no longer fail <code>strict</code> builds; deprecation notices are logged at INFO. <a href="https://github.com/mkdocs-ng/mkdocs/issues/102" rel="external">#102</a></li>
@@ -11379,7 +11383,7 @@ without checking every plugin first:</p>
 <li>Documentation link fixes. <a href="https://github.com/mkdocs-ng/mkdocs/issues/62" rel="external">#62</a></li>
 </ul>
 <h2 id="p-about-release-notes--version-173-2026-05-09">Version 1.7.3 (2026-05-09)<a class="headerlink" href="#p-about-release-notes--version-173-2026-05-09" title="Permanent link"></a></h2>
-<h3 id="p-about-release-notes--fixed_8">Fixed<a class="headerlink" href="#p-about-release-notes--fixed_8" title="Permanent link"></a></h3>
+<h3 id="p-about-release-notes--fixed_9">Fixed<a class="headerlink" href="#p-about-release-notes--fixed_9" title="Permanent link"></a></h3>
 <ul>
 <li>Fix CLI default handling with recent Click versions so omitted options do not override configured <code>strict</code>, <code>use_directory_urls</code>, or serve reload mode values. <a href="https://github.com/mkdocs-ng/mkdocs/issues/60" rel="external">#60</a></li>
 <li>Fix livereload triggering unnecessary rebuilds for editor temporary files (vim swap, tilde backups, Emacs auto-save). <a href="https://github.com/mkdocs-ng/mkdocs/issues/55" rel="external">#55</a></li>
@@ -11397,7 +11401,7 @@ without checking every plugin first:</p>
 <li>Remove "type of change" section from pull request template.</li>
 </ul>
 <h2 id="p-about-release-notes--version-172-2026-04-27">Version 1.7.2 (2026-04-27)<a class="headerlink" href="#p-about-release-notes--version-172-2026-04-27" title="Permanent link"></a></h2>
-<h3 id="p-about-release-notes--fixed_9">Fixed<a class="headerlink" href="#p-about-release-notes--fixed_9" title="Permanent link"></a></h3>
+<h3 id="p-about-release-notes--fixed_10">Fixed<a class="headerlink" href="#p-about-release-notes--fixed_10" title="Permanent link"></a></h3>
 <ul>
 <li>Fix dropdown submenu arrow invisible in the navigation menu. <a href="https://github.com/mkdocs-ng/mkdocs/issues/44" rel="external">#44</a></li>
 <li>Fix malformed URLs (e.g., unterminated IPv6 literals) crashing the entire build. <a href="https://github.com/mkdocs-ng/mkdocs/issues/45" rel="external">#45</a></li>
@@ -11408,7 +11412,7 @@ without checking every plugin first:</p>
 <li>Add concurrency settings to CI workflows so redundant in-progress jobs are cancelled when new pushes occur. <a href="https://github.com/mkdocs-ng/mkdocs/issues/47" rel="external">#47</a></li>
 </ul>
 <h2 id="p-about-release-notes--version-171-2026-04-25">Version 1.7.1 (2026-04-25)<a class="headerlink" href="#p-about-release-notes--version-171-2026-04-25" title="Permanent link"></a></h2>
-<h3 id="p-about-release-notes--fixed_10">Fixed<a class="headerlink" href="#p-about-release-notes--fixed_10" title="Permanent link"></a></h3>
+<h3 id="p-about-release-notes--fixed_11">Fixed<a class="headerlink" href="#p-about-release-notes--fixed_11" title="Permanent link"></a></h3>
 <ul>
 <li>Fix anchor link validation so <code>mkdocs build -v --strict</code> still fails when missing anchors are reported as warnings. <a href="https://github.com/mkdocs-ng/mkdocs/issues/30" rel="external">#30</a></li>
 <li>Fix <code>validation.links.not_found</code> is always reported as INFO for excluded pages. <a href="https://github.com/mkdocs-ng/mkdocs/issues/32" rel="external">#32</a></li>
@@ -11449,7 +11453,7 @@ references to the previous package name or project URLs.</p>
 </ul>
 <hr />
 <h2 id="p-about-release-notes--version-161-2024-08-30">Version 1.6.1 (2024-08-30)<a class="headerlink" href="#p-about-release-notes--version-161-2024-08-30" title="Permanent link"></a></h2>
-<h3 id="p-about-release-notes--fixed_11">Fixed<a class="headerlink" href="#p-about-release-notes--fixed_11" title="Permanent link"></a></h3>
+<h3 id="p-about-release-notes--fixed_12">Fixed<a class="headerlink" href="#p-about-release-notes--fixed_12" title="Permanent link"></a></h3>
 <ul>
 <li>Fix build error when environment variable <code>SOURCE_DATE_EPOCH=0</code> is set. <a href="https://github.com/mkdocs/mkdocs/issues/3795" rel="external">#3795</a></li>
 <li>Fix build error when <code>mkdocs_theme.yml</code> config is empty. <a href="https://github.com/mkdocs/mkdocs/issues/3700" rel="external">#3700</a></li>
