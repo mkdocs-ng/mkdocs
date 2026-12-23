@@ -14,7 +14,7 @@
   <meta property="og:locale" content="en_US"><meta property="og:url" content="https://mkdocs-ng.org/about/release-notes/"><meta property="og:image" content="https://mkdocs-ng.org/img/social.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Release Notes"><meta name="twitter:description" content="Release notes for every MkDocs NG version, and the versioning and support rules: MkDocs NG 1.x is maintained for the long term.">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://mkdocs-ng.org/#website","url":"https://mkdocs-ng.org/","name":"MkDocs NG","description":"Write Markdown. Ship docs. The maintained MkDocs that keeps your plugins working."},{"@type":"TechArticle","@id":"https://mkdocs-ng.org/about/release-notes/#article","headline":"Release Notes","url":"https://mkdocs-ng.org/about/release-notes/","inLanguage":"en","isPartOf":{"@id":"https://mkdocs-ng.org/#website"},"mainEntityOfPage":"https://mkdocs-ng.org/about/release-notes/","description":"Release notes for every MkDocs NG version, and the versioning and support rules: MkDocs NG 1.x is maintained for the long term.","image":"https://mkdocs-ng.org/img/social.png","dateModified":"2026-12-22","author":{"@type":"Person","name":"MkDocs NG Team"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MkDocs NG","item":"https://mkdocs-ng.org/"},{"@type":"ListItem","position":2,"name":"Release Notes","item":"https://mkdocs-ng.org/about/release-notes/"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://mkdocs-ng.org/#website","url":"https://mkdocs-ng.org/","name":"MkDocs NG","description":"Write Markdown. Ship docs. The maintained MkDocs that keeps your plugins working."},{"@type":"TechArticle","@id":"https://mkdocs-ng.org/about/release-notes/#article","headline":"Release Notes","url":"https://mkdocs-ng.org/about/release-notes/","inLanguage":"en","isPartOf":{"@id":"https://mkdocs-ng.org/#website"},"mainEntityOfPage":"https://mkdocs-ng.org/about/release-notes/","description":"Release notes for every MkDocs NG version, and the versioning and support rules: MkDocs NG 1.x is maintained for the long term.","image":"https://mkdocs-ng.org/img/social.png","dateModified":"2026-12-23","author":{"@type":"Person","name":"MkDocs NG Team"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MkDocs NG","item":"https://mkdocs-ng.org/"},{"@type":"ListItem","position":2,"name":"Release Notes","item":"https://mkdocs-ng.org/about/release-notes/"}]}]}</script>
   <title>Release Notes · MkDocs NG</title>
   <script>
     (function () {
@@ -137,6 +137,13 @@
   </li>
   <li><a href="#versioning-and-support" data-level="2">Versioning and support</a>
   </li>
+  <li><a href="#version-1130-2026-xx-xx" data-level="2">Version 1.13.0 (2026-xx-xx)</a><ul>
+  <li><a href="#security" data-level="3">Security</a>
+  </li>
+  <li><a href="#performance" data-level="3">Performance</a>
+  </li>
+</ul>
+  </li>
   <li><a href="#version-1121-2026-12-22" data-level="2">Version 1.12.1 (2026-12-22)</a><ul>
   <li><a href="#fixed" data-level="3">Fixed</a>
   </li>
@@ -149,7 +156,7 @@
   </li>
   <li><a href="#fixed_1" data-level="3">Fixed</a>
   </li>
-  <li><a href="#performance" data-level="3">Performance</a>
+  <li><a href="#performance_1" data-level="3">Performance</a>
   </li>
 </ul>
   </li>
@@ -159,7 +166,7 @@
 </ul>
   </li>
   <li><a href="#version-1113-2026-11-26" data-level="2">Version 1.11.3 (2026-11-26)</a><ul>
-  <li><a href="#performance_1" data-level="3">Performance</a>
+  <li><a href="#performance_2" data-level="3">Performance</a>
   </li>
 </ul>
   </li>
@@ -173,14 +180,14 @@
 </ul>
   </li>
   <li><a href="#version-1111-2026-11-05" data-level="2">Version 1.11.1 (2026-11-05)</a><ul>
-  <li><a href="#security" data-level="3">Security</a>
+  <li><a href="#security_1" data-level="3">Security</a>
   </li>
   <li><a href="#fixed_4" data-level="3">Fixed</a>
   </li>
 </ul>
   </li>
   <li><a href="#version-1110-2026-11-04" data-level="2">Version 1.11.0 (2026-11-04)</a><ul>
-  <li><a href="#performance_2" data-level="3">Performance</a>
+  <li><a href="#performance_3" data-level="3">Performance</a>
   </li>
   <li><a href="#changed_1" data-level="3">Changed</a>
   </li>
@@ -191,7 +198,7 @@
   <li><a href="#version-1110rc1-2026-11-03" data-level="2">Version 1.11.0rc1 (2026-11-03)</a><ul>
   <li><a href="#highlights" data-level="3">Highlights</a>
   </li>
-  <li><a href="#performance_3" data-level="3">Performance</a>
+  <li><a href="#performance_4" data-level="3">Performance</a>
   </li>
   <li><a href="#added_2" data-level="3">Added</a>
   </li>
@@ -510,6 +517,17 @@ without checking every plugin first:</p>
 </ul>
 <p>Who maintains MkDocs NG and what happens if they step away is described in
 <a href="../governance/">Governance</a>.</p>
+<h2 id="version-1130-2026-xx-xx">Version 1.13.0 (2026-xx-xx)<a class="headerlink" href="#version-1130-2026-xx-xx" title="Permanent link"></a></h2>
+<p>A security fix for <code>mkdocs serve</code>, which also starts faster on large sites.</p>
+<h3 id="security">Security<a class="headerlink" href="#security" title="Permanent link"></a></h3>
+<ul>
+<li><code>mkdocs serve</code> only answers requests for <code>localhost</code>, IP addresses, the host of <code>dev_addr</code> and the names you allow, and refuses others with <code>403 Forbidden</code>. Before, a web page could point its own name at your computer and read the preview of docs you haven't published (DNS rebinding). Add the name of a proxy or container in front of the server with the new <code>dev_allowed_hosts</code> option or <code>mkdocs serve --allowed-host</code>. Listening on every interface (<code>-a 0.0.0.0:8000</code>) answers every name, as before. <a href="https://github.com/mkdocs-ng/mkdocs/issues/231" rel="external">#231</a></li>
+</ul>
+<h3 id="performance">Performance<a class="headerlink" href="#performance" title="Permanent link"></a></h3>
+<ul>
+<li><code>mkdocs serve</code> converts the Markdown of its first build in several processes, as <code>mkdocs build</code> does, and keeps the results for the rebuilds. A 3,000-page site is ready in 22 s instead of 40 s on 4 cores. <code>-j 1</code> turns it off. <a href="https://github.com/mkdocs-ng/mkdocs/issues/231" rel="external">#231</a></li>
+<li><code>mkdocs serve</code> reuses the HTML of unchanged pages on multi-language sites too: it rendered every page again on each rebuild. <a href="https://github.com/mkdocs-ng/mkdocs/issues/231" rel="external">#231</a></li>
+</ul>
 <h2 id="version-1121-2026-12-22">Version 1.12.1 (2026-12-22)<a class="headerlink" href="#version-1121-2026-12-22" title="Permanent link"></a></h2>
 <p>A fix release for the built-in themes: the <code>readthedocs</code> sidebar shows every top-level heading of a page, and <code>mkdocs</code> theme tables can opt out of Bootstrap styling.</p>
 <h3 id="fixed">Fixed<a class="headerlink" href="#fixed" title="Permanent link"></a></h3>
@@ -535,7 +553,7 @@ without checking every plugin first:</p>
 <ul>
 <li>A malformed URL such as <code>//[x</code> (a bracket left open) no longer crashes the build with a <code>ValueError</code> traceback. In <code>site_url</code>, <code>repo_url</code>, <code>edit_uri</code> and <code>edit_uri_template</code> it is a configuration error; in <code>extra_css</code>, <code>extra_javascript</code> and <code>nav</code> it logs a warning and is left unchanged, as links in Markdown already were. <a href="https://github.com/mkdocs-ng/mkdocs/issues/203" rel="external">#203</a></li>
 </ul>
-<h3 id="performance">Performance<a class="headerlink" href="#performance" title="Permanent link"></a></h3>
+<h3 id="performance_1">Performance<a class="headerlink" href="#performance_1" title="Permanent link"></a></h3>
 <ul>
 <li>Sites with many headings or <code>mkdocstrings</code> API pages build up to 20% faster again: since 1.11.2, every heading made MkDocs look at all the raw HTML of the page again. The <code>vacanza/holidays</code> docs build in 16.1 s instead of 20.6 s. <a href="https://github.com/mkdocs-ng/mkdocs/issues/209" rel="external">#209</a></li>
 <li>The <code>readthedocs</code> theme renders the navigation entries of the current section once per build, not once per page. <a href="https://github.com/mkdocs-ng/mkdocs/issues/209" rel="external">#209</a></li>
@@ -550,7 +568,7 @@ without checking every plugin first:</p>
 </ul>
 <h2 id="version-1113-2026-11-26">Version 1.11.3 (2026-11-26)<a class="headerlink" href="#version-1113-2026-11-26" title="Permanent link"></a></h2>
 <p>A performance fix: sites with many top-level pages render as fast as with MkDocs 1.6.1 again.</p>
-<h3 id="performance_1">Performance<a class="headerlink" href="#performance_1" title="Permanent link"></a></h3>
+<h3 id="performance_2">Performance<a class="headerlink" href="#performance_2" title="Permanent link"></a></h3>
 <ul>
 <li>Pages render as fast as in MkDocs 1.6.1 again when the nav lists many pages outside sections. Since 1.9.0 each nav link did a little extra work: with 500 top-level pages, rendering took 0.53 s instead of 0.48 s. <a href="https://github.com/mkdocs-ng/mkdocs/issues/191" rel="external">#191</a></li>
 </ul>
@@ -581,7 +599,7 @@ without checking every plugin first:</p>
 </ul>
 <h2 id="version-1111-2026-11-05">Version 1.11.1 (2026-11-05)<a class="headerlink" href="#version-1111-2026-11-05" title="Permanent link"></a></h2>
 <p>A security and bug-fix release for <code>mkdocs serve</code>. Upgrade if you run <code>mkdocs serve</code> on Windows.</p>
-<h3 id="security">Security<a class="headerlink" href="#security" title="Permanent link"></a></h3>
+<h3 id="security_1">Security<a class="headerlink" href="#security_1" title="Permanent link"></a></h3>
 <ul>
 <li>On Windows, <code>mkdocs serve</code> no longer serves files from outside the site, such as <code>/C:/Windows/win.ini</code> or paths with <code>..\</code>. Other systems weren't affected. <a href="https://github.com/mkdocs-ng/mkdocs/issues/160" rel="external">#160</a></li>
 <li><code>mkdocs serve</code> no longer redirects a request such as <code>/%2F%2Fexample.com/..%2Fabout</code> to another site. <a href="https://github.com/mkdocs-ng/mkdocs/issues/160" rel="external">#160</a> <a href="https://github.com/mkdocs-ng/mkdocs/issues/161" rel="external">#161</a></li>
@@ -595,7 +613,7 @@ without checking every plugin first:</p>
 <h2 id="version-1110-2026-11-04">Version 1.11.0 (2026-11-04)<a class="headerlink" href="#version-1110-2026-11-04" title="Permanent link"></a></h2>
 <p>MkDocs NG 1.11.0 builds every language of a site from one <code>mkdocs.yml</code> and makes <code>mkdocs serve</code> much faster. No breaking changes: configuration, themes and plugins that work with 1.9 keep working.</p>
 <p>There is no final 1.10.0. This release includes everything in <a href="#version-1110rc1-2026-11-03">1.11.0rc1</a> and <a href="#version-1100rc1-2026-11-01">1.10.0rc1</a>; the list below is what changed since 1.11.0rc1.</p>
-<h3 id="performance_2">Performance<a class="headerlink" href="#performance_2" title="Permanent link"></a></h3>
+<h3 id="performance_3">Performance<a class="headerlink" href="#performance_3" title="Permanent link"></a></h3>
 <ul>
 <li>Adding, removing or renaming a page in <code>mkdocs serve</code> only re-converts the pages whose links changed. With 1,000 pages, a new page shows up in 2.2 s instead of 7.4 s. <a href="https://github.com/mkdocs-ng/mkdocs/issues/152" rel="external">#152</a></li>
 <li><code>mkdocs serve</code> reuses the rendered HTML of pages whose template context didn't change. With 1,000 pages, an edit shows up in 0.9 s instead of 2.3 s with the <code>mkdocs</code> theme. See <a href="../../dev-guide/themes/#rendering-pages-during-mkdocs-serve">Rendering pages during <code>mkdocs serve</code></a>. <a href="https://github.com/mkdocs-ng/mkdocs/issues/154" rel="external">#154</a> <a href="https://github.com/mkdocs-ng/mkdocs/issues/155" rel="external">#155</a></li>
@@ -618,7 +636,7 @@ without checking every plugin first:</p>
 <li><strong>MkDocs NG always runs</strong>, whatever plugins and themes you install (from <a href="#version-1100rc1-2026-11-01">1.10.0rc1</a>). <a href="https://github.com/mkdocs-ng/mkdocs/issues/115" rel="external">#115</a> <a href="https://github.com/mkdocs-ng/mkdocs/issues/123" rel="external">#123</a></li>
 <li><strong>Ready for editors and coding agents.</strong> <code>mkdocs new</code> adds <code>llms.txt</code> and an <code>AGENTS.md</code>, and a <a href="../../user-guide/configuration/#editor-and-agent-support">JSON Schema</a> of <code>mkdocs.yml</code> gives completion and checks in editors. <a href="https://github.com/mkdocs-ng/mkdocs/issues/141" rel="external">#141</a></li>
 </ul>
-<h3 id="performance_3">Performance<a class="headerlink" href="#performance_3" title="Permanent link"></a></h3>
+<h3 id="performance_4">Performance<a class="headerlink" href="#performance_4" title="Permanent link"></a></h3>
 <ul>
 <li>Inactive nav sections are rendered once per build instead of once per page. With 1,600 pages, a build with the <code>mkdocs</code> theme takes 24 s instead of 53 s. Themes opt in with the new <a href="../../dev-guide/themes/#rendering-the-navigation-quickly"><code>nav_fragment</code></a> block. <a href="https://github.com/mkdocs-ng/mkdocs/issues/130" rel="external">#130</a></li>
 <li><code>mkdocs serve</code> reuses the HTML of pages whose Markdown didn't change, when all Markdown extensions are known to be safe for it. Extensions can opt in with <code>mkdocs_cacheable = True</code> (<a href="../../dev-guide/plugins/#page-events">details</a>). <a href="https://github.com/mkdocs-ng/mkdocs/issues/131" rel="external">#131</a></li>
@@ -2878,7 +2896,7 @@ documentation.</p>
 </ul>
         </div>
 <footer class="sumi-article-footer">
-  <div class="sumi-meta-row"><span class="sumi-meta"><svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>Last updated <time datetime="2026-12-22T07:16:57+02:00">December 22, 2026</time></span><a class="sumi-meta sumi-edit" href="https://github.com/mkdocs-ng/mkdocs/blob/main/docs/about/release-notes.md" rel="noopener"><svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z"/></svg>Edit this page</a>
+  <div class="sumi-meta-row"><span class="sumi-meta"><svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>Last updated <time datetime="2026-12-23T12:34:50+02:00">December 23, 2026</time></span><a class="sumi-meta sumi-edit" href="https://github.com/mkdocs-ng/mkdocs/blob/main/docs/about/release-notes.md" rel="noopener"><svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z"/></svg>Edit this page</a>
   </div>
   <nav class="sumi-pager" aria-label="Previous / Next">
     <a class="sumi-pager-prev" href="../../dev-guide/api/" rel="prev"><span class="sumi-pager-label"><svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>Previous</span><span class="sumi-pager-title">API Reference</span></a>
@@ -2895,6 +2913,13 @@ documentation.</p>
   </li>
   <li><a href="#versioning-and-support" data-level="2">Versioning and support</a>
   </li>
+  <li><a href="#version-1130-2026-xx-xx" data-level="2">Version 1.13.0 (2026-xx-xx)</a><ul>
+  <li><a href="#security" data-level="3">Security</a>
+  </li>
+  <li><a href="#performance" data-level="3">Performance</a>
+  </li>
+</ul>
+  </li>
   <li><a href="#version-1121-2026-12-22" data-level="2">Version 1.12.1 (2026-12-22)</a><ul>
   <li><a href="#fixed" data-level="3">Fixed</a>
   </li>
@@ -2907,7 +2932,7 @@ documentation.</p>
   </li>
   <li><a href="#fixed_1" data-level="3">Fixed</a>
   </li>
-  <li><a href="#performance" data-level="3">Performance</a>
+  <li><a href="#performance_1" data-level="3">Performance</a>
   </li>
 </ul>
   </li>
@@ -2917,7 +2942,7 @@ documentation.</p>
 </ul>
   </li>
   <li><a href="#version-1113-2026-11-26" data-level="2">Version 1.11.3 (2026-11-26)</a><ul>
-  <li><a href="#performance_1" data-level="3">Performance</a>
+  <li><a href="#performance_2" data-level="3">Performance</a>
   </li>
 </ul>
   </li>
@@ -2931,14 +2956,14 @@ documentation.</p>
 </ul>
   </li>
   <li><a href="#version-1111-2026-11-05" data-level="2">Version 1.11.1 (2026-11-05)</a><ul>
-  <li><a href="#security" data-level="3">Security</a>
+  <li><a href="#security_1" data-level="3">Security</a>
   </li>
   <li><a href="#fixed_4" data-level="3">Fixed</a>
   </li>
 </ul>
   </li>
   <li><a href="#version-1110-2026-11-04" data-level="2">Version 1.11.0 (2026-11-04)</a><ul>
-  <li><a href="#performance_2" data-level="3">Performance</a>
+  <li><a href="#performance_3" data-level="3">Performance</a>
   </li>
   <li><a href="#changed_1" data-level="3">Changed</a>
   </li>
@@ -2949,7 +2974,7 @@ documentation.</p>
   <li><a href="#version-1110rc1-2026-11-03" data-level="2">Version 1.11.0rc1 (2026-11-03)</a><ul>
   <li><a href="#highlights" data-level="3">Highlights</a>
   </li>
-  <li><a href="#performance_3" data-level="3">Performance</a>
+  <li><a href="#performance_4" data-level="3">Performance</a>
   </li>
   <li><a href="#added_2" data-level="3">Added</a>
   </li>

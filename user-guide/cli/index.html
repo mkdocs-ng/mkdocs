@@ -564,6 +564,18 @@
 <td><code>False</code></td>
 </tr>
 <tr>
+<td><code>-j</code>, <code>--jobs</code></td>
+<td>integer range (<code>0</code> and above)</td>
+<td>How many processes convert the Markdown pages of the first build: 0 for one per CPU, up to 8 (the default), 1 for this process only. Like 'mkdocs build --jobs', the site is the same either way.</td>
+<td><code>0</code></td>
+</tr>
+<tr>
+<td><code>--allowed-host</code></td>
+<td>text</td>
+<td>Also answer requests for this host name, such as the name of a proxy in front of the server. Can be given more than once; '*' allows any name.</td>
+<td>None</td>
+</tr>
+<tr>
 <td><code>-w</code>, <code>--watch</code></td>
 <td>path</td>
 <td>A directory or file to watch for live reloading. Can be supplied multiple times.</td>

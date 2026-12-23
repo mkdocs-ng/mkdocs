@@ -61,7 +61,7 @@ config = mkdocs.build(
 print(f"Built site to {config.site_dir}")
 ```
 
-## `mkdocs.serve(config_file: str | Path | IO | None = None, *, dev_addr: str | None = None, livereload: bool = True, build_type: str | None = None, watch_theme: bool = False, watch: Sequence[str] = (), open_in_browser: bool = False, strict: bool | None = None, theme: str | None = None, use_directory_urls: bool | None = None, language: str | Sequence[str] | None = None, **kwargs: Any) -> None`
+## `mkdocs.serve(config_file: str | Path | IO | None = None, *, dev_addr: str | None = None, livereload: bool = True, build_type: str | None = None, watch_theme: bool = False, watch: Sequence[str] = (), open_in_browser: bool = False, strict: bool | None = None, theme: str | None = None, use_directory_urls: bool | None = None, language: str | Sequence[str] | None = None, allowed_hosts: Sequence[str] = (), jobs: int | None = None, **kwargs: Any) -> None`
 
 Run the built-in development server.
 
@@ -102,6 +102,12 @@ This is the programmatic equivalent of the `mkdocs serve` command. It blocks unt
 - **`language`** (`str | Sequence[str] | None`, default: `None` ) –
 
     For a multi-language site, serve only this language (a code from `languages`), or only these languages. All by default.
+- **`allowed_hosts`** (`Sequence[str]`, default: `()` ) –
+
+    More host names to answer requests for, besides `localhost`, IP addresses, the host of `dev_addr` and the names in `dev_allowed_hosts`. `"*"` allows any name.
+- **`jobs`** (`int | None`, default: `None` ) –
+
+    How many processes may convert the Markdown pages of the first build, as in `build`. `None` (the default) converts them in this process.
 - **`**kwargs`** (`Any`, default: `{}` ) –
 
     Any other configuration option to override the values from the config file, for example `site_name`, `nav` or `plugins`.

@@ -3854,7 +3854,32 @@ host the site: see [site_url](#site_url).
 
 **default**: `'127.0.0.1:8000'`
 
-See also: [site_url](#site_url).
+See also: [site_url](#site_url), [dev_allowed_hosts](#dev_allowed_hosts).
+
+### dev_allowed_hosts
+
+More host names that `mkdocs serve` answers requests for. By default it answers
+requests for `localhost` (and names that end in `.localhost`), for any IP
+address, for the host of [dev_addr](#dev_addr) and for the port forwarding of
+GitHub Codespaces and Gitpod. It refuses other names with a `403 Forbidden`
+error, so that a web page on another site can't read your preview by pointing
+its own name at your computer (DNS rebinding).
+
+Add a name here when you open the preview through it, for example the name of
+a reverse proxy or of a container:
+
+```yaml
+dev_allowed_hosts:
+  - docs.lan
+  - .example.com  # example.com and all its subdomains
+```
+
+A name that starts with a dot also allows its subdomains, and `'*'` allows any
+name. When `dev_addr` listens on every interface, such as `0.0.0.0:8000`,
+`mkdocs serve` answers every name. The `--allowed-host` option of
+`mkdocs serve` adds names for one run.
+
+**default**: `[]`
 
 ## Formatting options
 
@@ -4647,6 +4672,10 @@ mkdocs.serve(
     watch=["../shared-assets"],
 )
 ```
+
+Like `mkdocs build`, `mkdocs serve` converts the pages of its first build in
+several processes; `mkdocs.serve()` does so only when you pass `jobs`, and then
+needs the same `if __name__ == "__main__":` guard as `mkdocs.build()`.
 
 ## Behavior notes
 
@@ -7704,7 +7733,7 @@ config = mkdocs.build(
 print(f"Built site to {config.site_dir}")
 ```
 
-## `mkdocs.serve(config_file: str | Path | IO | None = None, *, dev_addr: str | None = None, livereload: bool = True, build_type: str | None = None, watch_theme: bool = False, watch: Sequence[str] = (), open_in_browser: bool = False, strict: bool | None = None, theme: str | None = None, use_directory_urls: bool | None = None, language: str | Sequence[str] | None = None, **kwargs: Any) -> None`
+## `mkdocs.serve(config_file: str | Path | IO | None = None, *, dev_addr: str | None = None, livereload: bool = True, build_type: str | None = None, watch_theme: bool = False, watch: Sequence[str] = (), open_in_browser: bool = False, strict: bool | None = None, theme: str | None = None, use_directory_urls: bool | None = None, language: str | Sequence[str] | None = None, allowed_hosts: Sequence[str] = (), jobs: int | None = None, **kwargs: Any) -> None`
 
 Run the built-in development server.
 
@@ -7745,6 +7774,12 @@ This is the programmatic equivalent of the `mkdocs serve` command. It blocks unt
 - **`language`** (`str | Sequence[str] | None`, default: `None` ) –
 
     For a multi-language site, serve only this language (a code from `languages`), or only these languages. All by default.
+- **`allowed_hosts`** (`Sequence[str]`, default: `()` ) –
+
+    More host names to answer requests for, besides `localhost`, IP addresses, the host of `dev_addr` and the names in `dev_allowed_hosts`. `"*"` allows any name.
+- **`jobs`** (`int | None`, default: `None` ) –
+
+    How many processes may convert the Markdown pages of the first build, as in `build`. `None` (the default) converts them in this process.
 - **`**kwargs`** (`Any`, default: `{}` ) –
 
     Any other configuration option to override the values from the config file, for example `site_name`, `nav` or `plugins`.
@@ -8078,6 +8113,19 @@ without checking every plugin first:
 
 Who maintains MkDocs NG and what happens if they step away is described in
 [Governance](governance.md).
+
+## Version 1.13.0 (2026-xx-xx)
+
+A security fix for `mkdocs serve`, which also starts faster on large sites.
+
+### Security
+
+* `mkdocs serve` only answers requests for `localhost`, IP addresses, the host of `dev_addr` and the names you allow, and refuses others with `403 Forbidden`. Before, a web page could point its own name at your computer and read the preview of docs you haven't published (DNS rebinding). Add the name of a proxy or container in front of the server with the new `dev_allowed_hosts` option or `mkdocs serve --allowed-host`. Listening on every interface (`-a 0.0.0.0:8000`) answers every name, as before. [#231](https://github.com/mkdocs-ng/mkdocs/issues/231)
+
+### Performance
+
+* `mkdocs serve` converts the Markdown of its first build in several processes, as `mkdocs build` does, and keeps the results for the rebuilds. A 3,000-page site is ready in 22 s instead of 40 s on 4 cores. `-j 1` turns it off. [#231](https://github.com/mkdocs-ng/mkdocs/issues/231)
+* `mkdocs serve` reuses the HTML of unchanged pages on multi-language sites too: it rendered every page again on each rebuild. [#231](https://github.com/mkdocs-ng/mkdocs/issues/231)
 
 ## Version 1.12.1 (2026-12-22)
 

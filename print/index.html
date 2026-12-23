@@ -3344,7 +3344,25 @@ with an error.</p>
 to preview the site from another machine or from outside a container, not to
 host the site: see <a href="#p-user-guide-configuration--site_url">site_url</a>.</p>
 <p><strong>default</strong>: <code>'127.0.0.1:8000'</code></p>
-<p>See also: <a href="#p-user-guide-configuration--site_url">site_url</a>.</p>
+<p>See also: <a href="#p-user-guide-configuration--site_url">site_url</a>, <a href="#p-user-guide-configuration--dev_allowed_hosts">dev_allowed_hosts</a>.</p>
+<h3 id="p-user-guide-configuration--dev_allowed_hosts">dev_allowed_hosts<a class="headerlink" href="#p-user-guide-configuration--dev_allowed_hosts" title="Permanent link"></a></h3>
+<p>More host names that <code>mkdocs serve</code> answers requests for. By default it answers
+requests for <code>localhost</code> (and names that end in <code>.localhost</code>), for any IP
+address, for the host of <a href="#p-user-guide-configuration--dev_addr">dev_addr</a> and for the port forwarding of
+GitHub Codespaces and Gitpod. It refuses other names with a <code>403 Forbidden</code>
+error, so that a web page on another site can't read your preview by pointing
+its own name at your computer (DNS rebinding).</p>
+<p>Add a name here when you open the preview through it, for example the name of
+a reverse proxy or of a container:</p>
+<div class="highlight"><pre><span></span><code><span class="nt">dev_allowed_hosts</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">docs.lan</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">.example.com</span><span class="w">  </span><span class="c1"># example.com and all its subdomains</span>
+</code></pre></div>
+<p>A name that starts with a dot also allows its subdomains, and <code>'*'</code> allows any
+name. When <code>dev_addr</code> listens on every interface, such as <code>0.0.0.0:8000</code>,
+<code>mkdocs serve</code> answers every name. The <code>--allowed-host</code> option of
+<code>mkdocs serve</code> adds names for one run.</p>
+<p><strong>default</strong>: <code>[]</code></p>
 <h2 id="p-user-guide-configuration--formatting-options">Formatting options<a class="headerlink" href="#p-user-guide-configuration--formatting-options" title="Permanent link"></a></h2>
 <h3 id="p-user-guide-configuration--markdown_extensions">markdown_extensions<a class="headerlink" href="#p-user-guide-configuration--markdown_extensions" title="Permanent link"></a></h3>
 <p>MkDocs uses the <a href="https://python-markdown.github.io/" rel="external">Python Markdown</a> library to translate Markdown files
@@ -4292,6 +4310,18 @@ path based options in the primary configuration file only.</p>
 <td><code>False</code></td>
 </tr>
 <tr>
+<td><code>-j</code>, <code>--jobs</code></td>
+<td>integer range (<code>0</code> and above)</td>
+<td>How many processes convert the Markdown pages of the first build: 0 for one per CPU, up to 8 (the default), 1 for this process only. Like 'mkdocs build --jobs', the site is the same either way.</td>
+<td><code>0</code></td>
+</tr>
+<tr>
+<td><code>--allowed-host</code></td>
+<td>text</td>
+<td>Also answer requests for this host name, such as the name of a proxy in front of the server. Can be given more than once; '*' allows any name.</td>
+<td>None</td>
+</tr>
+<tr>
 <td><code>-w</code>, <code>--watch</code></td>
 <td>path</td>
 <td>A directory or file to watch for live reloading. Can be supplied multiple times.</td>
@@ -4409,6 +4439,9 @@ of the <code>mkdocs serve</code> command. It blocks until the server is shut dow
     <span class="n">watch</span><span class="o">=</span><span class="p">[</span><span class="s2">"../shared-assets"</span><span class="p">],</span>
 <span class="p">)</span>
 </code></pre></div>
+<p>Like <code>mkdocs build</code>, <code>mkdocs serve</code> converts the pages of its first build in
+several processes; <code>mkdocs.serve()</code> does so only when you pass <code>jobs</code>, and then
+needs the same <code>if __name__ == "__main__":</code> guard as <code>mkdocs.build()</code>.</p>
 <h2 id="p-user-guide-python-api--behavior-notes">Behavior notes<a class="headerlink" href="#p-user-guide-python-api--behavior-notes" title="Permanent link"></a></h2>
 <ul>
 <li>Errors and warnings are reported through the standard Python <code>logging</code>
@@ -9497,7 +9530,7 @@ the config file, for example <code>site_name</code>, <code>nav</code> or <code>p
 
 
 <h2 id="p-dev-guide-api--mkdocs.serve" class="doc doc-heading">
-            <code class="highlight language-python"><span class="n">mkdocs</span><span class="o">.</span><span class="n">serve</span><span class="p">(</span><span class="n">config_file</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span> <span class="o">|</span> <span class="n">IO</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">dev_addr</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">livereload</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span> <span class="n">build_type</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">watch_theme</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span> <span class="n">watch</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">(),</span> <span class="n">open_in_browser</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span> <span class="n">strict</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">theme</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">use_directory_urls</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">language</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span></code>
+            <code class="highlight language-python"><span class="n">mkdocs</span><span class="o">.</span><span class="n">serve</span><span class="p">(</span><span class="n">config_file</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span> <span class="o">|</span> <span class="n">IO</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">dev_addr</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">livereload</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span> <span class="n">build_type</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">watch_theme</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span> <span class="n">watch</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">(),</span> <span class="n">open_in_browser</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span> <span class="n">strict</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">theme</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">use_directory_urls</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">language</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">allowed_hosts</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">(),</span> <span class="n">jobs</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span></code>
 
 <a href="#p-dev-guide-api--mkdocs.serve" class="headerlink" title="Permanent link"></a></h2>
 
@@ -9631,6 +9664,30 @@ Overrides the <code>use_directory_urls</code> value from the config file.</p>
           <div class="doc-md-description">
             <p>For a multi-language site, serve only this language (a code
 from <code>languages</code>), or only these languages. All by default.</p>
+          </div>
+        </li>
+        <li class="doc-section-item field-body">
+            <b><code>allowed_hosts</code></b>
+              (<code><autoref identifier="collections.abc.Sequence" backlink-type="used-by" backlink-anchor="mkdocs.serve" optional hover>Sequence</autoref>[<autoref identifier="str" backlink-type="used-by" backlink-anchor="mkdocs.serve" optional>str</autoref>]</code>, default:
+                  <code>()</code>
+)
+          –
+          <div class="doc-md-description">
+            <p>More host names to answer requests for, besides
+<code>localhost</code>, IP addresses, the host of <code>dev_addr</code> and the names in
+<code>dev_allowed_hosts</code>. <code>"*"</code> allows any name.</p>
+          </div>
+        </li>
+        <li class="doc-section-item field-body">
+            <b><code>jobs</code></b>
+              (<code><autoref identifier="int" backlink-type="used-by" backlink-anchor="mkdocs.serve" optional>int</autoref> | None</code>, default:
+                  <code>None</code>
+)
+          –
+          <div class="doc-md-description">
+            <p>How many processes may convert the Markdown pages of the first
+build, as in <code>build</code>. <code>None</code> (the default) converts them in this
+process.</p>
           </div>
         </li>
         <li class="doc-section-item field-body">
@@ -11100,6 +11157,17 @@ without checking every plugin first:</p>
 </ul>
 <p>Who maintains MkDocs NG and what happens if they step away is described in
 <a href="../about/governance/">Governance</a>.</p>
+<h2 id="p-about-release-notes--version-1130-2026-xx-xx">Version 1.13.0 (2026-xx-xx)<a class="headerlink" href="#p-about-release-notes--version-1130-2026-xx-xx" title="Permanent link"></a></h2>
+<p>A security fix for <code>mkdocs serve</code>, which also starts faster on large sites.</p>
+<h3 id="p-about-release-notes--security">Security<a class="headerlink" href="#p-about-release-notes--security" title="Permanent link"></a></h3>
+<ul>
+<li><code>mkdocs serve</code> only answers requests for <code>localhost</code>, IP addresses, the host of <code>dev_addr</code> and the names you allow, and refuses others with <code>403 Forbidden</code>. Before, a web page could point its own name at your computer and read the preview of docs you haven't published (DNS rebinding). Add the name of a proxy or container in front of the server with the new <code>dev_allowed_hosts</code> option or <code>mkdocs serve --allowed-host</code>. Listening on every interface (<code>-a 0.0.0.0:8000</code>) answers every name, as before. <a href="https://github.com/mkdocs-ng/mkdocs/issues/231" rel="external">#231</a></li>
+</ul>
+<h3 id="p-about-release-notes--performance">Performance<a class="headerlink" href="#p-about-release-notes--performance" title="Permanent link"></a></h3>
+<ul>
+<li><code>mkdocs serve</code> converts the Markdown of its first build in several processes, as <code>mkdocs build</code> does, and keeps the results for the rebuilds. A 3,000-page site is ready in 22 s instead of 40 s on 4 cores. <code>-j 1</code> turns it off. <a href="https://github.com/mkdocs-ng/mkdocs/issues/231" rel="external">#231</a></li>
+<li><code>mkdocs serve</code> reuses the HTML of unchanged pages on multi-language sites too: it rendered every page again on each rebuild. <a href="https://github.com/mkdocs-ng/mkdocs/issues/231" rel="external">#231</a></li>
+</ul>
 <h2 id="p-about-release-notes--version-1121-2026-12-22">Version 1.12.1 (2026-12-22)<a class="headerlink" href="#p-about-release-notes--version-1121-2026-12-22" title="Permanent link"></a></h2>
 <p>A fix release for the built-in themes: the <code>readthedocs</code> sidebar shows every top-level heading of a page, and <code>mkdocs</code> theme tables can opt out of Bootstrap styling.</p>
 <h3 id="p-about-release-notes--fixed">Fixed<a class="headerlink" href="#p-about-release-notes--fixed" title="Permanent link"></a></h3>
@@ -11125,7 +11193,7 @@ without checking every plugin first:</p>
 <ul>
 <li>A malformed URL such as <code>//[x</code> (a bracket left open) no longer crashes the build with a <code>ValueError</code> traceback. In <code>site_url</code>, <code>repo_url</code>, <code>edit_uri</code> and <code>edit_uri_template</code> it is a configuration error; in <code>extra_css</code>, <code>extra_javascript</code> and <code>nav</code> it logs a warning and is left unchanged, as links in Markdown already were. <a href="https://github.com/mkdocs-ng/mkdocs/issues/203" rel="external">#203</a></li>
 </ul>
-<h3 id="p-about-release-notes--performance">Performance<a class="headerlink" href="#p-about-release-notes--performance" title="Permanent link"></a></h3>
+<h3 id="p-about-release-notes--performance_1">Performance<a class="headerlink" href="#p-about-release-notes--performance_1" title="Permanent link"></a></h3>
 <ul>
 <li>Sites with many headings or <code>mkdocstrings</code> API pages build up to 20% faster again: since 1.11.2, every heading made MkDocs look at all the raw HTML of the page again. The <code>vacanza/holidays</code> docs build in 16.1 s instead of 20.6 s. <a href="https://github.com/mkdocs-ng/mkdocs/issues/209" rel="external">#209</a></li>
 <li>The <code>readthedocs</code> theme renders the navigation entries of the current section once per build, not once per page. <a href="https://github.com/mkdocs-ng/mkdocs/issues/209" rel="external">#209</a></li>
@@ -11140,7 +11208,7 @@ without checking every plugin first:</p>
 </ul>
 <h2 id="p-about-release-notes--version-1113-2026-11-26">Version 1.11.3 (2026-11-26)<a class="headerlink" href="#p-about-release-notes--version-1113-2026-11-26" title="Permanent link"></a></h2>
 <p>A performance fix: sites with many top-level pages render as fast as with MkDocs 1.6.1 again.</p>
-<h3 id="p-about-release-notes--performance_1">Performance<a class="headerlink" href="#p-about-release-notes--performance_1" title="Permanent link"></a></h3>
+<h3 id="p-about-release-notes--performance_2">Performance<a class="headerlink" href="#p-about-release-notes--performance_2" title="Permanent link"></a></h3>
 <ul>
 <li>Pages render as fast as in MkDocs 1.6.1 again when the nav lists many pages outside sections. Since 1.9.0 each nav link did a little extra work: with 500 top-level pages, rendering took 0.53 s instead of 0.48 s. <a href="https://github.com/mkdocs-ng/mkdocs/issues/191" rel="external">#191</a></li>
 </ul>
@@ -11171,7 +11239,7 @@ without checking every plugin first:</p>
 </ul>
 <h2 id="p-about-release-notes--version-1111-2026-11-05">Version 1.11.1 (2026-11-05)<a class="headerlink" href="#p-about-release-notes--version-1111-2026-11-05" title="Permanent link"></a></h2>
 <p>A security and bug-fix release for <code>mkdocs serve</code>. Upgrade if you run <code>mkdocs serve</code> on Windows.</p>
-<h3 id="p-about-release-notes--security">Security<a class="headerlink" href="#p-about-release-notes--security" title="Permanent link"></a></h3>
+<h3 id="p-about-release-notes--security_1">Security<a class="headerlink" href="#p-about-release-notes--security_1" title="Permanent link"></a></h3>
 <ul>
 <li>On Windows, <code>mkdocs serve</code> no longer serves files from outside the site, such as <code>/C:/Windows/win.ini</code> or paths with <code>..\</code>. Other systems weren't affected. <a href="https://github.com/mkdocs-ng/mkdocs/issues/160" rel="external">#160</a></li>
 <li><code>mkdocs serve</code> no longer redirects a request such as <code>/%2F%2Fexample.com/..%2Fabout</code> to another site. <a href="https://github.com/mkdocs-ng/mkdocs/issues/160" rel="external">#160</a> <a href="https://github.com/mkdocs-ng/mkdocs/issues/161" rel="external">#161</a></li>
@@ -11185,7 +11253,7 @@ without checking every plugin first:</p>
 <h2 id="p-about-release-notes--version-1110-2026-11-04">Version 1.11.0 (2026-11-04)<a class="headerlink" href="#p-about-release-notes--version-1110-2026-11-04" title="Permanent link"></a></h2>
 <p>MkDocs NG 1.11.0 builds every language of a site from one <code>mkdocs.yml</code> and makes <code>mkdocs serve</code> much faster. No breaking changes: configuration, themes and plugins that work with 1.9 keep working.</p>
 <p>There is no final 1.10.0. This release includes everything in <a href="#p-about-release-notes--version-1110rc1-2026-11-03">1.11.0rc1</a> and <a href="#p-about-release-notes--version-1100rc1-2026-11-01">1.10.0rc1</a>; the list below is what changed since 1.11.0rc1.</p>
-<h3 id="p-about-release-notes--performance_2">Performance<a class="headerlink" href="#p-about-release-notes--performance_2" title="Permanent link"></a></h3>
+<h3 id="p-about-release-notes--performance_3">Performance<a class="headerlink" href="#p-about-release-notes--performance_3" title="Permanent link"></a></h3>
 <ul>
 <li>Adding, removing or renaming a page in <code>mkdocs serve</code> only re-converts the pages whose links changed. With 1,000 pages, a new page shows up in 2.2 s instead of 7.4 s. <a href="https://github.com/mkdocs-ng/mkdocs/issues/152" rel="external">#152</a></li>
 <li><code>mkdocs serve</code> reuses the rendered HTML of pages whose template context didn't change. With 1,000 pages, an edit shows up in 0.9 s instead of 2.3 s with the <code>mkdocs</code> theme. See <a href="../dev-guide/themes/#rendering-pages-during-mkdocs-serve">Rendering pages during <code>mkdocs serve</code></a>. <a href="https://github.com/mkdocs-ng/mkdocs/issues/154" rel="external">#154</a> <a href="https://github.com/mkdocs-ng/mkdocs/issues/155" rel="external">#155</a></li>
@@ -11208,7 +11276,7 @@ without checking every plugin first:</p>
 <li><strong>MkDocs NG always runs</strong>, whatever plugins and themes you install (from <a href="#p-about-release-notes--version-1100rc1-2026-11-01">1.10.0rc1</a>). <a href="https://github.com/mkdocs-ng/mkdocs/issues/115" rel="external">#115</a> <a href="https://github.com/mkdocs-ng/mkdocs/issues/123" rel="external">#123</a></li>
 <li><strong>Ready for editors and coding agents.</strong> <code>mkdocs new</code> adds <code>llms.txt</code> and an <code>AGENTS.md</code>, and a <a href="../user-guide/configuration/#editor-and-agent-support">JSON Schema</a> of <code>mkdocs.yml</code> gives completion and checks in editors. <a href="https://github.com/mkdocs-ng/mkdocs/issues/141" rel="external">#141</a></li>
 </ul>
-<h3 id="p-about-release-notes--performance_3">Performance<a class="headerlink" href="#p-about-release-notes--performance_3" title="Permanent link"></a></h3>
+<h3 id="p-about-release-notes--performance_4">Performance<a class="headerlink" href="#p-about-release-notes--performance_4" title="Permanent link"></a></h3>
 <ul>
 <li>Inactive nav sections are rendered once per build instead of once per page. With 1,600 pages, a build with the <code>mkdocs</code> theme takes 24 s instead of 53 s. Themes opt in with the new <a href="../dev-guide/themes/#rendering-the-navigation-quickly"><code>nav_fragment</code></a> block. <a href="https://github.com/mkdocs-ng/mkdocs/issues/130" rel="external">#130</a></li>
 <li><code>mkdocs serve</code> reuses the HTML of pages whose Markdown didn't change, when all Markdown extensions are known to be safe for it. Extensions can opt in with <code>mkdocs_cacheable = True</code> (<a href="../dev-guide/plugins/#page-events">details</a>). <a href="https://github.com/mkdocs-ng/mkdocs/issues/131" rel="external">#131</a></li>
