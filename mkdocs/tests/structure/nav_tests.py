@@ -883,6 +883,97 @@ class SiteNavigationTests(unittest.TestCase):
             ],
         )
 
+    def _nav_with_drafts_and_exclusions(self, inclusion):
+        nav_cfg = [
+            {"Home": "index.md"},
+            {"Draft": "draft.md"},
+            {"Gone": "gone.md"},
+            {"Again": "draft.md"},
+            {"Drafts": ["wip/a.md", "wip/b.md"]},
+            {"Mixed": ["wip/a.md", "about.md"]},
+        ]
+        cfg = load_config(
+            nav=nav_cfg,
+            site_url="http://example.com/",
+            exclude_docs="gone.md",
+            draft_docs="draft.md\nwip/",
+        )
+        files = Files(
+            [
+                File(s, cfg.docs_dir, cfg.site_dir, cfg.use_directory_urls)
+                for s in (
+                    "index.md",
+                    "draft.md",
+                    "gone.md",
+                    "about.md",
+                    "wip/a.md",
+                    "wip/b.md",
+                )
+            ]
+        )
+        set_exclusions(files, cfg)
+        with self.assertLogs("mkdocs", level="INFO"):
+            return get_navigation(files, cfg, inclusion=inclusion)
+
+    def test_nav_leaves_out_pages_not_built(self):
+        from mkdocs.structure.files import InclusionLevel
+
+        site_navigation = self._nav_with_drafts_and_exclusions(
+            InclusionLevel.is_included
+        )
+        expected = dedent(
+            """
+            Page(title='Home', url='/')
+            Section(title='Mixed')
+                Page(title=[blank], url='/about/')
+            """
+        )
+        self.assertEqual(str(site_navigation).strip(), expected)
+        self.assertEqual(
+            [p.file.src_uri for p in site_navigation.pages], ["index.md", "about.md"]
+        )
+
+    def test_nav_keeps_drafts_during_serve(self):
+        from mkdocs.structure.files import InclusionLevel
+
+        site_navigation = self._nav_with_drafts_and_exclusions(
+            InclusionLevel.is_in_serve
+        )
+        expected = dedent(
+            """
+            Page(title='Home', url='/')
+            Page(title='Draft', url='/draft/')
+            PageAlias(title='Again', url='/draft/')
+            Section(title='Drafts')
+                Page(title=[blank], url='/wip/a/')
+                Page(title=[blank], url='/wip/b/')
+            Section(title='Mixed')
+                PageAlias(title=[blank], url='/wip/a/')
+                Page(title=[blank], url='/about/')
+            """
+        )
+        self.assertEqual(str(site_navigation).strip(), expected)
+
+    def test_nav_readme_replaced_by_index(self):
+        nav_cfg = ["README.md", {"Guide": "guide/README.md"}, "api/README.md"]
+        cfg = load_config(nav=nav_cfg, site_url="http://example.com/")
+        files = Files(
+            [
+                File(s, cfg.docs_dir, cfg.site_dir, cfg.use_directory_urls)
+                for s in ("index.md", "guide/index.md", "api/index.html")
+            ]
+        )
+        with self.assertNoLogs("mkdocs", level="WARNING"):
+            site_navigation = get_navigation(files, cfg)
+        expected = dedent(
+            """
+            Page(title=[blank], url='/')
+            Page(title='Guide', url='/guide/')
+            Link(title='Api', url='api/')
+            """
+        )
+        self.assertEqual(str(site_navigation).strip(), expected)
+
     def test_nav_file_page_set_to_other_type(self):
         cfg = load_config(nav=[{"Home": "index.md"}], site_url="http://example.com/")
         file = File("index.md", cfg.docs_dir, cfg.site_dir, cfg.use_directory_urls)

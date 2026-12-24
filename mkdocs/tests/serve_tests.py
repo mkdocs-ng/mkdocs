@@ -176,6 +176,81 @@ class ServeTests(unittest.TestCase):
         config.plugins.on_startup.assert_called_once_with(command="serve", dirty=True)
 
     @tempdir()
+    def test_rebuild_rereads_config_from_stdin(self, temp_dir):
+        import io
+
+        config = self.make_config(temp_dir)
+        fresh_config = self.make_config(temp_dir)
+        server = mock.Mock()
+        server.bind.return_value = 8000
+        stdin = io.BytesIO(b"site_name: From stdin\n")
+        stdin.name = "<stdin>"
+        texts = []
+
+        def fake_load_config(config_file, **kwargs):
+            texts.append(config_file.read())
+            return [config, fresh_config][len(texts) - 1]
+
+        with contextlib.ExitStack() as stack:
+            stack.enter_context(
+                mock.patch(
+                    "mkdocs.commands.serve.load_config", side_effect=fake_load_config
+                )
+            )
+            stack.enter_context(mock.patch("mkdocs.commands.serve.build"))
+            mock_server_cls = stack.enter_context(
+                mock.patch(
+                    "mkdocs.commands.serve.LiveReloadServer", return_value=server
+                )
+            )
+            server.serve.side_effect = lambda **kwargs: (
+                mock_server_cls.call_args.kwargs["builder"]()
+            )
+            serve.serve(config_file=stdin)
+
+        self.assertEqual(texts, [b"site_name: From stdin\n"] * 2)
+
+    @tempdir()
+    def test_bind_error_is_a_clear_message(self, temp_dir):
+        import errno
+
+        from mkdocs.exceptions import Abort
+
+        cases = [
+            (errno.EADDRINUSE, "the port is already in use"),
+            (errno.EACCES, "permission denied"),
+            (10013, "Windows reserves some port ranges"),
+            (errno.EADDRNOTAVAIL, "is not an address of this computer"),
+            # Other errors show the system's message.
+            (errno.ENETUNREACH, "Some other reason"),
+        ]
+        for code, message in cases:
+            with self.subTest(code=code):
+                config = self.make_config(temp_dir, dev_addr=("127.0.0.1", 8123))
+                server = mock.Mock()
+                server.bind.side_effect = OSError(code, "Some other reason")
+                with contextlib.ExitStack() as stack:
+                    stack.enter_context(
+                        mock.patch(
+                            "mkdocs.commands.serve.load_config", return_value=config
+                        )
+                    )
+                    mock_build = stack.enter_context(
+                        mock.patch("mkdocs.commands.serve.build")
+                    )
+                    stack.enter_context(
+                        mock.patch(
+                            "mkdocs.commands.serve.LiveReloadServer",
+                            return_value=server,
+                        )
+                    )
+                    with self.assertRaises(Abort) as cm:
+                        serve.serve()
+                self.assertIn("Can't serve on 127.0.0.1:8123: ", str(cm.exception))
+                self.assertIn(message, str(cm.exception))
+                mock_build.assert_not_called()
+
+    @tempdir()
     def test_rebuilds_share_a_render_cache(self, temp_dir):
         from mkdocs.structure import render_cache
 
