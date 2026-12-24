@@ -71,7 +71,6 @@ A security fix for `mkdocs serve`, which also starts faster on large sites, and 
 
 ### Documentation
 
-* [Deploying your docs](../user-guide/deploying-your-docs.md) has ready-to-use setups for GitHub Actions, GitLab Pages and Cloudflare Pages. #235, upstream [#2144](https://github.com/mkdocs/mkdocs/issues/2144)
 * [Upstream Issues Fixed in MkDocs NG](fixed-upstream-issues.md) lists more of the upstream issues that MkDocs NG has fixed. #235
 
 ## Version 1.12.1 (2026-12-22)
