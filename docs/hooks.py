@@ -25,6 +25,9 @@ RELEASE_NOTES_SECTION_RE = re.compile(
     r"^## Version (?P<version>\S+) \([^)]+\)\s*$", re.MULTILINE
 )
 FENCED_CODE_BLOCK_RE = re.compile(r"(^```.*?^```[ \t]*$)", re.MULTILINE | re.DOTALL)
+UPSTREAM_REPO_URL_RE = re.compile(
+    re.escape(LEGACY_REPO_URL) + r"(?!/(?:issues|pull|discussions)/)"
+)
 ISSUE_REF_RE = re.compile(r"(?<![\w/`\[])#(?P<number>\d+)\b")
 VERSION_EXAMPLE_RE = re.compile(r"mkdocs, version \S+ from")
 COMPAT_CASES_MARKER = "<!-- compat-cases -->"
@@ -69,7 +72,8 @@ def _rewrite_issue_refs(text: str, repo_url: str) -> str:
 
 def _rewrite_release_notes_section(text: str, repo_url: str) -> str:
     def rewrite_chunk(chunk: str) -> str:
-        chunk = chunk.replace(LEGACY_REPO_URL, repo_url)
+        # Links to upstream issues, pull requests and discussions stay upstream.
+        chunk = UPSTREAM_REPO_URL_RE.sub(repo_url, chunk)
         chunk = chunk.replace(CURRENT_REPO_URL, repo_url)
         return _rewrite_issue_refs(chunk, repo_url)
 

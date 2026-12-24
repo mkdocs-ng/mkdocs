@@ -76,6 +76,14 @@ If there is no user issue, end the entry with the bare PR number reference such 
 
 If multiple user issues are relevant, include all issue references at the end of the same bullet.
 
+If the change fixes something reported to upstream MkDocs (`mkdocs/mkdocs`), add the upstream issue, pull request or discussion after this repository's reference as a full Markdown link, so readers can tell it was a long-standing upstream problem:
+
+```markdown
+* Built-in search splits search terms with the plugin's `separator` too. #235, upstream [#3410](https://github.com/mkdocs/mkdocs/issues/3410)
+```
+
+`docs/hooks.py` leaves such links pointing upstream. Also add a row for it to `docs/about/fixed-upstream-issues.md`. These links belong in the docs only: keep upstream references out of commit messages and pull request text, as `AGENTS.md` says.
+
 ## Verification
 
 After insertion, check:

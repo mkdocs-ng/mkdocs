@@ -1,5 +1,5 @@
 ---
-description: "Deploy an MkDocs site to GitHub Pages, Read the Docs or any host that serves static files."
+description: "Deploy an MkDocs site to GitHub Pages, GitLab Pages, Cloudflare Pages, Read the Docs or any host that serves static files, by hand or from CI."
 ---
 
 # Deploying your docs
@@ -47,6 +47,69 @@ run the command.
 WARNING:
 If there are untracked files or uncommitted work in the local repository where
 `mkdocs gh-deploy` is run, these will be included in the pages that are deployed.
+
+### With GitHub Actions
+
+To publish the site on every push instead of running `gh-deploy` by hand, let
+GitHub Actions build and deploy it. In the repository's **Settings → Pages**,
+set **Source** to **GitHub Actions**, list MkDocs NG and your plugins in a
+`requirements.txt` file (for example `mkdocs-ng` and `mkdocs-sumi`), and add
+this workflow as `.github/workflows/docs.yml`:
+
+```yaml
+name: docs
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: mkdocs build --strict
+      - if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+
+  deploy:
+    if: github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
+```
+
+Pull requests are built with `--strict` too, so a broken link fails the check
+before it reaches the site, but only pushes to `main` are deployed. Nothing is
+pushed to a `gh-pages` branch.
+
+To keep deploying to the `gh-pages` branch instead, for example because the
+repository already serves it, run `mkdocs gh-deploy --force` in the workflow and
+give the job `permissions: contents: write`. `--force` lets the push replace the
+branch, which is what you want when CI is the only thing that writes to it.
 
 ### Organization and User Pages
 
@@ -112,6 +175,50 @@ To keep the docs of older releases online next to the newest ones, deploy with
 [docs_dir]: ./configuration.md#docs_dir
 [CNAME file]: https://github.com/mkdocs-ng/mkdocs/blob/main/docs/CNAME
 [Troubleshooting custom domains]: https://help.github.com/articles/troubleshooting-custom-domains/
+
+## GitLab Pages
+
+[GitLab Pages] publishes the `public` directory of a CI job that is marked as
+the Pages job. Add this `.gitlab-ci.yml`, with the same `requirements.txt` as
+above:
+
+```yaml
+pages:
+  image: python:3.13
+  script:
+    - pip install -r requirements.txt
+    - mkdocs build --strict --site-dir public
+  pages: true
+  artifacts:
+    paths:
+      - public
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+```
+
+## Cloudflare Pages
+
+[Cloudflare Pages] can build the site itself: connect the repository in the
+Cloudflare dashboard, then set the build command to
+`pip install -r requirements.txt && mkdocs build` and the build output directory
+to `site`. Set the `PYTHON_VERSION` environment variable (for example `3.13`)
+if the default Python is older than MkDocs NG supports.
+
+To build in GitHub Actions and upload from there instead, replace the two
+`pages` steps and the `deploy` job of the workflow above with a step that runs
+`wrangler pages deploy`:
+
+```yaml
+      - if: github.event_name != 'pull_request'
+        uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy site --project-name=my-docs
+```
+
+[GitLab Pages]: https://docs.gitlab.com/user/project/pages/
+[Cloudflare Pages]: https://developers.cloudflare.com/pages/
 
 ## Read the Docs
 
