@@ -53,8 +53,8 @@ Upstream issue | Symptom | Fixed in
 -------------- | ------- | --------
 [#4032], [#4014], [#4055], [#4081] | With `click>=8.2`, `mkdocs serve` stopped watching for file changes, live reload only worked when `--livereload` was passed explicitly (often misdiagnosed as a WSL problem), and `use_directory_urls` was overridden. | 1.7.0 (#4), 1.7.3 (#60)
 [#3695] | `mkdocs serve` was slow on large sites: every edit rebuilt and rewrote the whole site. It now reuses unchanged pages and writes only changed files (with 1,000 pages an edit shows up in 2.2 s instead of 5.1 s), and its first build converts pages in parallel (a 3,000-page site is ready in 22 s instead of 40 s). | 1.11.0, 1.13.0
-[#4131], [#4207] | When the address given with `--dev-addr` was busy, or reserved by Windows (`WinError 10013`), `mkdocs serve` stopped with a Python traceback. It now says what is wrong and how to choose another port. | 1.13.0 (#PR)
-[#3972] | With the configuration read from standard input (`mkdocs serve -f -`), every rebuild after the first failed with "Config file '<stdin>' does not exist". The configuration is now kept for the rebuilds. | 1.13.0 (#PR)
+[#4131], [#4207] | When the address given with `--dev-addr` was busy, or reserved by Windows (`WinError 10013`), `mkdocs serve` stopped with a Python traceback. It now says what is wrong and how to choose another port. | 1.13.0 (#235)
+[#3972] | With the configuration read from standard input (`mkdocs serve -f -`), every rebuild after the first failed with "Config file '<stdin>' does not exist". The configuration is now kept for the rebuilds. | 1.13.0 (#235)
 [#2519] | Editor temporary files (vim swap files, `~` backups, Emacs auto-save) triggered pointless rebuilds. | 1.7.3 (#55)
 [#3496] | `mkdocs serve` failed when port 8000 was already in use, for example by another `mkdocs serve`. It now serves on the next free port (up to 8010) and says so. | 1.11.0
 [#3905] | `mkdocs serve` left its temporary site directory behind when stopped with `SIGTERM`, as in containers and process managers. It now cleans up on `SIGTERM` too. | 1.7.1 (#36)
@@ -87,7 +87,7 @@ Upstream issue | Symptom | Fixed in
 Upstream issue | Symptom | Fixed in
 -------------- | ------- | --------
 [#3213] | Titles with `&`, such as `Tom & Jerry`, showed up as `Tom &amp; Jerry` in the built-in search results. | 1.11.2 (#172)
-[#3410] | With a custom `separator` for the search plugin, such as `[\s\-\.]+`, the text was split with it but search terms weren't, so a search for `os.path` found nothing. Search terms are now split with the same separator. | 1.13.0 (#PR)
+[#3410] | With a custom `separator` for the search plugin, such as `[\s\-\.]+`, the text was split with it but search terms weren't, so a search for `os.path` found nothing. Search terms are now split with the same separator. | 1.13.0 (#235)
 [#3560] | Page and section titles with inline HTML, such as `# Hello <b>world</b>`, showed raw tags in search results. Tags are now stripped from search titles. | 1.7.3 (#53)
 [#3761] | With `lang: zh` the built-in search stopped with an error, because its Chinese word splitter only exists in Node.js; Japanese only found whole sentences. Chinese and Japanese text is now split into words with the browser's `Intl.Segmenter`. | 1.11.2 (#172)
 [#4106] | In browsers without Web Worker support, search replaced the page's global `window.postMessage` function, breaking other scripts that rely on it. The fallback now leaves it alone (and no longer depends on jQuery or on the site being served from the domain root). | 1.9.0 (#106)
@@ -98,11 +98,11 @@ Upstream issue | Symptom | Fixed in
 Upstream issue | Symptom | Fixed in
 -------------- | ------- | --------
 [#3450], [#3519] | The project's root directory couldn't be the `docs_dir`, so a small project couldn't keep its Markdown files next to `mkdocs.yml`. `docs_dir: .` now works; the config file and the `site_dir` are left out of the site. | 1.11.0
-[#3339] | When a folder had both `README.md` and an index file, the README was left out of the site, but a `nav` entry for it became a link titled "None" to a missing page. The entry now points to the index file that took its place. | 1.13.0 (#PR)
+[#3339] | When a folder had both `README.md` and an index file, the README was left out of the site, but a `nav` entry for it became a link titled "None" to a missing page. The entry now points to the index file that took its place. | 1.13.0 (#235)
 [#3356], [#3656] | Without a `nav` setting, a section was titled after its folder name even when the folder's index page had a proper title. Section titles now come from the index page's title. | 1.8.0 (#54)
 [#3551] | `page.is_homepage` was `False` for the home page when `nav` put it inside a section, so themes didn't treat it as the home page. | 1.11.2 (#170)
 [#3710] | When the same page was listed more than once in `nav` under different titles, every entry showed the title of the first one. Each entry now keeps its own title. | 1.9.0 (#103)
-[#3971] | Pages listed in `nav` but excluded with `exclude_docs`, or drafts listed in `draft_docs`, stayed in the navigation of the built site as links to pages that don't exist. `mkdocs build` now leaves them out of the navigation; `mkdocs serve` still shows drafts. | 1.13.0 (#PR)
+[#3971] | Pages listed in `nav` but excluded with `exclude_docs`, or drafts listed in `draft_docs`, stayed in the navigation of the built site as links to pages that don't exist. `mkdocs build` now leaves them out of the navigation; `mkdocs serve` still shows drafts. | 1.13.0 (#235)
 [#4026] | A `nav` entry that links to a section of a page (`page.md#anchor` or `page/#anchor`) was reported as "not found in the documentation files", failing `strict` builds; the `page.md#anchor` form also produced a broken link. Both forms now work without a warning. | 1.9.0 (#104)
 
 ## Validation
