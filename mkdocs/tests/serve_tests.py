@@ -1,7 +1,6 @@
 #!/usr/bin/env python
 
 import contextlib
-import os
 import signal
 import unittest
 from pathlib import Path
@@ -221,13 +220,14 @@ class ServeTests(unittest.TestCase):
             (errno.EADDRINUSE, "the port is already in use"),
             (errno.EACCES, "permission denied"),
             (errno.EADDRNOTAVAIL, "is not an address of this computer"),
-            (errno.ENETUNREACH, "Network is unreachable"),
+            # Other errors show the system's message.
+            (errno.ENETUNREACH, "Some other reason"),
         ]
         for code, message in cases:
             with self.subTest(code=code):
                 config = self.make_config(temp_dir, dev_addr=("127.0.0.1", 8123))
                 server = mock.Mock()
-                server.bind.side_effect = OSError(code, os.strerror(code))
+                server.bind.side_effect = OSError(code, "Some other reason")
                 with contextlib.ExitStack() as stack:
                     stack.enter_context(
                         mock.patch(
