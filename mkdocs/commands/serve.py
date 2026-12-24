@@ -45,6 +45,9 @@ def _is_loopback(host: str) -> bool:
         return False
 
 
+_WSAEACCES = 10013
+
+
 def _bind_error(host: str, port: int, error: OSError) -> str:
     address = f"[{host}]:{port}" if ":" in host else f"{host}:{port}"
     if error.errno == errno.EADDRINUSE:
@@ -53,7 +56,8 @@ def _bind_error(host: str, port: int, error: OSError) -> str:
             "another 'mkdocs serve'. Stop that server, or choose another port with "
             f"'--dev-addr {host}:PORT'."
         )
-    if error.errno == errno.EACCES:
+    # Windows reports a reserved or forbidden port as WSAEACCES (WinError 10013).
+    if error.errno in (errno.EACCES, _WSAEACCES):
         return (
             f"Can't serve on {address}: permission denied. Ports below 1024 need "
             "administrator rights, and Windows reserves some port ranges for itself "

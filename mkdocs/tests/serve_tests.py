@@ -219,6 +219,7 @@ class ServeTests(unittest.TestCase):
         cases = [
             (errno.EADDRINUSE, "the port is already in use"),
             (errno.EACCES, "permission denied"),
+            (10013, "Windows reserves some port ranges"),
             (errno.EADDRNOTAVAIL, "is not an address of this computer"),
             # Other errors show the system's message.
             (errno.ENETUNREACH, "Some other reason"),
