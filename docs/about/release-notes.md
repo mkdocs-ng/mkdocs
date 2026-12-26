@@ -47,9 +47,9 @@ without checking every plugin first:
 Who maintains MkDocs NG and what happens if they step away is described in
 [Governance](governance.md).
 
-## Version 1.13.0 (2026-xx-xx)
+## Version 1.13.0 (2026-12-27)
 
-A security fix for `mkdocs serve`, which also starts faster on large sites, and fixes for search, the navigation and `mkdocs serve` that were reported upstream.
+A security fix and a faster start for `mkdocs serve`, plus fixes for long-standing upstream bugs in search, the navigation and `mkdocs serve`.
 
 ### Security
 
