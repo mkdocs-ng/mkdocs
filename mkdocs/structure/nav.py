@@ -1,20 +1,21 @@
 from __future__ import annotations
 
 import logging
+import posixpath
 from typing import TYPE_CHECKING, TypeVar
 from urllib.parse import urlsplit
 
 from mkdocs.exceptions import BuildError
 from mkdocs.structure import StructureItem
-from mkdocs.structure.files import file_sort_key
+from mkdocs.structure.files import File, file_sort_key
 from mkdocs.structure.pages import Page, _AbsoluteLinksValidationValue
 from mkdocs.utils import nest_paths
 
 if TYPE_CHECKING:
-    from collections.abc import Iterator
+    from collections.abc import Callable, Iterator
 
     from mkdocs.config.defaults import MkDocsConfig
-    from mkdocs.structure.files import Files
+    from mkdocs.structure.files import Files, InclusionLevel
 
 
 log = logging.getLogger(__name__)
@@ -169,8 +170,19 @@ class PageAlias(StructureItem):
     """Behaves like a "page" object. Always `True` for page aliases."""
 
 
-def get_navigation(files: Files, config: MkDocsConfig) -> Navigation:
-    """Build site navigation from config and files."""
+def get_navigation(
+    files: Files,
+    config: MkDocsConfig,
+    *,
+    inclusion: Callable[[InclusionLevel], bool] | None = None,
+) -> Navigation:
+    """
+    Build site navigation from config and files.
+
+    With `inclusion`, entries for pages that this build doesn't output, such as
+    excluded files or drafts in `mkdocs build`, are left out of the navigation,
+    and so are sections left empty by that.
+    """
     documentation_pages = files.documentation_pages()
     nav_config = config["nav"]
     if nav_config is None:
@@ -181,6 +193,8 @@ def get_navigation(files: Files, config: MkDocsConfig) -> Navigation:
     items = _data_to_navigation(nav_config, files, config, set())
     if not isinstance(items, list):
         items = [items]
+    if inclusion is not None:
+        items = _drop_pages_not_built(items, inclusion)
 
     # Get only the pages from the navigation, ignoring any sections and links.
     pages = _get_by_type(items, Page)
@@ -209,6 +223,8 @@ def get_navigation(files: Files, config: MkDocsConfig) -> Navigation:
     page_urls: set[str] = set()
     for file in documentation_pages:
         page_urls.update(url.rstrip("/") for url in (file.url, file.dest_uri))
+    for file in files.static_pages():
+        page_urls.add(file.url.rstrip("/"))
 
     links = _get_by_type(items, Link)
     for link in links:
@@ -310,7 +326,56 @@ def _data_to_navigation(
         and not file.inclusion.is_excluded()
     ):
         return Link(title, f"{file.url}#{anchor}")
+    # A README.md that was left out because the folder has an index file: point
+    # the entry at that index file, whose URL the README would have had.
+    if index := _replaced_readme(lookup_path, files, config):
+        if index.is_documentation_page():
+            return _data_to_navigation((title, index.src_uri), files, config, seen)
+        if title is None:
+            folder = posixpath.basename(posixpath.dirname(index.src_uri))
+            title = folder.replace("-", " ").replace("_", " ") or "Home"
+            if title.lower() == title:
+                title = title.capitalize()
+        return Link(title, index.url)
     return Link(title, path)
+
+
+def _drop_pages_not_built(
+    items: list, inclusion: Callable[[InclusionLevel], bool]
+) -> list:
+    kept = []
+    for item in items:
+        if isinstance(item, PageAlias):
+            page = item.page
+        elif isinstance(item, Page):
+            page = item
+        else:
+            page = None
+        if page is not None and not inclusion(page.file.inclusion):
+            continue
+        if isinstance(item, Section):
+            item.children = _drop_pages_not_built(item.children, inclusion)
+            if not item.children:
+                continue
+        kept.append(item)
+    return kept
+
+
+def _replaced_readme(path: str, files: Files, config: MkDocsConfig) -> File | None:
+    """The index file that took the place of the README at `path` in the site, if any."""
+    if not posixpath.basename(path).startswith("README"):
+        return None
+    try:
+        dest_uri = File(
+            path, config.docs_dir, config.site_dir, config.use_directory_urls
+        ).dest_uri
+    except Exception:  # pragma: no cover - a path File() can't take
+        return None
+    folder = posixpath.dirname(path)
+    for file in files:
+        if file.dest_uri == dest_uri and posixpath.dirname(file.src_uri) == folder:
+            return file
+    return None
 
 
 T = TypeVar("T")

@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import errno
+import io
 import ipaddress
 import logging
 import shutil
@@ -12,6 +14,7 @@ from urllib.parse import urlsplit
 from mkdocs import _select_languages
 from mkdocs.commands.build import build
 from mkdocs.config import load_config
+from mkdocs.exceptions import Abort
 from mkdocs.livereload import LiveReloadServer, _serve_url
 from mkdocs.structure import prerender, render_cache
 from mkdocs.utils import output
@@ -42,6 +45,33 @@ def _is_loopback(host: str) -> bool:
         return False
 
 
+_WSAEACCES = 10013
+
+
+def _bind_error(host: str, port: int, error: OSError) -> str:
+    address = f"[{host}]:{port}" if ":" in host else f"{host}:{port}"
+    if error.errno == errno.EADDRINUSE:
+        return (
+            f"Can't serve on {address}: the port is already in use, for example by "
+            "another 'mkdocs serve'. Stop that server, or choose another port with "
+            f"'--dev-addr {host}:PORT'."
+        )
+    # Windows reports a reserved or forbidden port as WSAEACCES (WinError 10013).
+    if error.errno in (errno.EACCES, _WSAEACCES):
+        return (
+            f"Can't serve on {address}: permission denied. Ports below 1024 need "
+            "administrator rights, and Windows reserves some port ranges for itself "
+            "(see 'netsh interface ipv4 show excludedportrange protocol=tcp'). "
+            f"Choose another port with '--dev-addr {host}:PORT'."
+        )
+    if error.errno == errno.EADDRNOTAVAIL:
+        return (
+            f"Can't serve on {address}: {host} is not an address of this computer. "
+            "Use 127.0.0.1 to serve on this computer only, or 0.0.0.0 for every network."
+        )
+    return f"Can't serve on {address}: {error.strerror or error}"
+
+
 def serve(
     config_file: str | IO | None = None,
     livereload: bool = True,
@@ -65,9 +95,24 @@ def serve(
     # Create a temporary build directory, and set some options to serve it
     site_dir = tempfile.mkdtemp(prefix="mkdocs_")
 
+    # A config read from stdin or a pipe can't be read again for the rebuilds:
+    # keep its text.
+    config_text: bytes | None = None
+    if (
+        config_file is not None
+        and not isinstance(config_file, str)
+        and not getattr(config_file, "closed", False)
+        and not isfile(getattr(config_file, "name", None) or "")
+    ):
+        config_text = config_file.read()
+        if isinstance(config_text, str):
+            config_text = config_text.encode("utf-8")
+
     def get_config():
         config = load_config(
-            config_file=config_file,
+            config_file=io.BytesIO(config_text)
+            if config_text is not None
+            else config_file,
             site_dir=site_dir,
             **kwargs,
         )
@@ -131,9 +176,12 @@ def serve(
         try:
             # Bind before the first build, so that the site is built for the
             # port it is served on. A busy default port falls back to the next.
-            port = server.bind(
-                try_next_ports=_PORT_FALLBACKS if port == _DEFAULT_PORT else 0
-            )
+            try:
+                port = server.bind(
+                    try_next_ports=_PORT_FALLBACKS if port == _DEFAULT_PORT else 0
+                )
+            except OSError as e:
+                raise Abort(_bind_error(host, port, e)) from None
             config.site_url = serve_url = _serve_url(host, port, mount_path)
             if site_url and not _is_loopback(host):
                 # Serving to other machines often means `serve` is being used

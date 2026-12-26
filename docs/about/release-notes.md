@@ -49,7 +49,7 @@ Who maintains MkDocs NG and what happens if they step away is described in
 
 ## Version 1.13.0 (2026-xx-xx)
 
-A security fix for `mkdocs serve`, which also starts faster on large sites.
+A security fix for `mkdocs serve`, which also starts faster on large sites, and fixes for search, the navigation and `mkdocs serve` that were reported upstream.
 
 ### Security
 
@@ -63,6 +63,15 @@ A security fix for `mkdocs serve`, which also starts faster on large sites.
 ### Fixed
 
 * A raw HTML block with many unclosed tags, such as `<a <a <a …`, no longer slows the build down: 24 KB of them took about 10 seconds, and longer blocks took minutes. #234
+* Built-in search splits search terms with the plugin's `separator` too: with `.` in it, a search for `os.path` found nothing. #235, upstream [#3410](https://github.com/mkdocs/mkdocs/issues/3410)
+* `mkdocs build` leaves pages excluded with `exclude_docs`, and drafts, out of the navigation instead of linking to pages that don't exist. `mkdocs serve` still shows drafts. #235, upstream [#3971](https://github.com/mkdocs/mkdocs/issues/3971)
+* A `nav` entry for a `README.md` that gave way to the folder's index file points to that index file instead of a link titled "None". #235, upstream [#3339](https://github.com/mkdocs/mkdocs/issues/3339)
+* `mkdocs serve` says why it can't use the address in `--dev-addr`, such as a busy port or one reserved by Windows, instead of showing a traceback. #235, upstream [#4131](https://github.com/mkdocs/mkdocs/issues/4131)
+* `mkdocs serve -f -` keeps the configuration read from standard input for its rebuilds, which failed with "Config file '<stdin>' does not exist". #235, upstream [#3972](https://github.com/mkdocs/mkdocs/issues/3972)
+
+### Documentation
+
+* [Upstream Issues Fixed in MkDocs NG](fixed-upstream-issues.md) lists more of the upstream issues that MkDocs NG has fixed. #235
 
 ## Version 1.12.1 (2026-12-22)
 

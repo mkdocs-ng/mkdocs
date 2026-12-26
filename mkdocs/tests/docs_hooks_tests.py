@@ -98,6 +98,7 @@ class DocsHooksTests(unittest.TestCase):
 
             * Current release fix #4
             * Compare: https://github.com/mkdocs/mkdocs/compare/1.6.1...1.7.0
+            * Upstream: [#3410](https://github.com/mkdocs/mkdocs/issues/3410)
 
             ## Version 1.6.1 (2024-08-30)
 
@@ -124,6 +125,9 @@ class DocsHooksTests(unittest.TestCase):
         self.assertIn("[#4](https://github.com/mkdocs-ng/mkdocs/issues/4)", rendered)
         self.assertIn(
             "https://github.com/mkdocs-ng/mkdocs/compare/1.6.1...1.7.0", rendered
+        )
+        self.assertIn(
+            "Upstream: [#3410](https://github.com/mkdocs/mkdocs/issues/3410)", rendered
         )
         self.assertIn("[#3795](https://github.com/mkdocs/mkdocs/issues/3795)", rendered)
         self.assertIn(

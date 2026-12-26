@@ -2,6 +2,8 @@
 
 import json
 import os
+import shutil
+import subprocess
 import unittest
 from unittest import mock
 
@@ -921,3 +923,43 @@ class SearchIndexTests(unittest.TestCase):
         self.assertEqual(len(index._entries), 2)
         self.assertEqual(index._entries[0]["title"], "The mkdocs Project")
         self.assertEqual(index._entries[1]["title"], "Heading 1")
+
+
+@unittest.skipUnless(shutil.which("node"), "node is not installed")
+class SearchWorkerTests(unittest.TestCase):
+    def _search(self, config, query):
+        """Build the index in worker.js with node and return the matching locations."""
+        template_dir = os.path.join(
+            os.path.dirname(search.__file__), "templates", "search"
+        )
+        data = {
+            "config": config,
+            "docs": [
+                {"location": "api/", "title": "API", "text": "Call os.path.join here."}
+            ],
+        }
+        script = f"""
+            const fs = require('fs');
+            const vm = require('vm');
+            const sandbox = {{ console: {{ log() {{}}, error() {{}} }}, base_url: '.' }};
+            vm.createContext(sandbox);
+            vm.runInContext(fs.readFileSync({os.path.join(template_dir, "lunr.js")!r}, 'utf8'), sandbox);
+            vm.runInContext(fs.readFileSync({os.path.join(template_dir, "worker.js")!r}, 'utf8'), sandbox);
+            sandbox.onWorkerMessage = () => {{}};
+            sandbox.data = {json.dumps(data)};
+            vm.runInContext('onScriptsLoaded()', sandbox);
+            const results = vm.runInContext('search(' + JSON.stringify({query!r}) + ')', sandbox);
+            process.stdout.write(JSON.stringify(results.map(r => r.location)));
+        """
+        result = subprocess.run(
+            ["node", "-e", script], check=True, capture_output=True, text=True
+        )
+        return json.loads(result.stdout)
+
+    def test_configured_separator_splits_query(self):
+        # Without '.' in the separator, 'os.path.join' is one word.
+        self.assertEqual(self._search({"separator": r"[\s\-]+"}, "path"), [])
+        config = {"separator": r"[\s\-\.]+"}
+        self.assertEqual(self._search(config, "path"), ["api/"])
+        # The search terms are split with the configured separator too.
+        self.assertEqual(self._search(config, "os.path"), ["api/"])

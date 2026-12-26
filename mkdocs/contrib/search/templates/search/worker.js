@@ -93,6 +93,10 @@ function onScriptsLoaded () {
   console.log('All search scripts loaded, building Lunr index...');
   if (data.config && data.config.separator && data.config.separator.length) {
     lunr.tokenizer.separator = new RegExp(data.config.separator);
+    // lunr copies the default separator into its query parser when it loads,
+    // so split search terms with the configured one too: with '.' in the
+    // separator, a search for 'os.path' looks for 'os' and 'path'.
+    lunr.QueryLexer.termSeparator = lunr.tokenizer.separator;
   }
   if (cjkLocale && lunr.cjk) {
     var baseTokenizer = lunr.tokenizer;

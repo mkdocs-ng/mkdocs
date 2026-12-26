@@ -456,7 +456,7 @@ def _build(
         # If plugins have added files but haven't set their inclusion level, calculate it again.
         set_exclusions(files, config)
 
-        nav = get_navigation(files, config)
+        nav = get_navigation(files, config, inclusion=inclusion)
 
         # Run `nav` plugin events.
         nav = config.plugins.on_nav(nav, config=config, files=files)
