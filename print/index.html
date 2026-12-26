@@ -84,7 +84,7 @@
         <div class="sumi-print-actions"><button class="sumi-btn sumi-btn--primary" type="button" data-sumi-print><svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg>Print</button></div>
         <h1>MkDocs NG</h1>
         <p class="sumi-print-lead">Write Markdown. Ship docs. The maintained MkDocs that keeps your plugins working.</p>
-        <p class="sumi-print-date">December 23, 2026</p>
+        <p class="sumi-print-date">December 26, 2026</p>
       </header>
       <nav class="sumi-print-toc">
         <h2>Contents</h2>
@@ -5222,7 +5222,7 @@ defined by the <a href="../user-guide/configuration/#nav">nav</a> configuration 
 
     <div class="doc doc-contents first">
 
-        <p>The <autoref backlink-anchor="mkdocs.structure.nav.Navigation.homepage" backlink-type="referenced-by" domain="py" filepath="/home/runner/work/mkdocs/mkdocs/mkdocs/structure/nav.py" identifier="mkdocs.structure.pages.Page" lineno="37" origin="mkdocs.structure.nav.Navigation.homepage" role="attr">page</autoref> object for the homepage of the site.</p>
+        <p>The <autoref backlink-anchor="mkdocs.structure.nav.Navigation.homepage" backlink-type="referenced-by" domain="py" filepath="/home/runner/work/mkdocs/mkdocs/mkdocs/structure/nav.py" identifier="mkdocs.structure.pages.Page" lineno="38" origin="mkdocs.structure.nav.Navigation.homepage" role="attr">page</autoref> object for the homepage of the site.</p>
 
     </div>
 
@@ -5244,7 +5244,7 @@ defined by the <a href="../user-guide/configuration/#nav">nav</a> configuration 
 
     <div class="doc doc-contents first">
 
-        <p>A flat list of all <autoref backlink-anchor="mkdocs.structure.nav.Navigation.pages" backlink-type="referenced-by" domain="py" filepath="/home/runner/work/mkdocs/mkdocs/mkdocs/structure/nav.py" identifier="mkdocs.structure.pages.Page" lineno="40" origin="mkdocs.structure.nav.Navigation.pages" role="attr">page</autoref> objects contained in the navigation.</p>
+        <p>A flat list of all <autoref backlink-anchor="mkdocs.structure.nav.Navigation.pages" backlink-type="referenced-by" domain="py" filepath="/home/runner/work/mkdocs/mkdocs/mkdocs/structure/nav.py" identifier="mkdocs.structure.pages.Page" lineno="41" origin="mkdocs.structure.nav.Navigation.pages" role="attr">page</autoref> objects contained in the navigation.</p>
 
     </div>
 
@@ -11158,7 +11158,7 @@ without checking every plugin first:</p>
 <p>Who maintains MkDocs NG and what happens if they step away is described in
 <a href="../about/governance/">Governance</a>.</p>
 <h2 id="p-about-release-notes--version-1130-2026-xx-xx">Version 1.13.0 (2026-xx-xx)<a class="headerlink" href="#p-about-release-notes--version-1130-2026-xx-xx" title="Permanent link"></a></h2>
-<p>A security fix for <code>mkdocs serve</code>, which also starts faster on large sites.</p>
+<p>A security fix for <code>mkdocs serve</code>, which also starts faster on large sites, and fixes for search, the navigation and <code>mkdocs serve</code> that were reported upstream.</p>
 <h3 id="p-about-release-notes--security">Security<a class="headerlink" href="#p-about-release-notes--security" title="Permanent link"></a></h3>
 <ul>
 <li><code>mkdocs serve</code> only answers requests for <code>localhost</code>, IP addresses, the host of <code>dev_addr</code> and the names you allow, and refuses others with <code>403 Forbidden</code>. Before, a web page could point its own name at your computer and read the preview of docs you haven't published (DNS rebinding). Add the name of a proxy or container in front of the server with the new <code>dev_allowed_hosts</code> option or <code>mkdocs serve --allowed-host</code>. Listening on every interface (<code>-a 0.0.0.0:8000</code>) answers every name, as before. <a href="https://github.com/mkdocs-ng/mkdocs/issues/231" rel="external">#231</a></li>
@@ -11171,6 +11171,15 @@ without checking every plugin first:</p>
 <h3 id="p-about-release-notes--fixed">Fixed<a class="headerlink" href="#p-about-release-notes--fixed" title="Permanent link"></a></h3>
 <ul>
 <li>A raw HTML block with many unclosed tags, such as <code>&lt;a &lt;a &lt;a …</code>, no longer slows the build down: 24 KB of them took about 10 seconds, and longer blocks took minutes. <a href="https://github.com/mkdocs-ng/mkdocs/issues/234" rel="external">#234</a></li>
+<li>Built-in search splits search terms with the plugin's <code>separator</code> too: with <code>.</code> in it, a search for <code>os.path</code> found nothing. <a href="https://github.com/mkdocs-ng/mkdocs/issues/235" rel="external">#235</a>, upstream <a href="https://github.com/mkdocs/mkdocs/issues/3410" rel="external">#3410</a></li>
+<li><code>mkdocs build</code> leaves pages excluded with <code>exclude_docs</code>, and drafts, out of the navigation instead of linking to pages that don't exist. <code>mkdocs serve</code> still shows drafts. <a href="https://github.com/mkdocs-ng/mkdocs/issues/235" rel="external">#235</a>, upstream <a href="https://github.com/mkdocs/mkdocs/issues/3971" rel="external">#3971</a></li>
+<li>A <code>nav</code> entry for a <code>README.md</code> that gave way to the folder's index file points to that index file instead of a link titled "None". <a href="https://github.com/mkdocs-ng/mkdocs/issues/235" rel="external">#235</a>, upstream <a href="https://github.com/mkdocs/mkdocs/issues/3339" rel="external">#3339</a></li>
+<li><code>mkdocs serve</code> says why it can't use the address in <code>--dev-addr</code>, such as a busy port or one reserved by Windows, instead of showing a traceback. <a href="https://github.com/mkdocs-ng/mkdocs/issues/235" rel="external">#235</a>, upstream <a href="https://github.com/mkdocs/mkdocs/issues/4131" rel="external">#4131</a></li>
+<li><code>mkdocs serve -f -</code> keeps the configuration read from standard input for its rebuilds, which failed with "Config file '<stdin>' does not exist". <a href="https://github.com/mkdocs-ng/mkdocs/issues/235" rel="external">#235</a>, upstream <a href="https://github.com/mkdocs/mkdocs/issues/3972" rel="external">#3972</a></li>
+</ul>
+<h3 id="p-about-release-notes--documentation">Documentation<a class="headerlink" href="#p-about-release-notes--documentation" title="Permanent link"></a></h3>
+<ul>
+<li><a href="../about/fixed-upstream-issues/">Upstream Issues Fixed in MkDocs NG</a> lists more of the upstream issues that MkDocs NG has fixed. <a href="https://github.com/mkdocs-ng/mkdocs/issues/235" rel="external">#235</a></li>
 </ul>
 <h2 id="p-about-release-notes--version-1121-2026-12-22">Version 1.12.1 (2026-12-22)<a class="headerlink" href="#p-about-release-notes--version-1121-2026-12-22" title="Permanent link"></a></h2>
 <p>A fix release for the built-in themes: the <code>readthedocs</code> sidebar shows every top-level heading of a page, and <code>mkdocs</code> theme tables can opt out of Bootstrap styling.</p>
@@ -11179,7 +11188,7 @@ without checking every plugin first:</p>
 <li>On a page with several top-level headings, the <code>readthedocs</code> theme's sidebar lists all of them with their sections, not only the sections under the first one. A page with one title heading looks the same as before. <a href="https://github.com/mkdocs-ng/mkdocs/issues/225" rel="external">#225</a></li>
 <li>The <code>mkdocs</code> theme leaves tables marked with the <code>no-bootstrap-table</code> class, or inside an element marked with it, without its Bootstrap table styling. <a href="https://github.com/mkdocs-ng/mkdocs/issues/225" rel="external">#225</a></li>
 </ul>
-<h3 id="p-about-release-notes--documentation">Documentation<a class="headerlink" href="#p-about-release-notes--documentation" title="Permanent link"></a></h3>
+<h3 id="p-about-release-notes--documentation_1">Documentation<a class="headerlink" href="#p-about-release-notes--documentation_1" title="Permanent link"></a></h3>
 <ul>
 <li><a href="../user-guide/deploying-your-docs/#read-the-docs">Deploying your docs</a>: Read the Docs' built-in MkDocs build runs MkDocs NG with no custom build steps. <a href="https://github.com/mkdocs-ng/mkdocs/issues/225" rel="external">#225</a></li>
 <li>New page <a href="../user-guide/migrating-from-properdocs/">Migrating from ProperDocs</a>: the steps to move a ProperDocs site to MkDocs NG, with the docs of the <code>holidays</code> library as an example. <a href="https://github.com/mkdocs-ng/mkdocs/issues/227" rel="external">#227</a></li>
@@ -11306,7 +11315,7 @@ without checking every plugin first:</p>
 <li>The <code>mkdocs</code> command keeps working when a plugin pulls in upstream MkDocs 2.0 pre-releases. <a href="https://github.com/mkdocs-ng/mkdocs/issues/127" rel="external">#127</a></li>
 <li>Fix the Material blog plugin crashing with <code>TypeError: _data_to_navigation()</code> on posts that set <code>links</code>. <a href="https://github.com/mkdocs-ng/mkdocs/issues/129" rel="external">#129</a></li>
 </ul>
-<h3 id="p-about-release-notes--documentation_1">Documentation<a class="headerlink" href="#p-about-release-notes--documentation_1" title="Permanent link"></a></h3>
+<h3 id="p-about-release-notes--documentation_2">Documentation<a class="headerlink" href="#p-about-release-notes--documentation_2" title="Permanent link"></a></h3>
 <ul>
 <li>The documentation moved to <a href="https://mkdocs-ng.org/" rel="external">https://mkdocs-ng.org/</a>; old links redirect. <a href="https://github.com/mkdocs-ng/mkdocs/issues/147" rel="external">#147</a></li>
 <li>New <a href="../user-guide/migrating/">Switching to MkDocs NG</a> and <a href="../about/comparison/">comparison</a> pages, and <a href="#p-about-release-notes--versioning-and-support">versioning and support</a> rules. <a href="https://github.com/mkdocs-ng/mkdocs/issues/128" rel="external">#128</a> <a href="https://github.com/mkdocs-ng/mkdocs/issues/142" rel="external">#142</a></li>
@@ -13553,6 +13562,16 @@ the details.</p>
 <td><code>click</code> 8.2 or later changed how the <code>serve</code> options are read</td>
 <td>1.7.3</td>
 </tr>
+<tr>
+<td><code>OSError: [Errno 98] Address already in use</code> or <code>[WinError 10013]</code> with a traceback from <code>mkdocs serve</code></td>
+<td>The address in <code>--dev-addr</code> is busy, or reserved by Windows</td>
+<td>1.13.0</td>
+</tr>
+<tr>
+<td><code>Config file '&lt;stdin&gt;' does not exist</code> on every rebuild of <code>mkdocs serve -f -</code></td>
+<td>The configuration read from standard input was read again for each rebuild</td>
+<td>1.13.0</td>
+</tr>
 </tbody>
 </table>
 </div>
@@ -13567,6 +13586,11 @@ the details.</p>
 </tr>
 </thead>
 <tbody>
+<tr>
+<td><a href="https://github.com/mkdocs/mkdocs/issues/4050" rel="external">#4050</a></td>
+<td>MkDocs depended on <code>mergedeep</code>, which is no longer maintained, to merge inherited configuration files. It is replaced by a small helper inside MkDocs NG.</td>
+<td>1.7.1 (<a class="gh-link gh-issue" href="https://github.com/mkdocs-ng/mkdocs/issues/29" rel="external" title="GitHub Issue mkdocs-ng/mkdocs #29">#29</a>)</td>
+</tr>
 <tr>
 <td><a href="https://github.com/mkdocs/mkdocs/issues/2624" rel="external">#2624</a></td>
 <td><code>INHERIT</code> accepted a single parent file, so splitting a configuration into several files required chaining them one after another. It now accepts a list of files.</td>
@@ -13619,6 +13643,21 @@ the details.</p>
 <td><a href="https://github.com/mkdocs/mkdocs/issues/4032" rel="external">#4032</a>, <a href="https://github.com/mkdocs/mkdocs/issues/4014" rel="external">#4014</a>, <a href="https://github.com/mkdocs/mkdocs/issues/4055" rel="external">#4055</a>, <a href="https://github.com/mkdocs/mkdocs/issues/4081" rel="external">#4081</a></td>
 <td>With <code>click&gt;=8.2</code>, <code>mkdocs serve</code> stopped watching for file changes, live reload only worked when <code>--livereload</code> was passed explicitly (often misdiagnosed as a WSL problem), and <code>use_directory_urls</code> was overridden.</td>
 <td>1.7.0 (<a class="gh-link gh-issue" href="https://github.com/mkdocs-ng/mkdocs/issues/4" rel="external" title="GitHub Issue mkdocs-ng/mkdocs #4">#4</a>), 1.7.3 (<a class="gh-link gh-issue" href="https://github.com/mkdocs-ng/mkdocs/issues/60" rel="external" title="GitHub Issue mkdocs-ng/mkdocs #60">#60</a>)</td>
+</tr>
+<tr>
+<td><a href="https://github.com/mkdocs/mkdocs/issues/3695" rel="external">#3695</a></td>
+<td><code>mkdocs serve</code> was slow on large sites: every edit rebuilt and rewrote the whole site. It now reuses unchanged pages and writes only changed files (with 1,000 pages an edit shows up in 2.2 s instead of 5.1 s), and its first build converts pages in parallel (a 3,000-page site is ready in 22 s instead of 40 s).</td>
+<td>1.11.0, 1.13.0</td>
+</tr>
+<tr>
+<td><a href="https://github.com/mkdocs/mkdocs/issues/4131" rel="external">#4131</a>, <a href="https://github.com/mkdocs/mkdocs/pull/4207" rel="external">#4207</a></td>
+<td>When the address given with <code>--dev-addr</code> was busy, or reserved by Windows (<code>WinError 10013</code>), <code>mkdocs serve</code> stopped with a Python traceback. It now says what is wrong and how to choose another port.</td>
+<td>1.13.0 (<a class="gh-link gh-issue" href="https://github.com/mkdocs-ng/mkdocs/issues/235" rel="external" title="GitHub Issue mkdocs-ng/mkdocs #235">#235</a>)</td>
+</tr>
+<tr>
+<td><a href="https://github.com/mkdocs/mkdocs/issues/3972" rel="external">#3972</a></td>
+<td>With the configuration read from standard input (<code>mkdocs serve -f -</code>), every rebuild after the first failed with "Config file '<stdin>' does not exist". The configuration is now kept for the rebuilds.</td>
+<td>1.13.0 (<a class="gh-link gh-issue" href="https://github.com/mkdocs-ng/mkdocs/issues/235" rel="external" title="GitHub Issue mkdocs-ng/mkdocs #235">#235</a>)</td>
 </tr>
 <tr>
 <td><a href="https://github.com/mkdocs/mkdocs/issues/2519" rel="external">#2519</a></td>
@@ -13748,6 +13787,11 @@ the details.</p>
 <td>1.11.2 (<a class="gh-link gh-issue" href="https://github.com/mkdocs-ng/mkdocs/issues/172" rel="external" title="GitHub Issue mkdocs-ng/mkdocs #172">#172</a>)</td>
 </tr>
 <tr>
+<td><a href="https://github.com/mkdocs/mkdocs/issues/3410" rel="external">#3410</a></td>
+<td>With a custom <code>separator</code> for the search plugin, such as <code>[\s\-\.]+</code>, the text was split with it but search terms weren't, so a search for <code>os.path</code> found nothing. Search terms are now split with the same separator.</td>
+<td>1.13.0 (<a class="gh-link gh-issue" href="https://github.com/mkdocs-ng/mkdocs/issues/235" rel="external" title="GitHub Issue mkdocs-ng/mkdocs #235">#235</a>)</td>
+</tr>
+<tr>
 <td><a href="https://github.com/mkdocs/mkdocs/pull/3560" rel="external">#3560</a></td>
 <td>Page and section titles with inline HTML, such as <code># Hello &lt;b&gt;world&lt;/b&gt;</code>, showed raw tags in search results. Tags are now stripped from search titles.</td>
 <td>1.7.3 (<a class="gh-link gh-issue" href="https://github.com/mkdocs-ng/mkdocs/issues/53" rel="external" title="GitHub Issue mkdocs-ng/mkdocs #53">#53</a>)</td>
@@ -13782,9 +13826,19 @@ the details.</p>
 </thead>
 <tbody>
 <tr>
-<td><a href="https://github.com/mkdocs/mkdocs/issues/3450" rel="external">#3450</a></td>
+<td><a href="https://github.com/mkdocs/mkdocs/issues/3450" rel="external">#3450</a>, <a href="https://github.com/mkdocs/mkdocs/pull/3519" rel="external">#3519</a></td>
 <td>The project's root directory couldn't be the <code>docs_dir</code>, so a small project couldn't keep its Markdown files next to <code>mkdocs.yml</code>. <code>docs_dir: .</code> now works; the config file and the <code>site_dir</code> are left out of the site.</td>
 <td>1.11.0</td>
+</tr>
+<tr>
+<td><a href="https://github.com/mkdocs/mkdocs/issues/3339" rel="external">#3339</a></td>
+<td>When a folder had both <code>README.md</code> and an index file, the README was left out of the site, but a <code>nav</code> entry for it became a link titled "None" to a missing page. The entry now points to the index file that took its place.</td>
+<td>1.13.0 (<a class="gh-link gh-issue" href="https://github.com/mkdocs-ng/mkdocs/issues/235" rel="external" title="GitHub Issue mkdocs-ng/mkdocs #235">#235</a>)</td>
+</tr>
+<tr>
+<td><a href="https://github.com/mkdocs/mkdocs/issues/3356" rel="external">#3356</a>, <a href="https://github.com/mkdocs/mkdocs/pull/3656" rel="external">#3656</a></td>
+<td>Without a <code>nav</code> setting, a section was titled after its folder name even when the folder's index page had a proper title. Section titles now come from the index page's title.</td>
+<td>1.8.0 (<a class="gh-link gh-issue" href="https://github.com/mkdocs-ng/mkdocs/issues/54" rel="external" title="GitHub Issue mkdocs-ng/mkdocs #54">#54</a>)</td>
 </tr>
 <tr>
 <td><a href="https://github.com/mkdocs/mkdocs/issues/3551" rel="external">#3551</a></td>
@@ -13795,6 +13849,11 @@ the details.</p>
 <td><a href="https://github.com/mkdocs/mkdocs/issues/3710" rel="external">#3710</a></td>
 <td>When the same page was listed more than once in <code>nav</code> under different titles, every entry showed the title of the first one. Each entry now keeps its own title.</td>
 <td>1.9.0 (<a class="gh-link gh-issue" href="https://github.com/mkdocs-ng/mkdocs/issues/103" rel="external" title="GitHub Issue mkdocs-ng/mkdocs #103">#103</a>)</td>
+</tr>
+<tr>
+<td><a href="https://github.com/mkdocs/mkdocs/issues/3971" rel="external">#3971</a></td>
+<td>Pages listed in <code>nav</code> but excluded with <code>exclude_docs</code>, or drafts listed in <code>draft_docs</code>, stayed in the navigation of the built site as links to pages that don't exist. <code>mkdocs build</code> now leaves them out of the navigation; <code>mkdocs serve</code> still shows drafts.</td>
+<td>1.13.0 (<a class="gh-link gh-issue" href="https://github.com/mkdocs-ng/mkdocs/issues/235" rel="external" title="GitHub Issue mkdocs-ng/mkdocs #235">#235</a>)</td>
 </tr>
 <tr>
 <td><a href="https://github.com/mkdocs/mkdocs/issues/4026" rel="external">#4026</a></td>
@@ -13911,6 +13970,11 @@ the details.</p>
 <td><a href="https://github.com/mkdocs/mkdocs/issues/3973" rel="external">#3973</a></td>
 <td>No way to publish the documentation's Markdown for LLMs and coding agents; converting the HTML back to Markdown loses precision. The built-in <code>llms_txt</code> plugin publishes each page's Markdown and an <code>llms.txt</code> index.</td>
 <td>1.9.0 (<a class="gh-link gh-issue" href="https://github.com/mkdocs-ng/mkdocs/issues/105" rel="external" title="GitHub Issue mkdocs-ng/mkdocs #105">#105</a>)</td>
+</tr>
+<tr>
+<td><a href="https://github.com/mkdocs/mkdocs/discussions/4109" rel="external">#4109</a></td>
+<td>Serving the docs' Markdown to AI agents needed extra tools, and API reference pages generated by <code>mkdocstrings</code> were left out. With <code>llms_txt</code>, every page links to its Markdown version, <code>mkdocs serve</code> answers <code>Accept: text/markdown</code>, and the Markdown includes the generated API reference.</td>
+<td>1.12.0 (<a class="gh-link gh-issue" href="https://github.com/mkdocs-ng/mkdocs/issues/207" rel="external" title="GitHub Issue mkdocs-ng/mkdocs #207">#207</a>)</td>
 </tr>
 </tbody>
 </table>

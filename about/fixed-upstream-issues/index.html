@@ -14,7 +14,7 @@
   <meta property="og:locale" content="en_US"><meta property="og:url" content="https://mkdocs-ng.org/about/fixed-upstream-issues/"><meta property="og:image" content="https://mkdocs-ng.org/img/social.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Fixed Upstream Issues"><meta name="twitter:description" content="Long-standing upstream MkDocs bugs that are fixed in MkDocs NG, with the release that fixed each one. Upgrading is a one-line change.">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://mkdocs-ng.org/#website","url":"https://mkdocs-ng.org/","name":"MkDocs NG","description":"Write Markdown. Ship docs. The maintained MkDocs that keeps your plugins working."},{"@type":"TechArticle","@id":"https://mkdocs-ng.org/about/fixed-upstream-issues/#article","headline":"Fixed Upstream Issues","url":"https://mkdocs-ng.org/about/fixed-upstream-issues/","inLanguage":"en","isPartOf":{"@id":"https://mkdocs-ng.org/#website"},"mainEntityOfPage":"https://mkdocs-ng.org/about/fixed-upstream-issues/","description":"Long-standing upstream MkDocs bugs that are fixed in MkDocs NG, with the release that fixed each one. Upgrading is a one-line change.","image":"https://mkdocs-ng.org/img/social.png","dateModified":"2026-12-19","author":{"@type":"Person","name":"MkDocs NG Team"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MkDocs NG","item":"https://mkdocs-ng.org/"},{"@type":"ListItem","position":2,"name":"Fixed Upstream Issues","item":"https://mkdocs-ng.org/about/fixed-upstream-issues/"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://mkdocs-ng.org/#website","url":"https://mkdocs-ng.org/","name":"MkDocs NG","description":"Write Markdown. Ship docs. The maintained MkDocs that keeps your plugins working."},{"@type":"TechArticle","@id":"https://mkdocs-ng.org/about/fixed-upstream-issues/#article","headline":"Fixed Upstream Issues","url":"https://mkdocs-ng.org/about/fixed-upstream-issues/","inLanguage":"en","isPartOf":{"@id":"https://mkdocs-ng.org/#website"},"mainEntityOfPage":"https://mkdocs-ng.org/about/fixed-upstream-issues/","description":"Long-standing upstream MkDocs bugs that are fixed in MkDocs NG, with the release that fixed each one. Upgrading is a one-line change.","image":"https://mkdocs-ng.org/img/social.png","dateModified":"2026-12-26","author":{"@type":"Person","name":"MkDocs NG Team"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MkDocs NG","item":"https://mkdocs-ng.org/"},{"@type":"ListItem","position":2,"name":"Fixed Upstream Issues","item":"https://mkdocs-ng.org/about/fixed-upstream-issues/"}]}]}</script>
   <title>Fixed Upstream Issues · MkDocs NG</title>
   <script>
     (function () {
@@ -205,6 +205,16 @@ the details.</p>
 <td><code>click</code> 8.2 or later changed how the <code>serve</code> options are read</td>
 <td>1.7.3</td>
 </tr>
+<tr>
+<td><code>OSError: [Errno 98] Address already in use</code> or <code>[WinError 10013]</code> with a traceback from <code>mkdocs serve</code></td>
+<td>The address in <code>--dev-addr</code> is busy, or reserved by Windows</td>
+<td>1.13.0</td>
+</tr>
+<tr>
+<td><code>Config file '&lt;stdin&gt;' does not exist</code> on every rebuild of <code>mkdocs serve -f -</code></td>
+<td>The configuration read from standard input was read again for each rebuild</td>
+<td>1.13.0</td>
+</tr>
 </tbody>
 </table>
 </div>
@@ -219,6 +229,11 @@ the details.</p>
 </tr>
 </thead>
 <tbody>
+<tr>
+<td><a href="https://github.com/mkdocs/mkdocs/issues/4050" rel="external">#4050</a></td>
+<td>MkDocs depended on <code>mergedeep</code>, which is no longer maintained, to merge inherited configuration files. It is replaced by a small helper inside MkDocs NG.</td>
+<td>1.7.1 (<a class="gh-link gh-issue" href="https://github.com/mkdocs-ng/mkdocs/issues/29" rel="external" title="GitHub Issue mkdocs-ng/mkdocs #29">#29</a>)</td>
+</tr>
 <tr>
 <td><a href="https://github.com/mkdocs/mkdocs/issues/2624" rel="external">#2624</a></td>
 <td><code>INHERIT</code> accepted a single parent file, so splitting a configuration into several files required chaining them one after another. It now accepts a list of files.</td>
@@ -271,6 +286,21 @@ the details.</p>
 <td><a href="https://github.com/mkdocs/mkdocs/issues/4032" rel="external">#4032</a>, <a href="https://github.com/mkdocs/mkdocs/issues/4014" rel="external">#4014</a>, <a href="https://github.com/mkdocs/mkdocs/issues/4055" rel="external">#4055</a>, <a href="https://github.com/mkdocs/mkdocs/issues/4081" rel="external">#4081</a></td>
 <td>With <code>click&gt;=8.2</code>, <code>mkdocs serve</code> stopped watching for file changes, live reload only worked when <code>--livereload</code> was passed explicitly (often misdiagnosed as a WSL problem), and <code>use_directory_urls</code> was overridden.</td>
 <td>1.7.0 (<a class="gh-link gh-issue" href="https://github.com/mkdocs-ng/mkdocs/issues/4" rel="external" title="GitHub Issue mkdocs-ng/mkdocs #4">#4</a>), 1.7.3 (<a class="gh-link gh-issue" href="https://github.com/mkdocs-ng/mkdocs/issues/60" rel="external" title="GitHub Issue mkdocs-ng/mkdocs #60">#60</a>)</td>
+</tr>
+<tr>
+<td><a href="https://github.com/mkdocs/mkdocs/issues/3695" rel="external">#3695</a></td>
+<td><code>mkdocs serve</code> was slow on large sites: every edit rebuilt and rewrote the whole site. It now reuses unchanged pages and writes only changed files (with 1,000 pages an edit shows up in 2.2 s instead of 5.1 s), and its first build converts pages in parallel (a 3,000-page site is ready in 22 s instead of 40 s).</td>
+<td>1.11.0, 1.13.0</td>
+</tr>
+<tr>
+<td><a href="https://github.com/mkdocs/mkdocs/issues/4131" rel="external">#4131</a>, <a href="https://github.com/mkdocs/mkdocs/pull/4207" rel="external">#4207</a></td>
+<td>When the address given with <code>--dev-addr</code> was busy, or reserved by Windows (<code>WinError 10013</code>), <code>mkdocs serve</code> stopped with a Python traceback. It now says what is wrong and how to choose another port.</td>
+<td>1.13.0 (<a class="gh-link gh-issue" href="https://github.com/mkdocs-ng/mkdocs/issues/235" rel="external" title="GitHub Issue mkdocs-ng/mkdocs #235">#235</a>)</td>
+</tr>
+<tr>
+<td><a href="https://github.com/mkdocs/mkdocs/issues/3972" rel="external">#3972</a></td>
+<td>With the configuration read from standard input (<code>mkdocs serve -f -</code>), every rebuild after the first failed with "Config file '<stdin>' does not exist". The configuration is now kept for the rebuilds.</td>
+<td>1.13.0 (<a class="gh-link gh-issue" href="https://github.com/mkdocs-ng/mkdocs/issues/235" rel="external" title="GitHub Issue mkdocs-ng/mkdocs #235">#235</a>)</td>
 </tr>
 <tr>
 <td><a href="https://github.com/mkdocs/mkdocs/issues/2519" rel="external">#2519</a></td>
@@ -400,6 +430,11 @@ the details.</p>
 <td>1.11.2 (<a class="gh-link gh-issue" href="https://github.com/mkdocs-ng/mkdocs/issues/172" rel="external" title="GitHub Issue mkdocs-ng/mkdocs #172">#172</a>)</td>
 </tr>
 <tr>
+<td><a href="https://github.com/mkdocs/mkdocs/issues/3410" rel="external">#3410</a></td>
+<td>With a custom <code>separator</code> for the search plugin, such as <code>[\s\-\.]+</code>, the text was split with it but search terms weren't, so a search for <code>os.path</code> found nothing. Search terms are now split with the same separator.</td>
+<td>1.13.0 (<a class="gh-link gh-issue" href="https://github.com/mkdocs-ng/mkdocs/issues/235" rel="external" title="GitHub Issue mkdocs-ng/mkdocs #235">#235</a>)</td>
+</tr>
+<tr>
 <td><a href="https://github.com/mkdocs/mkdocs/pull/3560" rel="external">#3560</a></td>
 <td>Page and section titles with inline HTML, such as <code># Hello &lt;b&gt;world&lt;/b&gt;</code>, showed raw tags in search results. Tags are now stripped from search titles.</td>
 <td>1.7.3 (<a class="gh-link gh-issue" href="https://github.com/mkdocs-ng/mkdocs/issues/53" rel="external" title="GitHub Issue mkdocs-ng/mkdocs #53">#53</a>)</td>
@@ -434,9 +469,19 @@ the details.</p>
 </thead>
 <tbody>
 <tr>
-<td><a href="https://github.com/mkdocs/mkdocs/issues/3450" rel="external">#3450</a></td>
+<td><a href="https://github.com/mkdocs/mkdocs/issues/3450" rel="external">#3450</a>, <a href="https://github.com/mkdocs/mkdocs/pull/3519" rel="external">#3519</a></td>
 <td>The project's root directory couldn't be the <code>docs_dir</code>, so a small project couldn't keep its Markdown files next to <code>mkdocs.yml</code>. <code>docs_dir: .</code> now works; the config file and the <code>site_dir</code> are left out of the site.</td>
 <td>1.11.0</td>
+</tr>
+<tr>
+<td><a href="https://github.com/mkdocs/mkdocs/issues/3339" rel="external">#3339</a></td>
+<td>When a folder had both <code>README.md</code> and an index file, the README was left out of the site, but a <code>nav</code> entry for it became a link titled "None" to a missing page. The entry now points to the index file that took its place.</td>
+<td>1.13.0 (<a class="gh-link gh-issue" href="https://github.com/mkdocs-ng/mkdocs/issues/235" rel="external" title="GitHub Issue mkdocs-ng/mkdocs #235">#235</a>)</td>
+</tr>
+<tr>
+<td><a href="https://github.com/mkdocs/mkdocs/issues/3356" rel="external">#3356</a>, <a href="https://github.com/mkdocs/mkdocs/pull/3656" rel="external">#3656</a></td>
+<td>Without a <code>nav</code> setting, a section was titled after its folder name even when the folder's index page had a proper title. Section titles now come from the index page's title.</td>
+<td>1.8.0 (<a class="gh-link gh-issue" href="https://github.com/mkdocs-ng/mkdocs/issues/54" rel="external" title="GitHub Issue mkdocs-ng/mkdocs #54">#54</a>)</td>
 </tr>
 <tr>
 <td><a href="https://github.com/mkdocs/mkdocs/issues/3551" rel="external">#3551</a></td>
@@ -447,6 +492,11 @@ the details.</p>
 <td><a href="https://github.com/mkdocs/mkdocs/issues/3710" rel="external">#3710</a></td>
 <td>When the same page was listed more than once in <code>nav</code> under different titles, every entry showed the title of the first one. Each entry now keeps its own title.</td>
 <td>1.9.0 (<a class="gh-link gh-issue" href="https://github.com/mkdocs-ng/mkdocs/issues/103" rel="external" title="GitHub Issue mkdocs-ng/mkdocs #103">#103</a>)</td>
+</tr>
+<tr>
+<td><a href="https://github.com/mkdocs/mkdocs/issues/3971" rel="external">#3971</a></td>
+<td>Pages listed in <code>nav</code> but excluded with <code>exclude_docs</code>, or drafts listed in <code>draft_docs</code>, stayed in the navigation of the built site as links to pages that don't exist. <code>mkdocs build</code> now leaves them out of the navigation; <code>mkdocs serve</code> still shows drafts.</td>
+<td>1.13.0 (<a class="gh-link gh-issue" href="https://github.com/mkdocs-ng/mkdocs/issues/235" rel="external" title="GitHub Issue mkdocs-ng/mkdocs #235">#235</a>)</td>
 </tr>
 <tr>
 <td><a href="https://github.com/mkdocs/mkdocs/issues/4026" rel="external">#4026</a></td>
@@ -564,6 +614,11 @@ the details.</p>
 <td>No way to publish the documentation's Markdown for LLMs and coding agents; converting the HTML back to Markdown loses precision. The built-in <code>llms_txt</code> plugin publishes each page's Markdown and an <code>llms.txt</code> index.</td>
 <td>1.9.0 (<a class="gh-link gh-issue" href="https://github.com/mkdocs-ng/mkdocs/issues/105" rel="external" title="GitHub Issue mkdocs-ng/mkdocs #105">#105</a>)</td>
 </tr>
+<tr>
+<td><a href="https://github.com/mkdocs/mkdocs/discussions/4109" rel="external">#4109</a></td>
+<td>Serving the docs' Markdown to AI agents needed extra tools, and API reference pages generated by <code>mkdocstrings</code> were left out. With <code>llms_txt</code>, every page links to its Markdown version, <code>mkdocs serve</code> answers <code>Accept: text/markdown</code>, and the Markdown includes the generated API reference.</td>
+<td>1.12.0 (<a class="gh-link gh-issue" href="https://github.com/mkdocs-ng/mkdocs/issues/207" rel="external" title="GitHub Issue mkdocs-ng/mkdocs #207">#207</a>)</td>
+</tr>
 </tbody>
 </table>
 </div>
@@ -576,7 +631,7 @@ the details.</p>
 </ul>
         </div>
 <footer class="sumi-article-footer">
-  <div class="sumi-meta-row"><span class="sumi-meta"><svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>Last updated <time datetime="2026-12-19T13:23:23+00:00">December 19, 2026</time></span><a class="sumi-meta sumi-edit" href="https://github.com/mkdocs-ng/mkdocs/blob/main/docs/about/fixed-upstream-issues.md" rel="noopener"><svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z"/></svg>Edit this page</a>
+  <div class="sumi-meta-row"><span class="sumi-meta"><svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>Last updated <time datetime="2026-12-26T22:05:40+02:00">December 26, 2026</time></span><a class="sumi-meta sumi-edit" href="https://github.com/mkdocs-ng/mkdocs/blob/main/docs/about/fixed-upstream-issues.md" rel="noopener"><svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z"/></svg>Edit this page</a>
   </div>
   <nav class="sumi-pager" aria-label="Previous / Next">
     <a class="sumi-pager-prev" href="../release-notes/" rel="prev"><span class="sumi-pager-label"><svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>Previous</span><span class="sumi-pager-title">Release Notes</span></a>
