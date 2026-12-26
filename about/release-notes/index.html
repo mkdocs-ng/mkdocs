@@ -6,7 +6,7 @@
   <link rel="alternate" hreflang="en" href="https://mkdocs-ng.org/about/release-notes/">
   <link rel="alternate" hreflang="x-default" href="https://mkdocs-ng.org/about/release-notes/"><link rel="alternate" type="text/markdown" href="../release-notes.md" title="Markdown"><link rel="alternate" type="text/plain" href="../../llms.txt" title="llms.txt">
   <link rel="icon" href="../../img/favicon.svg">
-  <meta name="generator" content="mkdocs-1.12.1, sumi">
+  <meta name="generator" content="mkdocs-1.13.0, sumi">
   <meta name="theme-color" content="#f8f7f4">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Release Notes"><meta property="og:description" content="Release notes for every MkDocs NG version, and the versioning and support rules: MkDocs NG 1.x is maintained for the long term.">
@@ -137,7 +137,7 @@
   </li>
   <li><a href="#versioning-and-support" data-level="2">Versioning and support</a>
   </li>
-  <li><a href="#version-1130-2026-xx-xx" data-level="2">Version 1.13.0 (2026-xx-xx)</a><ul>
+  <li><a href="#version-1130-2026-12-27" data-level="2">Version 1.13.0 (2026-12-27)</a><ul>
   <li><a href="#security" data-level="3">Security</a>
   </li>
   <li><a href="#performance" data-level="3">Performance</a>
@@ -495,7 +495,7 @@
 </code></pre></div>
 <p>You can determine your currently installed version using <code>mkdocs --version</code>:</p>
 <div class="highlight"><pre><span></span><code><span class="gp">$ </span>mkdocs<span class="w"> </span>--version
-<span class="go">mkdocs, version 1.12.1 from /path/to/mkdocs (Python 3.12)</span>
+<span class="go">mkdocs, version 1.13.0 from /path/to/mkdocs (Python 3.12)</span>
 </code></pre></div>
 <h2 id="versioning-and-support">Versioning and support<a class="headerlink" href="#versioning-and-support" title="Permanent link"></a></h2>
 <p>From version 1.10 on, MkDocs NG follows these rules, so that you can upgrade
@@ -521,8 +521,8 @@ without checking every plugin first:</p>
 </ul>
 <p>Who maintains MkDocs NG and what happens if they step away is described in
 <a href="../governance/">Governance</a>.</p>
-<h2 id="version-1130-2026-xx-xx">Version 1.13.0 (2026-xx-xx)<a class="headerlink" href="#version-1130-2026-xx-xx" title="Permanent link"></a></h2>
-<p>A security fix for <code>mkdocs serve</code>, which also starts faster on large sites, and fixes for search, the navigation and <code>mkdocs serve</code> that were reported upstream.</p>
+<h2 id="version-1130-2026-12-27">Version 1.13.0 (2026-12-27)<a class="headerlink" href="#version-1130-2026-12-27" title="Permanent link"></a></h2>
+<p>A security fix and a faster start for <code>mkdocs serve</code>, plus fixes for long-standing upstream bugs in search, the navigation and <code>mkdocs serve</code>.</p>
 <h3 id="security">Security<a class="headerlink" href="#security" title="Permanent link"></a></h3>
 <ul>
 <li><code>mkdocs serve</code> only answers requests for <code>localhost</code>, IP addresses, the host of <code>dev_addr</code> and the names you allow, and refuses others with <code>403 Forbidden</code>. Before, a web page could point its own name at your computer and read the preview of docs you haven't published (DNS rebinding). Add the name of a proxy or container in front of the server with the new <code>dev_allowed_hosts</code> option or <code>mkdocs serve --allowed-host</code>. Listening on every interface (<code>-a 0.0.0.0:8000</code>) answers every name, as before. <a href="https://github.com/mkdocs-ng/mkdocs/issues/231" rel="external">#231</a></li>
@@ -2913,7 +2913,7 @@ documentation.</p>
 </ul>
         </div>
 <footer class="sumi-article-footer">
-  <div class="sumi-meta-row"><span class="sumi-meta"><svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>Last updated <time datetime="2026-12-26T22:05:40+02:00">December 26, 2026</time></span><a class="sumi-meta sumi-edit" href="https://github.com/mkdocs-ng/mkdocs/blob/main/docs/about/release-notes.md" rel="noopener"><svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z"/></svg>Edit this page</a>
+  <div class="sumi-meta-row"><span class="sumi-meta"><svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>Last updated <time datetime="2026-12-26T22:07:47+02:00">December 26, 2026</time></span><a class="sumi-meta sumi-edit" href="https://github.com/mkdocs-ng/mkdocs/blob/main/docs/about/release-notes.md" rel="noopener"><svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z"/></svg>Edit this page</a>
   </div>
   <nav class="sumi-pager" aria-label="Previous / Next">
     <a class="sumi-pager-prev" href="../../dev-guide/api/" rel="prev"><span class="sumi-pager-label"><svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>Previous</span><span class="sumi-pager-title">API Reference</span></a>
@@ -2930,7 +2930,7 @@ documentation.</p>
   </li>
   <li><a href="#versioning-and-support" data-level="2">Versioning and support</a>
   </li>
-  <li><a href="#version-1130-2026-xx-xx" data-level="2">Version 1.13.0 (2026-xx-xx)</a><ul>
+  <li><a href="#version-1130-2026-12-27" data-level="2">Version 1.13.0 (2026-12-27)</a><ul>
   <li><a href="#security" data-level="3">Security</a>
   </li>
   <li><a href="#performance" data-level="3">Performance</a>

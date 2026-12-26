@@ -636,7 +636,7 @@ Docusaurus | Node.js, React | Markdown, MDX | No | Docusaurus plugins | Plugin
 Starlight | Node.js, Astro | Markdown, MDX, Markdoc | No | Starlight plugins | Plugin
 VitePress | Node.js, Vue | Markdown | No | Vite plugins | Plugin
 
-Versions checked: MkDocs NG 1.12.1 (2026-12-22), Sphinx 9.2.0
+Versions checked: MkDocs NG 1.13.0 (2026-12-27), Sphinx 9.2.0
 (2026-10-21), Zensical 0.1.6 (2026-12-08), Docusaurus 3.10.2, Starlight
 0.43.3 and VitePress 1.6.4. Zensical reimplements mkdocstrings and its
 other supported plugins instead of running the MkDocs ones.
@@ -681,7 +681,7 @@ other supported plugins instead of running the MkDocs ones.
     pages converted too; see [Docs for AI Agents](docs-for-ai-agents.md).
 *   **Python only.** No Node.js toolchain in CI, and the same environment
     builds your package and your docs.
-*   **Maintained.** 13 releases since April 2026, and
+*   **Maintained.** 14 releases since April 2026, and
     MkDocs NG 1.x keeps getting bug, security and compatibility fixes; see
     [Versioning and support](../about/release-notes.md#versioning-and-support).
 
@@ -816,7 +816,7 @@ For an existing MkDocs site, these are the ways forward:
 
 Project | What it is | Runs MkDocs plugins | Latest release
 --- | --- | --- | ---
-[MkDocs NG](#what-is-mkdocs-ng) | Maintained fork of MkDocs 1.x, same `mkdocs` command | Yes | 1.12.1 (2026-12-22)
+[MkDocs NG](#what-is-mkdocs-ng) | Maintained fork of MkDocs 1.x, same `mkdocs` command | Yes | 1.13.0 (2026-12-27)
 [ProperDocs] | Fork of MkDocs 1.6, with its own `properdocs` command | Yes | 1.6.7 (2026-03-20)
 [Zensical] | New generator from the team behind Material for MkDocs | No; reimplements 35 popular plugins | 0.1.6 (2026-12-08)
 MkDocs 1.6.1 | The last upstream 1.x release | Yes | 1.6.1 (2024-08-30)
@@ -839,8 +839,8 @@ pip install mkdocs-ng
     included, with no extra theme package to install.
 *   **Your plugins keep working.** Every change is tested by building sites
     with around 30 popular plugins, themes and Markdown extensions.
-*   **Regular releases.** 13 releases since April 2026,
-    the latest on 2026-12-22; see the
+*   **Regular releases.** 14 releases since April 2026,
+    the latest on 2026-12-27; see the
     [release notes](../about/release-notes.md).
 *   **Long-term maintenance.** MkDocs NG 1.x keeps getting bug, security
     and compatibility fixes, with no end date planned; see
@@ -1162,7 +1162,7 @@ Configuration file | `properdocs.yml`, falls back to `mkdocs.yml` | `mkdocs.yml`
 `mkdocs` and `readthedocs` themes | Separate packages: `properdocs-theme-mkdocs`, `properdocs-theme-readthedocs` | Included
 Plugins | `mkdocs.plugins` and `properdocs.plugins` entry points | `mkdocs.plugins` entry points
 Python | 3.9 or newer | 3.10 to 3.15
-Releases | 3 (1.6.5 to 1.6.7), all in March 2026 | 13 since April 2026, the latest 1.12.1 (2026-12-22)
+Releases | 3 (1.6.5 to 1.6.7), all in March 2026 | 14 since April 2026, the latest 1.13.0 (2026-12-27)
 
 ProperDocs' latest release is 1.6.7, from 2026-03-20. The latest commit on
 its main branch is from 2026-10-23. Its three most recent pull requests
@@ -8085,7 +8085,7 @@ You can determine your currently installed version using `mkdocs --version`:
 
 ```console
 $ mkdocs --version
-mkdocs, version 1.12.1 from /path/to/mkdocs (Python 3.12)
+mkdocs, version 1.13.0 from /path/to/mkdocs (Python 3.12)
 ```
 
 ## Versioning and support
@@ -8114,9 +8114,9 @@ without checking every plugin first:
 Who maintains MkDocs NG and what happens if they step away is described in
 [Governance](governance.md).
 
-## Version 1.13.0 (2026-xx-xx)
+## Version 1.13.0 (2026-12-27)
 
-A security fix for `mkdocs serve`, which also starts faster on large sites, and fixes for search, the navigation and `mkdocs serve` that were reported upstream.
+A security fix and a faster start for `mkdocs serve`, plus fixes for long-standing upstream bugs in search, the navigation and `mkdocs serve`.
 
 ### Security
 
@@ -10863,7 +10863,7 @@ If something here is wrong or out of date, please
 &nbsp; | MkDocs NG | MkDocs 1.6 | MkDocs 2.0 pre-releases | ProperDocs | Zensical
 --- | --- | --- | --- | --- | ---
 What it is | Maintained fork of MkDocs 1.x | Last upstream 1.x release | Upstream rewrite | Fork of MkDocs 1.6 | New generator by the Material for MkDocs team
-Latest release | 1.12.1 (2026-12-22) | 1.6.1 (2024-08-30) | 2.0.dev6 (2026-09-15) | 1.6.7 (2026-03-20) | 0.1.6 (2026-12-08)
+Latest release | 1.13.0 (2026-12-27) | 1.6.1 (2024-08-30) | 2.0.dev6 (2026-09-15) | 1.6.7 (2026-03-20) | 0.1.6 (2026-12-08)
 PyPI package | `mkdocs-ng` | `mkdocs` | `mkdocs` (`--pre`) | `properdocs` | `zensical`
 Command | `mkdocs` | `mkdocs` | `mkdocs` | `properdocs` | `zensical`
 Configuration | `mkdocs.yml` | `mkdocs.yml` | None; refuses to run when `mkdocs.yml` exists | `properdocs.yml`, falls back to `mkdocs.yml` | `mkdocs.yml` or `zensical.toml`

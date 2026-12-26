@@ -25,7 +25,7 @@ Configuration file | `properdocs.yml`, falls back to `mkdocs.yml` | `mkdocs.yml`
 `mkdocs` and `readthedocs` themes | Separate packages: `properdocs-theme-mkdocs`, `properdocs-theme-readthedocs` | Included
 Plugins | `mkdocs.plugins` and `properdocs.plugins` entry points | `mkdocs.plugins` entry points
 Python | 3.9 or newer | 3.10 to 3.15
-Releases | 3 (1.6.5 to 1.6.7), all in March 2026 | 13 since April 2026, the latest 1.12.1 (2026-12-22)
+Releases | 3 (1.6.5 to 1.6.7), all in March 2026 | 14 since April 2026, the latest 1.13.0 (2026-12-27)
 
 ProperDocs' latest release is 1.6.7, from 2026-03-20. The latest commit on
 its main branch is from 2026-10-23. Its three most recent pull requests

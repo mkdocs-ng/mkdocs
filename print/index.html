@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Write Markdown. Ship docs. The maintained MkDocs that keeps your plugins working."><meta name="author" content="MkDocs NG Team">
   <link rel="icon" href="../img/favicon.svg">
-  <meta name="generator" content="mkdocs-1.12.1, sumi">
+  <meta name="generator" content="mkdocs-1.13.0, sumi">
   <meta name="theme-color" content="#f8f7f4"><title>Printable edition · MkDocs NG</title>
   <script>
     (function () {
@@ -540,7 +540,7 @@ here is wrong or out of date, please <a href="https://github.com/mkdocs-ng/mkdoc
 </tbody>
 </table>
 </div>
-<p>Versions checked: MkDocs NG 1.12.1 (2026-12-22), Sphinx 9.2.0
+<p>Versions checked: MkDocs NG 1.13.0 (2026-12-27), Sphinx 9.2.0
 (2026-10-21), Zensical 0.1.6 (2026-12-08), Docusaurus 3.10.2, Starlight
 0.43.3 and VitePress 1.6.4. Zensical reimplements mkdocstrings and its
 other supported plugins instead of running the MkDocs ones.</p>
@@ -584,7 +584,7 @@ other supported plugins instead of running the MkDocs ones.</p>
     pages converted too; see <a href="../user-guide/docs-for-ai-agents/">Docs for AI Agents</a>.</li>
 <li><strong>Python only.</strong> No Node.js toolchain in CI, and the same environment
     builds your package and your docs.</li>
-<li><strong>Maintained.</strong> 13 releases since April 2026, and
+<li><strong>Maintained.</strong> 14 releases since April 2026, and
     MkDocs NG 1.x keeps getting bug, security and compatibility fixes; see
     <a href="../about/release-notes/#versioning-and-support">Versioning and support</a>.</li>
 </ul>
@@ -710,7 +710,7 @@ after that date.</p>
 <td><a href="#p-user-guide-is-mkdocs-still-maintained--what-is-mkdocs-ng">MkDocs NG</a></td>
 <td>Maintained fork of MkDocs 1.x, same <code>mkdocs</code> command</td>
 <td>Yes</td>
-<td>1.12.1 (2026-12-22)</td>
+<td>1.13.0 (2026-12-27)</td>
 </tr>
 <tr>
 <td><a href="https://properdocs.org/" rel="external">ProperDocs</a></td>
@@ -747,8 +747,8 @@ the plugin and theme APIs, so switching is a package change:</p>
     included, with no extra theme package to install.</li>
 <li><strong>Your plugins keep working.</strong> Every change is tested by building sites
     with around 30 popular plugins, themes and Markdown extensions.</li>
-<li><strong>Regular releases.</strong> 13 releases since April 2026,
-    the latest on 2026-12-22; see the
+<li><strong>Regular releases.</strong> 14 releases since April 2026,
+    the latest on 2026-12-27; see the
     <a href="../about/release-notes/">release notes</a>.</li>
 <li><strong>Long-term maintenance.</strong> MkDocs NG 1.x keeps getting bug, security
     and compatibility fixes, with no end date planned; see
@@ -1030,7 +1030,7 @@ out of date, please <a href="https://github.com/mkdocs-ng/mkdocs/issues" rel="ex
 <tr>
 <td>Releases</td>
 <td>3 (1.6.5 to 1.6.7), all in March 2026</td>
-<td>13 since April 2026, the latest 1.12.1 (2026-12-22)</td>
+<td>14 since April 2026, the latest 1.13.0 (2026-12-27)</td>
 </tr>
 </tbody>
 </table>
@@ -11131,7 +11131,7 @@ default if it has one.</p>
 </code></pre></div>
 <p>You can determine your currently installed version using <code>mkdocs --version</code>:</p>
 <div class="highlight"><pre><span></span><code><span class="gp">$ </span>mkdocs<span class="w"> </span>--version
-<span class="go">mkdocs, version 1.12.1 from /path/to/mkdocs (Python 3.12)</span>
+<span class="go">mkdocs, version 1.13.0 from /path/to/mkdocs (Python 3.12)</span>
 </code></pre></div>
 <h2 id="p-about-release-notes--versioning-and-support">Versioning and support<a class="headerlink" href="#p-about-release-notes--versioning-and-support" title="Permanent link"></a></h2>
 <p>From version 1.10 on, MkDocs NG follows these rules, so that you can upgrade
@@ -11157,8 +11157,8 @@ without checking every plugin first:</p>
 </ul>
 <p>Who maintains MkDocs NG and what happens if they step away is described in
 <a href="../about/governance/">Governance</a>.</p>
-<h2 id="p-about-release-notes--version-1130-2026-xx-xx">Version 1.13.0 (2026-xx-xx)<a class="headerlink" href="#p-about-release-notes--version-1130-2026-xx-xx" title="Permanent link"></a></h2>
-<p>A security fix for <code>mkdocs serve</code>, which also starts faster on large sites, and fixes for search, the navigation and <code>mkdocs serve</code> that were reported upstream.</p>
+<h2 id="p-about-release-notes--version-1130-2026-12-27">Version 1.13.0 (2026-12-27)<a class="headerlink" href="#p-about-release-notes--version-1130-2026-12-27" title="Permanent link"></a></h2>
+<p>A security fix and a faster start for <code>mkdocs serve</code>, plus fixes for long-standing upstream bugs in search, the navigation and <code>mkdocs serve</code>.</p>
 <h3 id="p-about-release-notes--security">Security<a class="headerlink" href="#p-about-release-notes--security" title="Permanent link"></a></h3>
 <ul>
 <li><code>mkdocs serve</code> only answers requests for <code>localhost</code>, IP addresses, the host of <code>dev_addr</code> and the names you allow, and refuses others with <code>403 Forbidden</code>. Before, a web page could point its own name at your computer and read the preview of docs you haven't published (DNS rebinding). Add the name of a proxy or container in front of the server with the new <code>dev_allowed_hosts</code> option or <code>mkdocs serve --allowed-host</code>. Listening on every interface (<code>-a 0.0.0.0:8000</code>) answers every name, as before. <a href="https://github.com/mkdocs-ng/mkdocs/issues/231" rel="external">#231</a></li>
@@ -14025,7 +14025,7 @@ If something here is wrong or out of date, please
 </tr>
 <tr>
 <td>Latest release</td>
-<td>1.12.1 (2026-12-22)</td>
+<td>1.13.0 (2026-12-27)</td>
 <td>1.6.1 (2024-08-30)</td>
 <td>2.0.dev6 (2026-09-15)</td>
 <td>1.6.7 (2026-03-20)</td>
