@@ -16,6 +16,14 @@ the package, the command, the configuration file and the theme packages to
 to MkDocs NG mostly means undoing those renames. Your Markdown, navigation and
 plugins stay as they are.
 
+The docs of the `holidays` library moved from ProperDocs to MkDocs NG in
+December 2026, in [pull request #4537][holidays-pr]. It gives as reasons that
+ProperDocs has had no release since 1.6.7 in March 2026, while MkDocs NG is
+maintained, and that MkDocs NG restores the standard `mkdocs` command and
+`mkdocs.yml` and includes the `readthedocs` theme. Its own benchmark measured
+9.7 s with MkDocs NG against 10.7 s with ProperDocs under WSL; see
+[the example](#example-the-holidays-library) for the details.
+
 Facts on this page were checked on 2026-12-21. If something here is wrong or
 out of date, please [open an issue].
 
@@ -151,7 +159,7 @@ merged on 2026-12-13.
 
 File | Change
 --- | ---
-`pyproject.toml` | `properdocs` and `properdocs-theme-readthedocs` replaced with `mkdocs-ng>=1.12.1,<2`
+`pyproject.toml` | `properdocs` and `properdocs-theme-readthedocs` replaced with `mkdocs-ng>=1.12,<2`
 `.properdocs.yml` | Renamed to `mkdocs.yml`
 `Makefile`, `make.cmd` | `properdocs build -f .properdocs.yml` changed to `mkdocs build`, and the same for `serve`
 `.readthedocs.yaml` | `configuration: .properdocs.yml` changed to `mkdocs.yml`

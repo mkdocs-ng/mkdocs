@@ -10,6 +10,8 @@ description: "把 ProperDocs 站点迁到 MkDocs NG：换掉包，把 properdocs
 
 [ProperDocs] 和 MkDocs NG 都是 MkDocs 1.6.1 的分支。ProperDocs 把包名、命令、配置文件和主题包都改名为 `properdocs`；MkDocs NG 保留了原来的名字：`mkdocs` 命令、`mkdocs.yml`、`import mkdocs` 和内置主题。所以从 ProperDocs 迁到 MkDocs NG，主要就是把这些改名改回来。Markdown、导航和插件都不用动。
 
+`holidays` 库的文档在 2026 年 12 月通过 [pull request #4537][holidays-pr] 从 ProperDocs 迁到了 MkDocs NG。它给出的理由是：ProperDocs 自 2026 年 3 月的 1.6.7 以来没有新版本，而 MkDocs NG 仍在维护；MkDocs NG 恢复了标准的 `mkdocs` 命令和 `mkdocs.yml`，并内置 `readthedocs` 主题。他们自己在 WSL 上的测速是 MkDocs NG 9.7 秒、ProperDocs 10.7 秒。详情见[案例](#example-the-holidays-library)。
+
 本页内容于 2026-12-21 核对。如有错误或过时之处，欢迎[提交 issue][open an issue]。
 
 ## 对比 {#side-by-side}
