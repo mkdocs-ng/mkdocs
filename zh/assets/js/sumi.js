@@ -1328,6 +1328,16 @@
     if (it.kind === 'cmd') { pal.close(); it.run(); return; }
     if (newTab) window.open(it.href, '_blank'); else { pal.close(); location.href = it.href; }
   }
+  // A long page list isn't written into every page: fetch it when needed.
+  var navLoading = null;
+  function loadNav() {
+    if (!S.navUrl) return null;
+    if (!navLoading) {
+      navLoading = fetch(S.navUrl).then(function (r) { return r.json(); })
+        .then(function (list) { if (Array.isArray(list)) S.nav = list; }).catch(function () {});
+    }
+    return navLoading;
+  }
   function openPalette(prefix) {
     if (!pal || pal.open) return;
     closeMenus();
@@ -1335,8 +1345,9 @@
     input.value = prefix || '';
     render(input.value);
     input.focus();
-    var p = loadIndex();
-    if (p) p.then(function () { if (pal.open) render(input.value); });
+    [loadIndex(), loadNav()].forEach(function (p) {
+      if (p) p.then(function () { if (pal.open) render(input.value); });
+    });
   }
   if (pal) {
     $$('[data-sumi-palette]').forEach(function (b) { b.addEventListener('click', function () { openPalette(); }); });
