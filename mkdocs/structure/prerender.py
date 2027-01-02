@@ -154,9 +154,13 @@ def _init_worker(payload: bytes, levels: dict[str, int]) -> None:
         logging.getLogger(name or None).setLevel(level)
     logging.lastResort = None  # type: ignore[assignment]
 
-    context, config, files, parse_search = pickle.loads(payload)
+    context, config, files, parse_search, keep = pickle.loads(payload)
     _worker.update(
-        context=context, config=config, files=Files(files), parse_search=parse_search
+        context=context,
+        config=config,
+        files=Files(files),
+        parse_search=parse_search,
+        keep=keep,
     )
 
 
@@ -177,7 +181,9 @@ def _search_text(content: str) -> Any:
     return search_index._page_texts(content)
 
 
-_Result = tuple[str, "str | None", "render_cache._Entry | None", Any]
+# The page, its key, its conversion, its text for the search index, and whether
+# the conversion is kept on disk for later builds.
+_Result = tuple[str, "str | None", "render_cache._Entry | None", Any, bool]
 
 
 def _convert_chunk(src_uris: Sequence[str]) -> list[_Result]:
@@ -187,6 +193,7 @@ def _convert_chunk(src_uris: Sequence[str]) -> list[_Result]:
     context: str = _worker["context"]
     config: _ConvertConfig = _worker["config"]
     files: Files = _worker["files"]
+    keep: tuple[str, str] | None = _worker["keep"]
     results: list[_Result] = []
     for src_uri in src_uris:
         file = files.get_file_from_path(src_uri)
@@ -201,7 +208,7 @@ def _convert_chunk(src_uris: Sequence[str]) -> list[_Result]:
             entry = render_cache.record_conversion(page, files, convert)
         except Exception:
             # Converted in the build instead, which reports the error.
-            results.append((src_uri, None, None, None))
+            results.append((src_uri, None, None, None, False))
             continue
         entry.logs = [_sanitize(r) for r in entry.logs]
         text = None
@@ -210,8 +217,17 @@ def _convert_chunk(src_uris: Sequence[str]) -> list[_Result]:
                 text = _search_text(entry.content)
             except Exception:
                 pass
+        kept = False
+        if keep is not None:
+            # Writing it here leaves the build's own process free.
+            from mkdocs.structure import disk_cache
+
+            try:
+                kept = disk_cache.keep(*keep, file, markdown, entry, text)
+            except Exception:
+                pass
         key = render_cache.conversion_key(context, file, markdown)
-        results.append((src_uri, key, entry, text))
+        results.append((src_uri, key, entry, text, kept))
     return results
 
 
@@ -228,13 +244,24 @@ class Prerender:
     """Pages being converted by worker processes, ahead of the build."""
 
     def __init__(
-        self, config: MkDocsConfig, files: Files, pages: Sequence[File], workers: int
+        self,
+        config: MkDocsConfig,
+        files: Files,
+        pages: Sequence[File],
+        workers: int,
+        keep: tuple[str, str] | None = None,
     ) -> None:
+        """
+        `keep` is what `disk_cache.DiskCache.for_workers` gave, for the workers
+        to keep their conversions for later builds.
+        """
         from concurrent.futures import ProcessPoolExecutor
 
         self.context = render_cache.conversion_context(config)
+        self._keep = keep
+        self._kept: set[str] = set()
         self._results: dict[
-            str, tuple[str | None, render_cache._Entry | None, Any]
+            str, tuple[str | None, render_cache._Entry | None, Any, bool]
         ] = {}
         self._pending: set[str] = set()
         self._iter: Iterator[list] | None = None
@@ -249,6 +276,7 @@ class Prerender:
                     _ConvertConfig(config),
                     [_copy_file(f) for f in files],
                     _wants_search_text(config),
+                    keep,
                 ),
                 protocol=pickle.HIGHEST_PROTOCOL,
             )
@@ -274,7 +302,7 @@ class Prerender:
 
     def _result(
         self, src_uri: str
-    ) -> tuple[str | None, render_cache._Entry | None, Any] | None:
+    ) -> tuple[str | None, render_cache._Entry | None, Any, bool] | None:
         if src_uri not in self._pending:
             return None
         self._pending.discard(src_uri)
@@ -287,9 +315,17 @@ class Prerender:
                 log.debug(f"Converting the other pages one by one: {e!r}")
                 self.close()
                 return None
-            for uri, key, entry, text in chunk:
-                self._results[uri] = (key, entry, text)
+            for uri, key, entry, text, kept in chunk:
+                self._results[uri] = (key, entry, text, kept)
         return self._results.pop(src_uri)
+
+    def kept(self, page: Page, context: str) -> bool:
+        """Whether the worker that converted `page` kept its entry with this context."""
+        return (
+            self._keep is not None
+            and self._keep[1] == context
+            and page.file.src_uri in self._kept
+        )
 
     def render(self, page: Page, config: MkDocsConfig, files: Files) -> bool:
         """Give `page` the result of its conversion by a worker, if it can use it."""
@@ -308,7 +344,7 @@ class Prerender:
         result = self._result(page.file.src_uri)
         if result is None:
             return None
-        key, entry, text = result
+        key, entry, text, kept = result
         # Plugins may change the config during the build, as well as the page.
         if (
             key is None
@@ -328,6 +364,8 @@ class Prerender:
         self.hits += 1
         if text is not None:
             search_texts[entry.content] = text
+        if kept:
+            self._kept.add(page.file.src_uri)
         return entry
 
     def close(self) -> None:
@@ -335,6 +373,7 @@ class Prerender:
         self._iter = None
         self._pending.clear()
         self._results.clear()
+        self._kept.clear()
         if self._executor is not None:
             executor, self._executor = self._executor, None
             executor.shutdown(wait=True, cancel_futures=True)

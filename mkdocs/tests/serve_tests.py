@@ -287,6 +287,56 @@ class ServeTests(unittest.TestCase):
         self.assertIsNone(render_cache.active)
 
     @tempdir()
+    def test_disk_cache_writes_of_rebuilds_wait_for_shutdown(self, temp_dir):
+        from mkdocs.structure import disk_cache
+
+        server = mock.Mock()
+        seen = []
+
+        def fake_build(*args, **kwargs):
+            cache = disk_cache.active
+            seen.append(None if cache is None else cache.deferred)
+
+        def run(**kwargs):
+            seen.clear()
+            with contextlib.ExitStack() as stack:
+                stack.enter_context(
+                    mock.patch(
+                        "mkdocs.commands.serve.load_config",
+                        side_effect=[
+                            self.make_config(temp_dir),
+                            self.make_config(temp_dir),
+                        ],
+                    )
+                )
+                stack.enter_context(
+                    mock.patch("mkdocs.commands.serve.build", side_effect=fake_build)
+                )
+                mock_server_cls = stack.enter_context(
+                    mock.patch(
+                        "mkdocs.commands.serve.LiveReloadServer", return_value=server
+                    )
+                )
+                flush = stack.enter_context(
+                    mock.patch.object(disk_cache.DiskCache, "flush")
+                )
+                server.serve.side_effect = lambda **kwargs: (
+                    mock_server_cls.call_args.kwargs["builder"]()
+                )
+                serve.serve(**kwargs)
+            self.assertIsNone(disk_cache.active)
+            return flush.call_count
+
+        # The first build writes as it goes, the rebuild when the server stops.
+        self.assertEqual(run(cache=True), 1)
+        self.assertEqual(seen, [False, True])
+        # Off unless asked for, and for `--dirty`, which skips pages.
+        self.assertEqual(run(), 0)
+        self.assertEqual(seen, [None, None])
+        self.assertEqual(run(cache=True, build_type="dirty"), 0)
+        self.assertEqual(seen, [None, None])
+
+    @tempdir()
     def test_only_the_first_build_uses_processes(self, temp_dir):
         from mkdocs.structure import prerender
 

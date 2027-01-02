@@ -301,15 +301,38 @@ class Page(StructureItem):
         if self.markdown is None:
             raise RuntimeError("`markdown` field hasn't been set (via `read_source`)")
 
-        from mkdocs.structure import prerender, render_cache
+        from mkdocs.structure import disk_cache, prerender, render_cache
 
         cache = render_cache.active
         if cache is not None:
             cache.render(self, config, files, lambda f: self._convert(config, f))
-        elif prerender.active is None or not prerender.active.render(
-            self, config, files
-        ):
-            self._convert(config, files)
+            return
+        disk = disk_cache.active
+        context = disk.context(config) if disk is not None else None
+        if disk is None or context is None:
+            # A conversion by another process of this build, or else here.
+            if prerender.active is None or not prerender.active.render(
+                self, config, files
+            ):
+                self._convert(config, files)
+            return
+        # The same, with conversions kept on disk between builds. The other
+        # processes only convert pages that changed since the previous build.
+        entry = None
+        if prerender.active is not None:
+            entry = prerender.active.entry(self, config, files)
+            if entry is not None and not prerender.active.kept(self, context):
+                disk.put(self, context, entry)
+        if entry is None:
+            entry = disk.get(self, files, context)
+        if entry is not None:
+            # Nothing else holds the entry: the page can take its values.
+            render_cache.apply_entry(self, entry, files, shared=False)
+        else:
+            entry = render_cache.record_conversion(
+                self, files, lambda f: self._convert(config, f)
+            )
+            disk.put(self, context, entry)
 
     def _convert(self, config: MkDocsConfig, files: Files) -> None:
         assert self.markdown is not None

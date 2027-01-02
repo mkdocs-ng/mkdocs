@@ -37,7 +37,7 @@ each run:
 
 ```bash
 python -m benchmarks.compare corpus /tmp/bench/1000 --pages 1000
-python -m benchmarks.compare build /tmp/bench/1000 \
+python -m benchmarks.compare build /tmp/bench/1000 --before "rm -rf .cache" \
     --tool "MkDocs NG=/tmp/venvs/ng/bin/mkdocs build -q -f mkdocs-mkdocs.yml -d {out}" \
     --tool "MkDocs 1.6.1=/tmp/venvs/up/bin/mkdocs build -q -f mkdocs-mkdocs.yml -d {out}"
 python -m benchmarks.compare build /tmp/bench/1000 --before "rm -rf site .cache" \
@@ -54,7 +54,7 @@ directories first. Install them there rather than linking a `node_modules`
 from elsewhere: Docusaurus and Starlight fail to build otherwise.
 
 `--before` runs an untimed command before each run. Use it to clear the caches
-that make a build not clean: `.cache` for Zensical, `node_modules/.astro` for
+that make a build not clean: `.cache` for MkDocs NG and Zensical, `node_modules/.astro` for
 Starlight, `node_modules/.cache` for Docusaurus and `docs/.vitepress/cache` for
 VitePress.
 

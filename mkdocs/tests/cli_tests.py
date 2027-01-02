@@ -76,6 +76,7 @@ class CLITests(unittest.TestCase):
             watch=[],
             allowed_hosts=[],
             jobs=0,
+            cache=True,
         )
 
     @mock.patch("mkdocs.commands.serve.serve", autospec=True)
@@ -111,6 +112,7 @@ class CLITests(unittest.TestCase):
             watch=[],
             allowed_hosts=[],
             jobs=0,
+            cache=True,
         )
 
     @mock.patch("mkdocs.commands.serve.serve", autospec=True)
@@ -133,6 +135,7 @@ class CLITests(unittest.TestCase):
             watch=[],
             allowed_hosts=[],
             jobs=0,
+            cache=True,
         )
 
     @mock.patch("mkdocs.commands.serve.serve", autospec=True)
@@ -155,6 +158,7 @@ class CLITests(unittest.TestCase):
             watch=[],
             allowed_hosts=[],
             jobs=0,
+            cache=True,
         )
 
     @mock.patch("mkdocs.commands.serve.serve", autospec=True)
@@ -177,6 +181,7 @@ class CLITests(unittest.TestCase):
             watch=[],
             allowed_hosts=[],
             jobs=0,
+            cache=True,
         )
 
     @mock.patch("mkdocs.commands.serve.serve", autospec=True)
@@ -199,6 +204,7 @@ class CLITests(unittest.TestCase):
             watch=[],
             allowed_hosts=[],
             jobs=0,
+            cache=True,
         )
 
     @mock.patch("mkdocs.commands.serve.serve", autospec=True)
@@ -221,6 +227,7 @@ class CLITests(unittest.TestCase):
             watch=[],
             allowed_hosts=[],
             jobs=0,
+            cache=True,
         )
 
     @mock.patch("mkdocs.commands.serve.serve", autospec=True)
@@ -243,6 +250,7 @@ class CLITests(unittest.TestCase):
             watch=[],
             allowed_hosts=[],
             jobs=0,
+            cache=True,
         )
 
     @mock.patch("mkdocs.commands.serve.serve", autospec=True)
@@ -265,6 +273,7 @@ class CLITests(unittest.TestCase):
             watch=[],
             allowed_hosts=[],
             jobs=0,
+            cache=True,
         )
 
     @mock.patch("mkdocs.commands.serve.serve", autospec=True)
@@ -300,6 +309,7 @@ class CLITests(unittest.TestCase):
             watch=[],
             allowed_hosts=[],
             jobs=0,
+            cache=True,
         )
 
     @mock.patch("mkdocs.config.load_config", autospec=True)
@@ -392,6 +402,38 @@ class CLITests(unittest.TestCase):
         args, kwargs = mock_build.call_args
         self.assertTrue("dirty" in kwargs)
         self.assertTrue(kwargs["dirty"])
+
+    @mock.patch("mkdocs.config.load_config", autospec=True)
+    @mock.patch("mkdocs.commands.build.build", autospec=True)
+    def test_build_cache(self, mock_build, mock_load_config):
+        from mkdocs.structure import disk_cache
+
+        seen = []
+        mock_build.side_effect = lambda *a, **k: seen.append(disk_cache.active)
+        for args, expected in [
+            ([], True),
+            (["--cache"], True),
+            (["--no-cache"], False),
+            # A dirty build skips pages: it doesn't say which ones changed.
+            (["--dirty"], False),
+        ]:
+            result = self.runner.invoke(
+                cli.cli, ["build", *args], catch_exceptions=False
+            )
+            self.assertEqual(result.exit_code, 0)
+            self.assertEqual(seen[-1] is not None, expected, args)
+            self.assertIsNone(disk_cache.active)
+        # Not from the config: `cache` isn't a config option.
+        for call in mock_load_config.call_args_list:
+            self.assertNotIn("cache", call.kwargs)
+
+    @mock.patch("mkdocs.commands.serve.serve", autospec=True)
+    def test_serve_no_cache(self, mock_serve):
+        result = self.runner.invoke(
+            cli.cli, ["serve", "--no-cache"], catch_exceptions=False
+        )
+        self.assertEqual(result.exit_code, 0)
+        self.assertIs(mock_serve.call_args.kwargs["cache"], False)
 
     @mock.patch("mkdocs.config.load_config", autospec=True)
     @mock.patch("mkdocs.commands.build.build", autospec=True)
@@ -568,6 +610,26 @@ class CLITests(unittest.TestCase):
 
         self.assertEqual(result.exit_code, 0)
         mock_new.assert_called_once_with("project")
+
+    @mock.patch("mkdocs.config.load_config", autospec=True)
+    @mock.patch("mkdocs.commands.build.build", autospec=True)
+    @mock.patch("mkdocs.commands.gh_deploy.gh_deploy", autospec=True)
+    def test_gh_deploy_cache(self, mock_gh_deploy, mock_build, mock_load_config):
+        from mkdocs.structure import disk_cache
+
+        seen = []
+        mock_build.side_effect = lambda *a, **k: seen.append(disk_cache.active)
+        for args, expected in [
+            ([], True),
+            (["--no-cache"], False),
+            (["--dirty"], False),
+        ]:
+            result = self.runner.invoke(
+                cli.cli, ["gh-deploy", *args], catch_exceptions=False
+            )
+            self.assertEqual(result.exit_code, 0)
+            self.assertEqual(seen[-1] is not None, expected, args)
+            self.assertIsNone(disk_cache.active)
 
     @mock.patch("mkdocs.config.load_config", autospec=True)
     @mock.patch("mkdocs.commands.build.build", autospec=True)

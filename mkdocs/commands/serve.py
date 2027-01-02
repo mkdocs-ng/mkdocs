@@ -16,7 +16,7 @@ from mkdocs.commands.build import build
 from mkdocs.config import load_config
 from mkdocs.exceptions import Abort
 from mkdocs.livereload import LiveReloadServer, _serve_url
-from mkdocs.structure import prerender, render_cache
+from mkdocs.structure import disk_cache, prerender, render_cache
 from mkdocs.utils import output
 
 if TYPE_CHECKING:
@@ -83,6 +83,7 @@ def serve(
     language: str | Sequence[str] | None = None,
     allowed_hosts: Sequence[str] = (),
     jobs: int | None = None,
+    cache: bool = False,
     **kwargs,
 ) -> None:
     """
@@ -171,6 +172,10 @@ def serve(
     if not is_clean:
         render_cache.active = render_cache.RenderCache()
         output.active = output.SiteOutput()
+    # Start from the conversions that an earlier run kept on disk.
+    disk = None
+    if cache and not is_dirty and disk_cache.active is None:
+        disk = disk_cache.active = disk_cache.DiskCache()
 
     try:
         try:
@@ -201,6 +206,10 @@ def serve(
                 builder(config)
             finally:
                 prerender.jobs = previous_jobs
+            if disk is not None:
+                # From here on, write what the rebuilds convert when the server
+                # stops: a file written while serving could start a rebuild.
+                disk.deferred = True
 
             if livereload:
                 # Watch the documentation files, the config files and the theme files.
@@ -235,6 +244,9 @@ def serve(
         server.server_close()
         render_cache.active = None
         output.active = None
+        if disk is not None:
+            disk_cache.active = None
+            disk.flush()
         signal.signal(signal.SIGTERM, previous_sigterm_handler)
         config.plugins.on_shutdown()
         if isdir(site_dir):
