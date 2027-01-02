@@ -148,6 +148,10 @@ class DiskCacheTests(unittest.TestCase):
             return []
         return sorted(os.path.join(pages, name) for name in os.listdir(pages))
 
+    def _record(self, path: str):
+        with open(path, "rb") as f:
+            return disk_cache.decode(f.read())
+
     def _assert_same(self, first: tuple[dict, list], second: tuple[dict, list]):
         self.assertEqual(sorted(first[0]), sorted(second[0]))
         for name in first[0]:
@@ -485,14 +489,14 @@ class DiskCacheTests(unittest.TestCase):
     @tempdir(files=_site())
     def test_search_text_is_added_to_entries_without_it(self, tdir):
         self._build(tdir, plugins=[])
-        record = disk_cache.decode(open(self._entries(tdir)[0], "rb").read())
+        record = self._record(self._entries(tdir)[0])
         assert record is not None
         self.assertIsNone(record.search)
         plain = self._build(tdir, cache=False)
         warm = self._build(tdir)
         self.assertEqual(self.converted, [])
         self._assert_same(plain, warm)
-        record = disk_cache.decode(open(self._entries(tdir)[0], "rb").read())
+        record = self._record(self._entries(tdir)[0])
         assert record is not None
         self.assertIsNotNone(record.search)
 
