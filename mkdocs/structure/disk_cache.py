@@ -432,7 +432,10 @@ def _decode_search(value: Any) -> Any:
     text, sections = value
     return _PageTexts(
         _check_str(text),
-        [(None if id_ is None else _check_str(id_), _check_str(t)) for id_, t in sections],
+        [
+            (None if id_ is None else _check_str(id_), _check_str(t))
+            for id_, t in sections
+        ],
     )
 
 
@@ -826,7 +829,7 @@ class DiskCache:
 @contextlib.contextmanager
 def session(enabled: bool) -> Iterator[DiskCache | None]:
     """Use the cache for the builds of a command, unless one is already in use."""
-    global active
+    global active  # noqa: PLW0603
     if not enabled or active is not None:
         yield None
         return

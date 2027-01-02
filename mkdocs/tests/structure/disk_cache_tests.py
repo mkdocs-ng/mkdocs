@@ -116,9 +116,7 @@ class DiskCacheTests(unittest.TestCase):
         """Build the site in `tdir`. Returns its files and the log messages."""
         site_dir = tempfile.mkdtemp()
         self.addCleanup(shutil.rmtree, site_dir)
-        config = load_config(
-            os.path.join(tdir, "mkdocs.yml"), site_dir=site_dir, **cfg
-        )
+        config = load_config(os.path.join(tdir, "mkdocs.yml"), site_dir=site_dir, **cfg)
         handler = _Logs()
         logger = logging.getLogger("mkdocs")
         previous_level = logger.level
@@ -192,7 +190,9 @@ class DiskCacheTests(unittest.TestCase):
     @tempdir(files=_site())
     def test_only_an_edited_page_is_converted(self, tdir):
         self._build(tdir)
-        self._write(tdir, "docs/sec/p3.md", "# Page 3\n\nNew text, [home](../index.md).")
+        self._write(
+            tdir, "docs/sec/p3.md", "# Page 3\n\nNew text, [home](../index.md)."
+        )
         plain = self._build(tdir, cache=False)
         warm = self._build(tdir)
         self.assertEqual(self.converted, ["sec/p3.md"])
@@ -210,7 +210,8 @@ class DiskCacheTests(unittest.TestCase):
         plain = self._build(tdir, cache=False)
         warm = self._build(tdir)
         self.assertEqual(
-            sorted(self.converted), ["sec/missing.md", "sec/p0.md", "sec/p10.md", "sec/p5.md"]
+            sorted(self.converted),
+            ["sec/missing.md", "sec/p0.md", "sec/p10.md", "sec/p5.md"],
         )
         self.assertFalse(any("missing.md" in line for line in warm[1]))
         self._assert_same(plain, warm)
@@ -245,7 +246,9 @@ class DiskCacheTests(unittest.TestCase):
         self._build(tdir, level=logging.DEBUG)
         self.assertEqual(self.converted, [])
 
-    @tempdir(files=_site(CONFIG.replace("  - admonition\n", "  - admonition\n  - meta\n")))
+    @tempdir(
+        files=_site(CONFIG.replace("  - admonition\n", "  - admonition\n  - meta\n"))
+    )
     def test_use_directory_urls_change_converts_everything(self, tdir):
         self._build(tdir)
         plain = self._build(tdir, cache=False, use_directory_urls=False)
@@ -255,7 +258,9 @@ class DiskCacheTests(unittest.TestCase):
 
     @tempdir(
         files=_site(
-            CONFIG.replace("  - admonition\n", "  - admonition\n  - pymdownx.snippets\n")
+            CONFIG.replace(
+                "  - admonition\n", "  - admonition\n  - pymdownx.snippets\n"
+            )
         )
     )
     def test_not_used_with_an_extension_that_reads_files(self, tdir):
@@ -532,9 +537,7 @@ class PersistentContextTests(unittest.TestCase):
         first = self._context(tdir, config)
         self.assertIsNotNone(first)
         self.assertEqual(first, self._context(tdir, config))
-        self.assertNotEqual(
-            first, self._context(tdir, config.replace("true", "false"))
-        )
+        self.assertNotEqual(first, self._context(tdir, config.replace("true", "false")))
         self.assertNotEqual(first, self._context(tdir, config + "  - admonition\n"))
         self.assertNotEqual(
             first, self._context(tdir, config + "validation:\n  anchors: warn\n")
@@ -672,7 +675,13 @@ class EncodeTests(unittest.TestCase):
             links_to_anchors={"x.md": {"part": "x.md#part"}},
             logs=[
                 logging.LogRecord(
-                    "mkdocs.structure.pages", logging.WARNING, "p.py", 3, "A %s", ("b",), None
+                    "mkdocs.structure.pages",
+                    logging.WARNING,
+                    "p.py",
+                    3,
+                    "A %s",
+                    ("b",),
+                    None,
                 )
             ],
             lookups={"x.md": ("x/", "INCLUDED"), "y.md": None},
