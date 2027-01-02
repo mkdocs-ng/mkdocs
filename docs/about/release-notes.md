@@ -47,6 +47,14 @@ without checking every plugin first:
 Who maintains MkDocs NG and what happens if they step away is described in
 [Governance](governance.md).
 
+## Version 1.14.0 (2027-xx-xx)
+
+The next build only converts the pages that changed since the last one.
+
+### Performance
+
+* `mkdocs build`, `mkdocs serve` and `mkdocs gh-deploy` keep the converted Markdown of each page in `.cache/mkdocs` next to the config file, and the next build only converts the pages that changed. Building a 1,000-page site again takes about 2.0 s instead of 3.5 s on 4 cores with the `mkdocs` theme, and `mkdocs serve` is ready sooner; the built site and the warnings are the same. It is used for sites of 64 pages or more, under the same condition as the parallel build. On CI, keep `.cache/mkdocs` between runs to gain there too. `--no-cache` turns it off. See [Build cache](../user-guide/cli.md#build-cache). #211
+
 ## Version 1.13.0 (2026-12-27)
 
 A security fix and a faster start for `mkdocs serve`, plus fixes for long-standing upstream bugs in search, the navigation and `mkdocs serve`.

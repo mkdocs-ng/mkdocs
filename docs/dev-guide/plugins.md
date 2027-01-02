@@ -414,6 +414,14 @@ HTML in another process, and its config must survive `pickle`; when it doesn't,
 the pages are converted in the build's process. `mkdocs build -j 1` converts
 them all there.
 
+NOTE: **New in version 1.14:** under the same condition, a build keeps the
+conversions in `.cache/mkdocs` and a later build reuses the ones whose Markdown
+after `on_page_markdown` is unchanged (see
+[Build cache](../user-guide/cli.md#build-cache)). Every page event still runs,
+with the same values. So an extension that says it is safe to reuse must give
+the same HTML from one run to the next as long as MkDocs, the installed
+packages and the extension's config are the same. `--no-cache` turns it off.
+
 NOTE: **New in version 1.11:** during `mkdocs serve`, a rebuild may also reuse
 the theme's HTML of a page whose template context didn't change, instead of
 rendering the template again (see

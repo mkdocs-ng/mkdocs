@@ -29,6 +29,11 @@ process, unless you pass `jobs=0` (one process per CPU, up to 8) or a number of
 processes. Starting a process may import your script again, so a script that
 passes `jobs` must keep its code under `if __name__ == "__main__":`.
 
+It doesn't keep anything between builds either. Pass `cache=True` to keep the
+converted Markdown of the pages in `.cache/mkdocs` next to the config file and
+only convert the pages that changed since the previous build, as
+[`mkdocs build` does](cli.md#build-cache).
+
 ### Overriding configuration in code
 
 Any configuration option can be overridden directly from Python, without
@@ -93,6 +98,8 @@ mkdocs.serve(
 Like `mkdocs build`, `mkdocs serve` converts the pages of its first build in
 several processes; `mkdocs.serve()` does so only when you pass `jobs`, and then
 needs the same `if __name__ == "__main__":` guard as `mkdocs.build()`.
+`mkdocs.serve()` also takes `cache=True`, to start from the conversions that an
+earlier build or server kept.
 
 ## Behavior notes
 

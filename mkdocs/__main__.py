@@ -136,6 +136,12 @@ serve_jobs_help = (
     "per CPU, up to 8 (the default), 1 for this process only. Like 'mkdocs build "
     "--jobs', the site is the same either way."
 )
+cache_help = (
+    "Keep the converted Markdown of the pages in '.cache/mkdocs' next to the config "
+    "file, and only convert the pages that changed since the previous build (the "
+    "default). Only used when every Markdown extension is known to be safe for it; "
+    "the built site is the same either way."
+)
 language_help = (
     "Build only this language of a multi-language site (the code from 'languages'). "
     "Can be given more than once."
@@ -322,6 +328,7 @@ def cli():
     show_default=True,
     help=serve_jobs_help,
 )
+@click.option("--cache/--no-cache", default=True, help=cache_help)
 @click.option(
     "--allowed-host",
     "allowed_hosts",
@@ -361,6 +368,7 @@ def serve_command(**kwargs):
     show_default=True,
     help=jobs_help,
 )
+@click.option("--cache/--no-cache", default=True, help=cache_help)
 @common_options
 def build_command(clean, jobs, **kwargs):
     """Build the MkDocs documentation."""
@@ -380,9 +388,11 @@ def build_command(clean, jobs, **kwargs):
 @click.option("--shell", is_flag=True, help=shell_help)
 @common_config_options
 @click.option("-d", "--site-dir", type=click.Path(), help=site_dir_help)
+@click.option("--cache/--no-cache", default=True, help=cache_help)
 @common_options
 def gh_deploy_command(
     clean,
+    cache,
     message,
     remote_branch,
     remote_name,
@@ -394,6 +404,7 @@ def gh_deploy_command(
 ):
     """Deploy your documentation to GitHub Pages."""
     from mkdocs.commands import build, gh_deploy
+    from mkdocs.structure import disk_cache
 
     _enable_warnings()
     unset_default_source_values(kwargs, "strict", "use_directory_urls")
@@ -402,7 +413,8 @@ def gh_deploy_command(
     )
     cfg.plugins.on_startup(command="gh-deploy", dirty=not clean)
     try:
-        build.build(cfg, dirty=not clean)
+        with disk_cache.session(cache and clean):
+            build.build(cfg, dirty=not clean)
     finally:
         cfg.plugins.on_shutdown()
     gh_deploy.gh_deploy(

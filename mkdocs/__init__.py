@@ -24,6 +24,7 @@ def build(
     use_directory_urls: bool | None = None,
     language: str | Sequence[str] | None = None,
     jobs: int | None = None,
+    cache: bool = False,
     **kwargs: Any,
 ) -> MkDocsConfig:
     """
@@ -55,6 +56,9 @@ def build(
             this process converts them all. Starting a process may import the
             `__main__` module again, so a script that passes `jobs` must guard
             its code with `if __name__ == "__main__":`.
+        cache: Keep the converted Markdown of the pages in `.cache/mkdocs`
+            next to the config file, and only convert the pages that changed
+            since the previous build, like `mkdocs build`. Off by default.
         **kwargs: Any other configuration option to override the values from
             the config file, for example `site_name`, `nav` or `plugins`.
 
@@ -89,13 +93,14 @@ def build(
         use_directory_urls=use_directory_urls,
         **kwargs,
     )
-    from mkdocs.structure import prerender
+    from mkdocs.structure import disk_cache, prerender
 
     _select_languages(config, language)
     config.plugins.on_startup(command="build", dirty=dirty)
     previous_jobs, prerender.jobs = prerender.jobs, jobs
     try:
-        _build(config, dirty=dirty)
+        with disk_cache.session(cache and not dirty):
+            _build(config, dirty=dirty)
     finally:
         prerender.jobs = previous_jobs
         config.plugins.on_shutdown()
@@ -117,6 +122,7 @@ def serve(
     language: str | Sequence[str] | None = None,
     allowed_hosts: Sequence[str] = (),
     jobs: int | None = None,
+    cache: bool = False,
     **kwargs: Any,
 ) -> None:
     """
@@ -155,6 +161,9 @@ def serve(
         jobs: How many processes may convert the Markdown pages of the first
             build, as in `build`. `None` (the default) converts them in this
             process.
+        cache: Start from the converted Markdown that an earlier `serve` or
+            `build` kept in `.cache/mkdocs` next to the config file, and keep
+            it for the next one, as in `build`. Off by default.
         **kwargs: Any other configuration option to override the values from
             the config file, for example `site_name`, `nav` or `plugins`.
     """
@@ -177,6 +186,7 @@ def serve(
         **({"language": language} if language else {}),
         allowed_hosts=list(allowed_hosts),
         jobs=jobs,
+        cache=cache,
         **kwargs,
     )
 

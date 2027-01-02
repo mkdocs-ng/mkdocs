@@ -13,7 +13,7 @@ from jinja2.exceptions import TemplateNotFound
 import mkdocs
 from mkdocs import languages, utils
 from mkdocs.exceptions import Abort, BuildError
-from mkdocs.structure import prerender, render_cache
+from mkdocs.structure import disk_cache, prerender, render_cache
 from mkdocs.structure.files import (
     File,
     Files,
@@ -474,8 +474,24 @@ def _build(
             and (render_cache.active is None or render_cache.active.is_empty())
         ):
             workers = prerender.worker_count(len(doc_pages))
+        # Reuse the conversions that an earlier build kept on disk. A build that
+        # a plugin runs inside another one doesn't.
+        disk = None if dirty else disk_cache.active
+        if disk is not None and not disk.start_build(config, len(doc_pages)):
+            disk = None
+        to_convert: Sequence[File] = doc_pages
+        if workers and disk is not None:
+            # Only the pages that changed since then are worth a process.
+            to_convert = disk.pending(config, files, doc_pages)
+            workers = prerender.worker_count(len(to_convert))
         if workers:
-            prerender.active = prerender.Prerender(config, files, doc_pages, workers)
+            prerender.active = prerender.Prerender(
+                config,
+                files,
+                to_convert,
+                workers,
+                keep=disk.for_workers(config) if disk is not None else None,
+            )
         try:
             for file in doc_pages:
                 log.debug(f"Reading: {file.src_uri}")
@@ -489,6 +505,8 @@ def _build(
             if workers and prerender.active is not None:
                 prerender.active.close()
                 prerender.active = None
+            if disk is not None:
+                disk.end_build()
         if excluded:
             log.info(
                 "The following pages are being built only for the preview "

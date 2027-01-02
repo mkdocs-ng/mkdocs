@@ -7,7 +7,7 @@ same machine one after the other. Install each tool in its own environment
 first (see `benchmarks/README.md`), then:
 
     python -m benchmarks.compare corpus /tmp/bench/1000 --pages 1000
-    python -m benchmarks.compare build /tmp/bench/1000 \
+    python -m benchmarks.compare build /tmp/bench/1000 --before "rm -rf .cache" \
         --tool "ng=/venvs/ng/bin/mkdocs build -q -f mkdocs-mkdocs.yml -d {out}" \
         --tool "mkdocs=/venvs/up/bin/mkdocs build -q -f mkdocs-mkdocs.yml -d {out}"
     python -m benchmarks.compare build /tmp/bench/1000 --before "rm -rf site .cache" \

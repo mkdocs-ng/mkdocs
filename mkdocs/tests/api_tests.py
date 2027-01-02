@@ -74,6 +74,46 @@ class BuildTests(unittest.TestCase):
         self.assertTrue((project / "site" / "index.html").is_file())
         self.assertEqual(config.site_name, "My Docs")
 
+    @tempdir(
+        files={
+            "project/mkdocs.yml": "site_name: My Docs\n",
+            **{f"project/docs/p{i}.md": f"# Page {i}\n" for i in range(70)},
+        }
+    )
+    def test_build_cache(self, td):
+        from mkdocs.structure.pages import Page
+
+        project = Path(td, "project")
+        converted = []
+        original = Page._convert
+
+        def convert(page, config, files):
+            converted.append(page.file.src_uri)
+            return original(page, config, files)
+
+        with mock.patch.object(Page, "_convert", convert):
+            # Off by default: nothing is written next to the config file.
+            mkdocs.build(config_file=project / "mkdocs.yml", site_dir=project / "a")
+            self.assertEqual(len(converted), 70)
+            self.assertFalse((project / ".cache").exists())
+
+            mkdocs.build(
+                config_file=project / "mkdocs.yml", site_dir=project / "b", cache=True
+            )
+            self.assertEqual(len(converted), 140)
+            self.assertTrue((project / ".cache" / "mkdocs" / ".gitignore").is_file())
+
+            mkdocs.build(
+                config_file=project / "mkdocs.yml", site_dir=project / "c", cache=True
+            )
+            self.assertEqual(len(converted), 140)
+        for name in ("p0/index.html", "p7/index.html", "search/search_index.json"):
+            self.assertEqual(
+                (project / "a" / name).read_bytes().split(b"Build Date")[0],
+                (project / "c" / name).read_bytes().split(b"Build Date")[0],
+                name,
+            )
+
 
 class ServeTests(unittest.TestCase):
     @mock.patch("mkdocs.commands.serve.serve")
@@ -91,6 +131,7 @@ class ServeTests(unittest.TestCase):
             use_directory_urls=False,
             allowed_hosts=("docs.lan",),
             jobs=2,
+            cache=True,
             site_name="My Docs",
         )
 
@@ -107,6 +148,7 @@ class ServeTests(unittest.TestCase):
             use_directory_urls=False,
             allowed_hosts=["docs.lan"],
             jobs=2,
+            cache=True,
             site_name="My Docs",
         )
 
@@ -127,6 +169,7 @@ class ServeTests(unittest.TestCase):
             use_directory_urls=None,
             allowed_hosts=[],
             jobs=None,
+            cache=False,
         )
 
 

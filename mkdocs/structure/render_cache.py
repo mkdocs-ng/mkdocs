@@ -491,8 +491,15 @@ def record_conversion(
     )
 
 
-def apply_entry(page: Page, entry: _Entry, files: Files) -> None:
-    """Log the messages of a recorded conversion, and give `page` its results."""
+def apply_entry(
+    page: Page, entry: _Entry, files: Files, *, shared: bool = True
+) -> None:
+    """
+    Log the messages of a recorded conversion, and give `page` its results.
+
+    With `shared=False`, the entry isn't used again: the page gets its values
+    rather than copies of them.
+    """
     from mkdocs.structure.toc import get_toc
 
     for record in entry.logs:
@@ -500,7 +507,7 @@ def apply_entry(page: Page, entry: _Entry, files: Files) -> None:
         if logger.isEnabledFor(record.levelno):
             logger.handle(record)
     page.content = entry.content
-    page._toc_tokens = copy.deepcopy(entry.toc_tokens)
+    page._toc_tokens = copy.deepcopy(entry.toc_tokens) if shared else entry.toc_tokens
     page.toc = get_toc(page._toc_tokens)
     page._title_from_render = entry.title
     page.present_anchor_ids = set(entry.present_anchor_ids)
@@ -689,17 +696,33 @@ class RenderCache:
 
         entry = self._entries.get(key)
         if entry is None or not entry.still_valid(files):
-            from mkdocs.structure import prerender
+            from mkdocs.structure import disk_cache, prerender
 
-            # The first build of `mkdocs serve` may have converted it in a worker.
+            disk = disk_cache.active
+            kept = disk.context(config, context) if disk is not None else None
+            # The first build of `mkdocs serve` may have converted it in a worker,
+            # which may have kept it on disk too.
             if prerender.active is not None and (
                 entry := prerender.active.entry(page, config, files)
             ):
                 self._entries[key] = entry
                 apply_entry(page, entry, files)
+                if kept is not None and prerender.active.kept(page, kept):
+                    return
+            # Or an earlier `mkdocs serve` or `mkdocs build` may have kept it.
+            elif (
+                disk is not None
+                and kept is not None
+                and (entry := disk.get(page, files, kept))
+            ):
+                self._entries[key] = entry
+                apply_entry(page, entry, files)
                 return
-            entry = self._entries[key] = record_conversion(page, files, convert)
-            # Already logged and set by the conversion itself.
+            else:
+                entry = self._entries[key] = record_conversion(page, files, convert)
+                # Already logged and set by the conversion itself.
+            if disk is not None and kept is not None:
+                disk.put(page, kept, entry)
             return
         apply_entry(page, entry, files)
 
